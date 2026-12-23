@@ -7,7 +7,7 @@
       "name": "liquid-fill-button",
       "type": "registry:component",
       "title": "Liquid Fill Button",
-      "description": "Colour floods in from the exact edge the cursor crossed. The fill origin tracks the real entry point — approach from the left and it fills from the left; approach from below and it fills from below.",
+      "description": "Colour floods in from the exact edge the cursor crossed. The fill origin tracks the real entry point — approach from the left and it fills from the left; approach from below and it fills from below. On touch it fills from where the finger lands and retreats to where it lifts, and a quick tap gets the whole fill.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
