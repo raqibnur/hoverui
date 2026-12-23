@@ -22,6 +22,11 @@ const LEAD_MS = 220;
 const TRAIL_MS = 380;
 /** Going home to the current item, both edges are slower by the same 40ms (G4). */
 const HOME_MS = 40;
+/**
+ * How long a finger has to stay before the highlight answers. Every scroll that starts here begins
+ * as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
 const OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const SPRING = "cubic-bezier(0.34, 1.4, 0.64, 1)";
 /**
@@ -83,7 +88,11 @@ const currentItem = (root: HTMLElement, selector: string) =>
  * Both are transitions, so sweeping along the row retargets each edge from wherever it is.
  *
  * G8: with an `aria-current` item the highlight rests there on every device. Without one
- * there is no highlight at rest, and the items must look finished on their own.
+ * there is no highlight at rest, and the items must look finished on their own. On touch it
+ * comes to the item under a finger, goes with it along the row, and returns home when it
+ * lifts. `touch-action` leaves vertical swipes to the page, so in a vertical list it answers
+ * a press and not a slide. If the row itself scrolls sideways, or sits in something that
+ * does, pass `touchAction: "auto"` in `style`, and it answers a press there too.
  */
 export function GlideHighlight({
   as = "nav",
@@ -101,6 +110,13 @@ export function GlideHighlight({
   /** Hover and focus are held apart so one ending never cancels the other. */
   const hovered = React.useRef<HTMLElement | null>(null);
   const focused = React.useRef<HTMLElement | null>(null);
+  /**
+   * A finger on the row: the item under it, and when the highlight set off for it (0 while
+   * waiting). Apart from the cursor, which on a touchscreen laptop may be here as well.
+   */
+  const finger = React.useRef<{ item: HTMLElement | null; since: number } | null>(null);
+  /** The next step of a touch: the wait before it answers, or the hold before it lets go. */
+  const step = React.useRef<number | undefined>(undefined);
   /** Position along the axis of the last target, to tell which edge leads. */
   const last = React.useRef(0);
   /** The shape last asked for, so a measurement that changes nothing can be ignored. */
@@ -184,12 +200,16 @@ export function GlideHighlight({
     [orientation],
   );
 
-  /** Wherever the highlight should be right now: under the cursor, on focus, or home. */
+  /** Wherever the highlight should be now: under a finger, the cursor, on focus, or home. */
   const settle = React.useCallback(
     (how: "home" | "jump") => {
       const host = root.current;
       if (!host) return;
-      place(hovered.current ?? focused.current ?? currentItem(host, itemSelector), how);
+      const touched = finger.current?.since ? finger.current.item : null;
+      place(
+        touched ?? hovered.current ?? focused.current ?? currentItem(host, itemSelector),
+        how,
+      );
     },
     [itemSelector, place],
   );
@@ -210,6 +230,7 @@ export function GlideHighlight({
       if (records.some((record) => record.type === "childList")) watch();
       if (hovered.current && !host.contains(hovered.current)) hovered.current = null;
       if (focused.current && !host.contains(focused.current)) focused.current = null;
+      if (finger.current?.item && !host.contains(finger.current.item)) finger.current.item = null;
       settle("home");
     });
     mutation.observe(host, {
@@ -224,9 +245,32 @@ export function GlideHighlight({
     };
   }, [itemSelector, settle]);
 
-  const itemFrom = (target: EventTarget) => {
+  React.useEffect(() => () => window.clearTimeout(step.current), []);
+
+  const itemFrom = (target: EventTarget | null) => {
     const item = target instanceof Element ? target.closest<HTMLElement>(itemSelector) : null;
     return item && root.current?.contains(item) ? item : null;
+  };
+
+  const goToFinger = () => {
+    if (!finger.current) return;
+    finger.current.since = performance.now();
+    if (finger.current.item) place(finger.current.item, "glide");
+  };
+
+  const endTouch = (cancelled: boolean) => {
+    if (!finger.current) return;
+    window.clearTimeout(step.current);
+    // A tap can be over before the wait is. It was still a press, so it still plays. A
+    // scroll was not one.
+    if (!finger.current.since && !cancelled) goToFinger();
+    const left = cancelled
+      ? 0
+      : Math.max(0, TRAIL_MS - (performance.now() - finger.current.since));
+    step.current = window.setTimeout(() => {
+      finger.current = null;
+      settle("home");
+    }, left);
   };
 
   return (
@@ -235,18 +279,44 @@ export function GlideHighlight({
       ref={root}
       onPointerOver={(event) => {
         props.onPointerOver?.(event);
-        // G7: a tap fires pointerover too, and must not send the highlight anywhere. Reduced
-        // motion is not part of this check, because there it still moves, without travel.
-        if (!window.matchMedia(FINE_POINTER).matches) return;
+        // G7: a tap fires pointerover too, and has its own path below. Reduced motion is not
+        // part of this check, because there it still moves, without travel.
+        if (event.pointerType === "touch" || !window.matchMedia(FINE_POINTER).matches) return;
         const item = itemFrom(event.target);
         // Between items the highlight waits where it is, so crossing a gap never flickers.
         if (!item || item === hovered.current) return;
         hovered.current = item;
-        place(item, "glide");
+        if (!finger.current) place(item, "glide");
+      }}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (event.pointerType !== "touch" || !event.isPrimary) return;
+        window.clearTimeout(step.current);
+        finger.current = { item: itemFrom(event.target), since: 0 };
+        step.current = window.setTimeout(goToFinger, PRESS_WAIT_MS);
+      }}
+      onPointerUp={(event) => {
+        props.onPointerUp?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(false);
+      }}
+      onPointerCancel={(event) => {
+        props.onPointerCancel?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(true);
+      }}
+      onPointerMove={(event) => {
+        props.onPointerMove?.(event);
+        if (event.pointerType !== "touch" || !event.isPrimary || !finger.current) return;
+        // A touch keeps reporting the element it began on, so ask what is under it now.
+        // Between items, and off the row, the last one keeps the highlight.
+        const item = itemFrom(document.elementFromPoint(event.clientX, event.clientY));
+        if (!item || item === finger.current.item) return;
+        finger.current.item = item;
+        if (finger.current.since) place(item, "glide");
       }}
       onPointerLeave={(event) => {
         props.onPointerLeave?.(event);
-        if (!hovered.current) return;
+        // A finger leaves the moment it lifts, and has already been dealt with.
+        if (event.pointerType === "touch" || !hovered.current) return;
         hovered.current = null;
         settle("home");
       }}
@@ -256,7 +326,7 @@ export function GlideHighlight({
         // G9: the keyboard gets the arrival. A mouse click focuses too, and must not.
         if (!item || !event.target.matches(":focus-visible")) return;
         focused.current = item;
-        if (!hovered.current) place(item, "glide");
+        if (!hovered.current && !finger.current) place(item, "glide");
       }}
       onBlur={(event) => {
         props.onBlur?.(event);
@@ -268,6 +338,7 @@ export function GlideHighlight({
       }}
       className={className}
       style={{
+        touchAction: "pan-y pinch-zoom",
         ...props.style,
         // Pinned after the consumer's style: the highlight is measured against this box and
         // sits behind the items inside its stacking context.
