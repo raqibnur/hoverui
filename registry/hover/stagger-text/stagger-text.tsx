@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 type StaggerTextProps = Omit<React.ComponentPropsWithoutRef<"span">, "children"> & {
@@ -22,6 +24,10 @@ type StaggerTextProps = Omit<React.ComponentPropsWithoutRef<"span">, "children">
  */
 const STEP_MS = 35;
 const MAX_DELAY_MS = 350;
+/** On touch, how long after the word is on screen the wave starts, so it is not missed. */
+const SEEN_WAIT_MS = 200;
+/** And how long it is held: until the last key of the longest wave is up. */
+const SEEN_HOLD_MS = MAX_DELAY_MS + 200;
 
 /**
  * Splits on grapheme clusters rather than code points. `Array.from` would give "e"+U+0301,
@@ -40,10 +46,12 @@ const graphemes = (value: string): string[] => {
 };
 
 /**
- * Technique — no JavaScript ships. This is a server component with no hooks and no event
- * handlers: the whole effect is inherited custom properties and CSS transitions, so a
- * consumer's bundle grows by nothing and the hero H1 (docs/DESIGN.md § Layout) renders
- * without hydrating.
+ * Technique — the movement is all CSS: inherited custom properties and transitions, with no
+ * event handlers. The one script is for touch, and the word is complete in the server's HTML
+ * whether or not it ever runs.
+ *
+ * G8: where there is no hover the wave runs once, the first time the word is on screen. It
+ * begins and ends at rest, so a word already there when the page loads plays it too.
  *
  * The root sets `--hui-lift`, `--hui-duration` and `--hui-ease` under its trigger
  * conditions; each character reads them and derives its own `transform`. The per-character
@@ -68,6 +76,45 @@ export function StaggerText({
   className,
   ...props
 }: StaggerTextProps) {
+  const split = React.useRef<HTMLSpanElement>(null);
+
+  React.useEffect(() => {
+    // The root by way of its child, so a ref of the consumer's own on the root survives.
+    const el = split.current?.parentElement;
+    if (!el) return;
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let next: number | undefined;
+    const settle = () => {
+      el.style.removeProperty("--hui-lift");
+      el.style.removeProperty("--hui-duration");
+      el.style.removeProperty("--hui-ease");
+    };
+    const lift = () => {
+      observer.disconnect();
+      el.style.setProperty("--hui-lift", "1");
+      el.style.setProperty("--hui-duration", "200ms");
+      el.style.setProperty("--hui-ease", "cubic-bezier(0.23,1,0.32,1)");
+      next = window.setTimeout(settle, SEEN_HOLD_MS);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Cleared on the way out, so a word that is only scrolled past keeps its wave.
+        window.clearTimeout(next);
+        if (!entries[entries.length - 1].isIntersecting) return;
+        next = window.setTimeout(lift, SEEN_WAIT_MS);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(next);
+      settle();
+    };
+  }, []);
+
   // Grouped by word so the text can still wrap between words. A single run of character
   // boxes cannot break, so a multi-word value would overflow its container instead.
   const words = children.split(" ");
@@ -127,7 +174,7 @@ export function StaggerText({
        * same word set normally. Nothing shifts during the animation — the boxes are laid out
        * once and only their transforms change — but the word is very slightly wider at rest.
        */}
-      <span aria-hidden="true">
+      <span ref={split} aria-hidden="true">
         {groups.map((chars, w) => (
           <React.Fragment key={w}>
             {w > 0 ? " " : null}
