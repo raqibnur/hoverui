@@ -3,20 +3,19 @@
 One effect per commit. Update this file as you go; it is the source of truth for where
 the project is.
 
-> **Status — a tick means built and rendering, not shipped and not gate-clean.**
-> All twelve effects exist and work in the gallery. `/ship-check` has been run in full:
-> steps 1-6 and 9-11 pass, step 7 (`motion-reviewer` over all twelve) returns **BLOCKED
-> with 60 findings**, of which 7 are now closed, and step 8 could not run at all until
-> `baseline-ui` was vendored.
-> The install path is now proven, on one effect: `reveal-card` was installed into a
-> separate project with the shadcn CLI and landed in `components/hover/` **byte-identical
-> to source** (12582 bytes, SHA-256 `9e5593c8…`), adding zero dependencies and zero CSS of
-> its own. That is the mechanism validated end to end; the remaining eleven are unproven
-> only by repetition.
+> **Status, 2026-12-23 — v1 is deployed.** All twelve items at
+> `https://hoverui.com/r/<slug>.json` return 200 and match `public/r/`, and the shadcn CLI
+> reads the live registry (checked with `shadcn view` on `reveal-card`).
 >
-> What still stands between here and a launch: **nothing is deployed**, so the published
-> `https://hoverui.com/r/<slug>.json` URL in the README and every install command on the
-> page currently resolves to nothing.
+> A tick below means built and rendering, not gate-clean. The last full `/ship-check` was
+> **BLOCKED with 60 findings**; 7 were closed, which leaves 53 on record. No effect file has
+> changed since, but the list has not been re-checked either.
+>
+> A full install into a separate project has been done for one effect, `reveal-card`, which
+> landed in `components/hover/` byte-identical to source with no added dependencies. The
+> other eleven are not individually verified.
+>
+> What comes next is under [v2](#v2).
 
 ## Day 1 — the loop
 - [x] Scaffold Next + Tailwind + shadcn init (`docs/REGISTRY.md`)
@@ -28,17 +27,15 @@ the project is.
       no packages and no `globals.css` edit attributable to HoverUI (the target project's
       `shadcn init` added its own, which is not the same thing). README step 5's remaining
       two checks — real phone, keyboard and reduced-motion — are tracked at Day 8
-- [ ] Deploy to Vercel, `hoverui.com` pointed at it
-- [ ] Ugly is fine. The loop being closed is the deliverable. ← **the loop is still open**
+- [x] Deploy, `hoverui.com` pointed at it
+- [x] Ugly is fine. The loop being closed is the deliverable.
 
 ## Day 2-3 — the gallery
 - [x] Gallery grid, grouped by buttons / cards / text
 - [x] Tile = live preview, hoverable in place
 - [x] Code tab reading from `lib/source.ts`
 - [x] Copy-install button
-- [ ] Dark mode via CSS vars only — `.dark` carries the shadcn tokens only; `--paper`,
-      `--surface`, `--ink`, `--mid`, `--rule` and `--charge` have no dark variants, so the
-      palette the whole page is built on does not respond to it
+- [x] Dark mode via CSS vars only — shipped with the 2026-09-29 redesign (`docs/DESIGN.md`)
 - [x] No sidebar, no search, no MDX. Stop when it works.
 
 ## Day 4-7 — the remaining 11
@@ -87,7 +84,7 @@ open, and `docs/FIXES.md` governs what happens next.
 - [x] README with the install command at the top
 
 ## Day 10 — ship
-- [ ] Deploy final
+- [x] Deploy final
 - [ ] Post in order (`docs/LAUNCH.md`)
 - [ ] Answer comments for six hours
 - [ ] Set the weekly-effect reminder before closing the laptop
@@ -96,3 +93,12 @@ open, and `docs/FIXES.md` governs what happens next.
 - [ ] `awesome-shadcn-ui` PR
 - [ ] shadcn registry directory PR for `@hoverui`
 - [ ] One effect per week, shipped as a clip
+
+## v2
+Candidates and approval rules are in `SCOPE.md`.
+
+- [ ] Re-run `/ship-check` on the twelve, then fix or dismiss what is left of the 53 findings
+- [ ] Collect references and match them to the candidates
+- [ ] Approve the first batch: up to four, each with an Intent and a Not this
+- [ ] Decide whether "lists" becomes a fourth group
+- [ ] Build one at a time, one commit each: motion review, clean install, clip

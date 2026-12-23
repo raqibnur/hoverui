@@ -74,7 +74,7 @@ body:
       label: Does it only happen under one of these?
       description: Tick any that apply. Leave all blank if it happens everywhere.
       options:
-        - label: Only with `prefers-reduced-motion: reduce`
+        - label: "Only with `prefers-reduced-motion: reduce`"
         - label: Only via keyboard focus, not pointer hover
         - label: Only on touch — for example a hover state that stays stuck after tapping
         - label: Only in dark mode

@@ -1,8 +1,12 @@
-# Scope — v1
+# Scope
 
-**Frozen 2026-07-25. 12 effects. Nothing is added to this list before all 12 are live in
-production.** Previous attempts at this project died by expanding scope mid-build. The
-list below is the counter-measure, and it only works if it is treated as read-only.
+**v1 is live: 12 effects, all served from `hoverui.com` (checked 2026-12-23).** The list was
+frozen on 2026-07-25 until that happened, because previous attempts at this project died by
+expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
+binding: they are what each shipped effect is reviewed against.
+
+**v2 is open for selection, and nothing in it is approved yet.** See [v2](#v2) for the
+candidates and for what has to happen before one can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
 a category, not a design — "liquid fill" describes a thousand different effects, and an
@@ -10,6 +14,8 @@ agent handed only the slug will build the median one. The Intent says which of t
 thousand. The Not this names the median so it can be avoided on purpose.
 
 ---
+
+# v1 — live
 
 ## Buttons
 
@@ -105,6 +111,43 @@ pixel the illusion collapses and it looks broken rather than stylish.
 
 ---
 
+# v2
+
+An effect may be built only when it is listed under **Approved** with an Intent and a Not
+this. A candidate is an idea, not permission. Approve a batch of up to four, build it one
+effect at a time, and treat the batch as read-only until it is live — the same
+counter-measure as v1, at a smaller size.
+
+Slugs are permanent once published (`docs/REGISTRY.md`), so settle the name at approval.
+
+## Approved
+
+None yet.
+
+## Candidates
+
+Drafted 2026-12-23, before references were collected. Any of these can be renamed, merged,
+replaced or dropped. The order is a suggestion.
+
+| # | Slug | Group | Idea | Not this |
+|---|---|---|---|---|
+| 1 | `glide-highlight` | lists (proposed) | One highlight travels between nav items, stretching as it moves | A separate background fading in on each item |
+| 2 | `peek-link` | text | An image trails the cursor beside a link, leaning with its speed | A static tooltip image |
+| 3 | `lens-card` | card | A soft lens uncovers a second image under the first | A hard circle glued to the cursor |
+| 4 | `relay-arrow-button` | button | The arrow exits one corner while its twin enters from the opposite one | An arrow nudging 4px right |
+| 5 | `row-flood` | lists (proposed) | A row fills from the top or bottom edge the cursor crossed, then drains out the exit side | Always filling from the left |
+| 6 | `sibling-recede` | lists (proposed) | Neighbours step back by distance, so the hovered item wins without changing | Dimming every neighbour equally |
+| 7 | `dock-swell` | lists (proposed) | Icons or logos swell in a smooth falloff around the cursor | A macOS dock copy that shifts layout |
+| 8 | `fan-stack` | card | A photo stack fans open from the side the cursor entered | Random rotation |
+
+**The gap these aim at:** every v1 effect acts on one element alone. Nothing covers a set of
+items where hovering one affects its neighbours, and only `reveal-card` is about an image.
+
+**Open question — a fourth group.** "Lists" does not exist in `lib/registry.ts`. It is
+decided when the first list effect is approved, not before.
+
+---
+
 ## Cut
 
 Effects abandoned at the 90-minute mark. Recording them here is what makes cutting feel
@@ -114,9 +157,9 @@ like progress instead of failure.
 |---|---|---|
 | — | — | — |
 
-## Explicitly not in v1
+## Explicitly not in scope
 
-Do not build these. Every one of them is how a previous attempt died.
+This held for v1 and holds for v2. Do not build these. Every one of them is how a previous attempt died.
 
 - Vertical categories: marketing, ecommerce, SaaS, dashboard, blocks, sections, templates
 - npm package (`npm i hoverui`) — the registry JSON *is* the distribution
@@ -129,6 +172,8 @@ Do not build these. Every one of them is how a previous attempt died.
 - Any component whose value is markup rather than hover behaviour
 
 ## Definition of done for v1
+
+The first item is met. Progress on the rest is tracked in `TASKS.md`.
 
 - 12 effects live at `hoverui.com`, each installable from a clean project in one command
 - Every effect matches its Intent and avoids its Not this

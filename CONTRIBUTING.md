@@ -3,17 +3,16 @@
 Thanks for being here. Read the next section before you write any code — it will save you
 an evening.
 
-## The scope is frozen
+## New effects are approved first
 
-v1 is **twelve effects**, listed in [`SCOPE.md`](SCOPE.md). Nothing is added to that list
-until all twelve are live in production. Previous attempts at this project died by
-expanding scope mid-build, and the freeze is the counter-measure.
+The twelve v1 effects are live. v2 is being chosen, and [`SCOPE.md`](SCOPE.md#v2) lists the
+candidates and what has been approved. Previous attempts at this project died by expanding
+scope mid-build, so approval comes before code.
 
 So, concretely:
 
-- **A thirteenth effect will not be merged right now**, however good it is. Open an
-  effect proposal issue instead and it goes in the queue for the weekly cadence after
-  launch (`docs/LAUNCH.md`).
+- **An effect that is not under Approved in `SCOPE.md` will not be merged**, however good
+  it is. Open an effect proposal issue first; the candidates table is not approval.
 - **Fixes to the existing twelve are always welcome** — motion bugs, accessibility gaps,
   a stranded hover state on touch, a `Not this` an effect has drifted into.
 - **Anything that adds a dependency is out**, including small ones. See rule 2 below.

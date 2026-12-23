@@ -8,7 +8,7 @@ contact_links:
     about: Never in a public issue. Private vulnerability reporting only.
   - name: Why isn't my effect in scope?
     url: https://github.com/raqibnur/hoverui/blob/main/SCOPE.md
-    about: SCOPE.md lists the frozen twelve, what was cut, and what is explicitly never getting built.
+    about: SCOPE.md lists the live effects, the v2 candidates, what was cut, and what is explicitly never getting built.
   - name: How do I build an effect?
     url: https://github.com/raqibnur/hoverui/blob/main/CONTRIBUTING.md
     about: The five hard rules, the motion gate, and how to verify an install.

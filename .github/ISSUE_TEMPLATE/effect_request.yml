@@ -1,5 +1,5 @@
 name: Effect proposal
-description: Propose a new hover effect for the post-v1 queue
+description: Propose a new hover effect for v2
 labels: ["effect proposal"]
 body:
   - type: markdown
@@ -7,11 +7,10 @@ body:
       value: |
         ### Read this first
 
-        **The scope is frozen at twelve effects** until all of them are live
-        ([SCOPE.md](https://github.com/raqibnur/hoverui/blob/main/SCOPE.md)). A proposal
-        filed today goes into the queue for the weekly cadence after launch — it will not
-        be built now, however good it is. Filing it anyway is genuinely useful; that queue
-        is what the cadence draws from.
+        The first twelve effects are live and v2 is being chosen
+        ([SCOPE.md](https://github.com/raqibnur/hoverui/blob/main/SCOPE.md)). A proposal is
+        considered for an upcoming batch. Please wait until it is listed under Approved
+        before building it.
 
         This form asks for an **Intent** and a **Not this** because a slug alone is a
         category, not a design. "Liquid fill" describes a thousand different effects, and
@@ -98,7 +97,7 @@ body:
           required: true
         - label: Its value is the **hover behaviour**, not the markup. This is not a component library.
           required: true
-        - label: I have checked it is not already one of the twelve, or listed under Cut in SCOPE.md
+        - label: I have checked it is not already a live effect, a v2 candidate, or listed under Cut in SCOPE.md
           required: true
 
   - type: checkboxes

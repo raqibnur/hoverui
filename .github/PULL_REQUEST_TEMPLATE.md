@@ -1,5 +1,5 @@
 <!--
-Effects outside the frozen 12 in SCOPE.md are not merged before v1 is live.
+New effects are merged only if they are listed under Approved in SCOPE.md.
 Fixes to the existing 12 are always welcome. See CONTRIBUTING.md.
 -->
 
