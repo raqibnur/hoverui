@@ -76,7 +76,7 @@
       "name": "scramble-button",
       "type": "registry:component",
       "title": "Scramble Button",
-      "description": "The label decodes left to right over roughly 700ms, like a wavefront sweeping the word into place. Fires on hover and on :focus-visible; reduced motion jumps straight to the final text.",
+      "description": "The label decodes left to right over roughly 700ms, like a wavefront sweeping the word into place. Fires on hover and on :focus-visible; reduced motion jumps straight to the final text. On touch a press or a tap sets it off.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
