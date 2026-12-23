@@ -17,6 +17,7 @@ import PeekLinkPreview from "@/registry/hover/peek-link/preview";
 import RelayArrowButtonPreview from "@/registry/hover/relay-arrow-button/preview";
 import LensCardPreview from "@/registry/hover/lens-card/preview";
 import RowFloodPreview from "@/registry/hover/row-flood/preview";
+import SiblingRecedePreview from "@/registry/hover/sibling-recede/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -41,4 +42,5 @@ export const previews: Record<string, ComponentType> = {
   "relay-arrow-button": RelayArrowButtonPreview,
   "lens-card": LensCardPreview,
   "row-flood": RowFloodPreview,
+  "sibling-recede": SiblingRecedePreview,
 };

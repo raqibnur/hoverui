@@ -297,6 +297,19 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "sibling-recede",
+    title: "Sibling Recede",
+    group: "list",
+    description:
+      "The item you point at stays put while the rest step back, further the further away they are.",
+    motion: {
+      // Per step of distance, and only when the set was at rest.
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
