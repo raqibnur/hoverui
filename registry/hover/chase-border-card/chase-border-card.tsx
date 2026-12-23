@@ -43,10 +43,21 @@ const STOP_SLOPE = 1 / 0.23;
 const coastDegrees = (period: number) =>
   ((360 / period) * (STOP_MS / 1000)) / STOP_SLOPE;
 
-/** Ring opacity while the pointer or keyboard focus is on it. */
+/**
+ * Current rotation, decomposed from the live matrix so a coast can start mid-flight.
+ * The rotor's transform also carries translate(-50%,-50%), but a translation only ever
+ * lands in the matrix's e/f components — atan2 reads a and b, which are rotation alone.
+ */
+const angleNow = (el: HTMLElement) => {
+  const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+  const deg = (Math.atan2(m.b, m.a) * 180) / Math.PI;
+  return deg < 0 ? deg + 360 : deg;
+};
+
+/** Ring opacity while the pointer or keyboard focus is on it, or a scroll has it turning. */
 const RING_ACTIVE = "1";
 /**
- * Ring opacity with nothing on it — on every device, not just the ones without hover.
+ * Ring opacity with nothing on it and nothing turning it — on every device, not just the ones without hover.
  * docs/FIXES.md G8: let hover change emphasis rather than existence. SCOPE §8 gates the
  * *rotation* ("a gradient border rotates only while hovered"), not the border, so the
  * border is part of the card at rest and the chase is what hover adds. It also has to be
@@ -58,6 +69,18 @@ const RING_ACTIVE = "1";
  * this value instead of failing open to a fully lit border.
  */
 const RING_REST = "0.55";
+
+/** How much of the card should be on screen before it turns on touch. */
+const IN_VIEW = 0.6;
+/** How long it must stay there first, so that scrolling past does not spend the turn. */
+const SEEN_WAIT_MS = 200;
+/** One that stops short of that, being too tall or clipped, turns this long after it stops. */
+const IN_VIEW_WAIT_MS = 500;
+/**
+ * How long it then turns before coasting. With the coast it stays under five seconds, which
+ * is where WCAG 2.2.2 starts asking for a way to pause movement nobody asked for.
+ */
+const SEEN_TURN_MS = 4000;
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const MOTION_OK = "(prefers-reduced-motion: no-preference)";
@@ -88,6 +111,10 @@ const MOTION_OK = "(prefers-reduced-motion: no-preference)";
  * recoverable at any instant, and it is the reason the rotation lives on `transform`
  * rather than on a custom property: a matrix can be decomposed, a mid-flight keyframed
  * variable cannot.
+ *
+ * G8: where there is no hover the ring rests visible and still. The first time the card is
+ * on screen it brightens, turns for a few seconds and coasts to a stop. It begins and ends at
+ * rest, so a card already there when the page loads does so too.
  */
 export function ChaseBorderCard({
   chaseColor = "currentColor",
@@ -103,18 +130,16 @@ export function ChaseBorderCard({
   const hovering = React.useRef(false);
   const focused = React.useRef(false);
 
-  /**
-   * Current rotation, decomposed from the live matrix so a coast can start mid-flight.
-   * The rotor's transform also carries translate(-50%,-50%), but a translation only ever
-   * lands in the matrix's e/f components — atan2 reads a and b, which are rotation alone.
-   */
-  const angleNow = (el: HTMLElement) => {
-    const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-    const deg = (Math.atan2(m.b, m.a) * 180) / Math.PI;
-    return deg < 0 ? deg + 360 : deg;
-  };
+  /** The end of a turn that scrolling began. Undefined when none is under way. */
+  const turn = React.useRef<number | undefined>(undefined);
 
-  const spin = () => {
+  /** Read when the ring moves, so that a new period does not begin the scroll's turn again. */
+  const pace = React.useRef(period);
+  React.useEffect(() => {
+    pace.current = period;
+  }, [period]);
+
+  const spin = React.useCallback(() => {
     const el = rotor.current;
     if (!el) return;
     const from = angleNow(el);
@@ -122,9 +147,9 @@ export function ChaseBorderCard({
     el.style.transform = "";
     // Negative delay starts the animation at the phase it is already at, so re-entering
     // mid-coast continues the rotation instead of restarting it (G5).
-    el.style.animation = `hui-chase-spin ${period}s linear infinite`;
-    el.style.animationDelay = `-${(from / 360) * period}s`;
-  };
+    el.style.animation = `hui-chase-spin ${pace.current}s linear infinite`;
+    el.style.animationDelay = `-${(from / 360) * pace.current}s`;
+  }, []);
 
   /**
    * Stop turning. The cancel is unconditional and the easing is not: if a user turns on
@@ -132,7 +157,7 @@ export function ChaseBorderCard({
    * animation is this call, so gating the whole function would leave the rotor spinning
    * forever behind the ring.
    */
-  const stop = (eased: boolean) => {
+  const stop = React.useCallback((eased: boolean) => {
     const el = rotor.current;
     if (!el) return;
     const from = angleNow(el);
@@ -144,10 +169,10 @@ export function ChaseBorderCard({
     // reflow the browser coalesces both writes and nothing animates.
     void el.offsetWidth;
     el.style.transition = `transform ${STOP_MS}ms ${STOP_EASE}`;
-    el.style.transform = `translate(-50%, -50%) rotate(${from + coastDegrees(period)}deg)`;
-  };
+    el.style.transform = `translate(-50%, -50%) rotate(${from + coastDegrees(pace.current)}deg)`;
+  }, []);
 
-  const show = (on: boolean) => {
+  const show = React.useCallback((on: boolean) => {
     const el = ring.current;
     if (!el) return;
     // Removing rather than writing "0": the rest value lives in the var() fallback, so
@@ -155,7 +180,54 @@ export function ChaseBorderCard({
     // device whose only "leave" is a touch pointer being destroyed.
     if (on) el.style.setProperty("--hui-ring", RING_ACTIVE);
     else el.style.removeProperty("--hui-ring");
+  }, []);
+
+  /** The keyboard takes over a turn that scrolling began, and ends it its own way. */
+  const dropTurn = () => {
+    window.clearTimeout(turn.current);
+    turn.current = undefined;
   };
+
+  React.useEffect(() => {
+    // The root by way of its child, so a ref of the consumer's own on the root survives.
+    const el = ring.current?.parentElement;
+    if (!el) return;
+    if (window.matchMedia(FINE_POINTER).matches || !window.matchMedia(MOTION_OK).matches) return;
+
+    let wait: number | undefined;
+    const play = () => {
+      observer.disconnect();
+      // Asked again, because this can be minutes after the page loaded.
+      if (focused.current || !window.matchMedia(MOTION_OK).matches) return;
+      show(true);
+      spin();
+      turn.current = window.setTimeout(() => {
+        turn.current = undefined;
+        show(false);
+        stop(true);
+      }, SEEN_TURN_MS);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Started again at each step, so a card that is only scrolled past keeps its turn.
+        window.clearTimeout(wait);
+        const { isIntersecting, intersectionRatio } = entries[entries.length - 1];
+        if (!isIntersecting) return;
+        wait = window.setTimeout(play, intersectionRatio >= IN_VIEW ? SEEN_WAIT_MS : IN_VIEW_WAIT_MS);
+      },
+      { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, IN_VIEW] },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(wait);
+      if (turn.current === undefined) return;
+      window.clearTimeout(turn.current);
+      turn.current = undefined;
+      show(false);
+      stop(false);
+    };
+  }, [show, spin, stop]);
 
   const enter = () => {
     // G7 — read capability here rather than holding it in state: it only gates handler
@@ -189,6 +261,7 @@ export function ChaseBorderCard({
     const target = event.target;
     if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
     focused.current = true;
+    dropTurn();
     show(true);
     if (window.matchMedia(MOTION_OK).matches) spin();
   };
