@@ -29,8 +29,7 @@ const navItem = [
 ].join(" ");
 
 /**
- * GitHub's mark, drawn here rather than imported: `lucide-react` is in package.json but is
- * not load-bearing anywhere in the app, and one path is cheaper than making it so.
+ * GitHub's mark, drawn here rather than imported: one path is cheaper than an icon package.
  */
 function GitHubMark() {
   return (
