@@ -133,4 +133,12 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `tear-ticket`
   - [x] `plucked-list`
 - [ ] Batch 3 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 3 deployed
+- [x] Batch 3 deployed
+- [x] Choose batch 4, and add the Numbers group
+- [x] Build batch 4, one commit each, with touch from the start
+  - [x] `door-button`
+  - [x] `sundial-card`
+  - [x] `cut-word`
+  - [x] `tumbler-price`
+- [ ] Batch 4 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 4 deployed
