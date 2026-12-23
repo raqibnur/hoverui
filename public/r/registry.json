@@ -273,7 +273,7 @@
       "name": "relay-arrow-button",
       "type": "registry:component",
       "title": "Relay Arrow Button",
-      "description": "The arrow leaves through the corner it points at and its twin arrives from the opposite one a beat later. No JavaScript. Renders a button, or a link with as=\"a\". Pass icon to replace the arrow and iconClassName to style the window it passes through.",
+      "description": "The arrow leaves through the corner it points at and its twin arrives from the opposite one a beat later. The movement is all CSS, with a small script for touch. Renders a button, or a link with as=\"a\". Pass icon to replace the arrow and iconClassName to style the window it passes through. On touch a press runs the handoff, and a quick tap gets all of it.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
