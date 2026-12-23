@@ -506,6 +506,23 @@
       "categories": [
         "number"
       ]
+    },
+    {
+      "name": "gauge-stat",
+      "type": "registry:component",
+      "title": "Gauge Stat",
+      "description": "A dial whose needle swings from its peg to a value, runs a little past it and settles. Pass value, and min and max if the scale is not 0 to 100. The figure goes in children, in words: it sits in the open part of the dial and is all a screen reader gets, so say what is being measured as well. A mark on the scale always shows the value. className sets the width, needleClassName the colour of the needle and the mark, and the scale takes the text colour. Put it inside a link or button and it answers that control's hover and focus. On touch the needle rests at the value and swings there once, the first time it is scrolled to. Under reduced motion it rests at the value and the scale darkens.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/gauge-stat/gauge-stat.tsx",
+          "type": "registry:component",
+          "target": "components/hover/gauge-stat.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
     }
   ]
 }

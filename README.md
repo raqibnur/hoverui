@@ -93,6 +93,7 @@ Swap the slug to install any of them.
 | Slug | What it does |
 |---|---|
 | [`tumbler-price`](registry/hover/tumbler-price) | Each digit rolls the shortest way round to the new price, units first. |
+| [`gauge-stat`](registry/hover/gauge-stat) | A needle swings from its peg, runs past the value and settles on it. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.
@@ -140,6 +141,7 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | v2 batch 2: four more, three of them lists |
 | ✅ | v2 batch 3: four more, and the Images group |
 | ✅ | v2 batch 4: four more, and the Numbers group |
+| ✅ | v2 batch 5: four more |
 | ⬜ | Choose the next batch from the candidates in [`SCOPE.md`](SCOPE.md#candidates) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 
