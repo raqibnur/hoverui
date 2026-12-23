@@ -1,4 +1,4 @@
-export type EffectGroup = "button" | "card" | "text";
+export type EffectGroup = "button" | "card" | "text" | "list";
 
 /**
  * The motion signature shown in mono on each gallery tile. These are the real values from
@@ -107,6 +107,20 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "relay-arrow-button",
+    title: "Relay Arrow Button",
+    group: "button",
+    description:
+      "The arrow leaves through one corner and, a beat later, its twin arrives from the opposite one.",
+    motion: {
+      // The lead is the beat between one arrow going and the other coming, which SCOPE §16
+      // names as the effect. The release is the original landing back on the spring.
+      lead: "70ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
     slug: "spotlight-card",
     title: "Spotlight Card",
     group: "card",
@@ -163,6 +177,20 @@ export const effects: Effect[] = [
       // gradient backwards, which reads as a glitch. Both are what the component performs.
       release: "420ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "lens-card",
+    title: "Lens Card",
+    group: "card",
+    description:
+      "A soft lens shows a second image through the first, follows the cursor, and drifts home on leave.",
+    motion: {
+      // Tracking sits at the top of its band because the lag is what makes it read as glass.
+      // The release is the lens closing and going home on the spring.
+      track: "140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
   {
@@ -227,6 +255,36 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "peek-link",
+    title: "Peek Link",
+    group: "text",
+    description:
+      "An image rides just off the cursor, leaning against its speed and swinging upright when the hand stops.",
+    motion: {
+      // Position trails on 140ms. The release is the swing back upright, which runs whenever
+      // the hand stops and not only on leave.
+      track: "140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "glide-highlight",
+    title: "Glide Highlight",
+    group: "list",
+    description:
+      "One highlight travels between the items of a nav or list, stretching as it moves and gathering itself on arrival.",
+    motion: {
+      // Two edges on two clocks: 220ms on the edge facing the destination and 380ms on the
+      // one behind it. That 160ms gap is the stretch, so it is published as the lead. The
+      // release is the trailing edge going home, on the spring for hops up to 160px and on
+      // the out-curve past that, where 5% of overshoot would be too much.
+      lead: "160ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
@@ -243,10 +301,11 @@ export const groups: { id: EffectGroup; label: string; density: GroupDensity }[]
   { id: "button", label: "Buttons", density: "compact" },
   { id: "card", label: "Cards", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
+  { id: "list", label: "Lists", density: "compact" },
 ];
 
 /**
- * The rest of the frozen 12 (SCOPE.md), not yet built. These are metadata only — they
+ * Effects approved in SCOPE.md but not yet built. These are metadata only — they
  * never enter registry.json and never render a live preview. The gallery uses them to
  * show the finite, curated set as quiet placeholders so an empty section reads as
  * "curated and in progress", not "broken". Order matches SCOPE.md.

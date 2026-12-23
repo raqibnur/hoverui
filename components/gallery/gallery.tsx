@@ -5,12 +5,12 @@ import { effectsInGroup, groupProgress, groups, upcomingInGroup } from "@/lib/re
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * One section per group, driven entirely by lib/registry.ts — sections fill in as the frozen
- * 12 ship and the page never fabricates a tile. The same `groups` array feeds the nav in
+ * One section per group, driven entirely by lib/registry.ts — sections fill in as
+ * effects ship and the page never fabricates a tile. The same `groups` array feeds the nav in
  * components/site/site-header.tsx, so the two cannot disagree about what exists.
  *
- * Two columns at every width that fits them. Each group is four effects, so two columns is
- * a clean 2x2 with no orphan, and it gives every stage enough room that the effect is the
+ * Two columns at every width that fits them, with an odd last tile spanning both so a group
+ * never ends on an empty cell. It gives every stage enough room that the effect is the
  * thing you see first, not the grid.
  */
 export function Gallery() {

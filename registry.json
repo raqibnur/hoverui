@@ -234,6 +234,74 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "glide-highlight",
+      "type": "registry:component",
+      "title": "Glide Highlight",
+      "description": "One highlight shared by a whole nav or list. It travels to the item under the cursor, leading with the edge that faces it, and goes home to the item marked aria-current on leave. Items are the links and buttons inside it (change that with itemSelector), and the highlight copies their corner radius. Without an aria-current item there is no highlight at rest, including on touch. Borders and shadows on the highlight are clipped away; use a background.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/glide-highlight/glide-highlight.tsx",
+          "type": "registry:component",
+          "target": "components/hover/glide-highlight.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
+    },
+    {
+      "name": "peek-link",
+      "type": "registry:component",
+      "title": "Peek Link",
+      "description": "A link that carries an image beside the cursor, leaning with speed and swinging upright when the pointer stops. Keyboard focus shows it above the link, or below when there is no room. On devices without hover it rests as a small thumbnail in the text. The image is positioned inside the link, so an ancestor with overflow hidden will clip it, and it is hidden from assistive technology, so the label must stand on its own.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/peek-link/peek-link.tsx",
+          "type": "registry:component",
+          "target": "components/hover/peek-link.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
+    },
+    {
+      "name": "relay-arrow-button",
+      "type": "registry:component",
+      "title": "Relay Arrow Button",
+      "description": "The arrow leaves through the corner it points at and its twin arrives from the opposite one a beat later. No JavaScript. Renders a button, or a link with as=\"a\". Pass icon to replace the arrow and iconClassName to style the window it passes through.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/relay-arrow-button/relay-arrow-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/relay-arrow-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "lens-card",
+      "type": "registry:component",
+      "title": "Lens Card",
+      "description": "Two images in register and a soft lens that shows the second through the first. The lens waits on the card at rest on every device, follows the cursor, and drifts home on leave. Use as=\"a\" when the card is the link; otherwise put something focusable inside for keyboard users, with relative z-10 so the lens does not cover it. Both images should fill the card the same way, and the card needs a size of its own. The component pins position, isolation and overflow on its root.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/lens-card/lens-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/lens-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

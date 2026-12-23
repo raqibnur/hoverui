@@ -23,7 +23,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 const DESCRIPTION =
-  "Twelve hover effects. One file each. No dependencies. Installable with the shadcn CLI. Built for landing pages, not dashboards.";
+  "Hover effects, one file each. No dependencies. Installable with the shadcn CLI. Built for landing pages, not dashboards.";
 
 export const metadata: Metadata = {
   /*

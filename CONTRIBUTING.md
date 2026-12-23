@@ -5,15 +5,15 @@ an evening.
 
 ## New effects are approved first
 
-The twelve v1 effects are live. v2 is being chosen, and [`SCOPE.md`](SCOPE.md#v2) lists the
-candidates and what has been approved. Previous attempts at this project died by expanding
+v2 is being built in small batches, and [`SCOPE.md`](SCOPE.md#v2) lists the candidates and
+what has been approved. Previous attempts at this project died by expanding
 scope mid-build, so approval comes before code.
 
 So, concretely:
 
 - **An effect that is not under Approved in `SCOPE.md` will not be merged**, however good
   it is. Open an effect proposal issue first; the candidates table is not approval.
-- **Fixes to the existing twelve are always welcome** — motion bugs, accessibility gaps,
+- **Fixes to the existing effects are always welcome** — motion bugs, accessibility gaps,
   a stranded hover state on touch, a `Not this` an effect has drifted into.
 - **Anything that adds a dependency is out**, including small ones. See rule 2 below.
 
