@@ -5,7 +5,7 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 to 3 are live and batch 4 is approved.** See [v2](#v2) for all four, and for
+**v2 is under way: batches 1 to 4 are live and batch 5 is approved.** See [v2](#v2) for all five, and for
 what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
@@ -215,7 +215,7 @@ rest. Sweeping down the list strums it.
 **Not this:** a line that changes colour, or one that wobbles by itself.
 *Technique:* two halves of a line, each given a matrix that joins them at the cursor.
 
-Batch 4, approved 2026-12-23. Read-only until all four are live. It also approves a sixth
+Batch 4, approved 2026-12-23 and live the same day. It also approves a sixth
 group, **Numbers**: effects where the figure is what responds.
 
 ### 25. `door-button`
@@ -242,6 +242,32 @@ one step on, and the units go first.
 **Not this:** counting up from zero, or every wheel spinning the same way.
 *Technique:* a strip per digit holding only the figures it passes, moved by one transform.
 
+Batch 5, approved 2026-12-23. Read-only until all four are live.
+
+### 29. `gauge-stat`
+A needle rests on its peg. It swings to the value, runs past it and comes back, the way a real
+one does because it has weight. The figure is always printed; a mark shows where it will land.
+**Not this:** a progress bar filling, or a number counting up.
+*Technique:* one rotation worked out from a variable, on the spring.
+
+### 30. `avatar-part`
+A row of overlapping faces gives way like a crowd: the neighbours step aside by exactly what
+hides the one you point at, those further out bunch up, and the face itself never moves.
+**Not this:** the hovered face jumping up or growing.
+*Technique:* the overlap on each side is measured, and passed on in shrinking shares.
+
+### 31. `file-drawer`
+A finger flicking through a drawer. The file you point at comes up, and those in front of it
+tip towards you about their bottom edge, each less than the last. Those behind stay put.
+**Not this:** every item lifting the same way.
+*Technique:* a rise on one item, and a rotation in perspective on the ones in front.
+
+### 32. `echo-text`
+Outlines of the word are stacked behind it. They trail out on the far side from the cursor, the
+near ones covering the far ones, and swing across as it crosses.
+**Not this:** a blurred drop shadow.
+*Technique:* outlined copies filled with the paper colour, each moved a step further.
+
 ## Candidates
 
 Ideas, not permission. The names are working titles until approval. The last column is how
@@ -258,13 +284,9 @@ each would play on touch (`docs/MOTION.md` G8).
 | `louvre-image` | Images | Slats turn one after another to show a second image | Bars that only fade | Scroll |
 | `depth-image` | Images | Subject and background shift against each other | Zooming the whole photo | Slide |
 | `crop-image` | Images | The frame closes in on a detail while the photo holds still | A scale-up in a fixed frame | Scroll |
-| `echo-text` | Text & links | Outlined copies trail behind the word, away from the cursor | A blurred drop shadow | Slide |
 | `sag-text` | Text & links | The word hangs like a string, sags under the cursor and springs back | Letters jumping at random | Slide |
 | `bracket-link` | Text & links | Brackets spread from the centre and clasp the word | Brackets fading in at the ends | Press |
-| `file-drawer` | Lists | The file you point at rises, and the ones in front tip forward | Every item lifting the same way | Slide |
 | `breathe-panels` | Lists | One panel opens as its neighbours narrow, with no picture squashed | Animated widths | Press |
-| `avatar-part` | Lists | Overlapping faces part so one shows whole | The hovered face jumping up | Slide |
-| `gauge-stat` | Numbers | A needle swings to its value, overshoots and settles | A progress bar filling | Scroll |
 
 `halftone-button`, `compass-card` and `breathe-panels` move many pieces at once, so try those
 last.
