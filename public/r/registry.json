@@ -353,6 +353,23 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "fan-stack",
+      "type": "registry:component",
+      "title": "Fan Stack",
+      "description": "A stack of images that opens like a hand of cards, dealt away from the side the cursor came in on. Each child is one print, front first. Give the component the size of one print, and leave room around it, since the open fan is wider. Use as=\"a\" when the stack is the link; otherwise put something focusable inside for keyboard users. Rests half open on touch and under reduced motion.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/fan-stack/fan-stack.tsx",
+          "type": "registry:component",
+          "target": "components/hover/fan-stack.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

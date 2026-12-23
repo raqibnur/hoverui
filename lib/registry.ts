@@ -194,6 +194,19 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "fan-stack",
+    title: "Fan Stack",
+    group: "card",
+    description:
+      "A stack of prints opens like a hand of cards, dealt away from the side the cursor came in on.",
+    motion: {
+      // The deal is on the way open only. Closing squares every print up at once.
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
     slug: "stagger-text",
     title: "Stagger Text",
     group: "text",
