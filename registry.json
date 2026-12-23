@@ -93,7 +93,7 @@
       "name": "spotlight-card",
       "type": "registry:component",
       "title": "Spotlight Card",
-      "description": "A soft light sits beneath the card's surface and trails the cursor by 140ms, lifting the border and the weave as it passes. Keyboard focus holds the light at centre; on touch it rests lit. Reduced motion keeps the light and drops the travel.",
+      "description": "A soft light sits beneath the card's surface and trails the cursor by 140ms, lifting the border and the weave as it passes. Keyboard focus holds the light at centre; on touch the light comes up under a finger and follows it across. Reduced motion keeps the light and drops the travel. Inside something that scrolls sideways, pass touchAction: \"auto\" in style, and it answers a press alone.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {

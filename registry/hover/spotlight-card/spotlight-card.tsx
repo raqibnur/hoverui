@@ -44,6 +44,16 @@ const FADE_IN = "220ms";
 const FADE_OUT = "420ms";
 
 /**
+ * How long a finger has to stay before the card answers. Every scroll that starts here begins
+ * as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
+/** A quick tap keeps the light on this long, which is the whole of its fade in. */
+const PRESS_HOLD_MS = 220;
+
+const now = () => performance.now();
+
+/**
  * Technique (G12, G14, G15):
  *
  * Three layers sit between the card's surface and its content, all clipped to the card by
@@ -59,6 +69,11 @@ const FADE_OUT = "420ms";
  * position repaints that layer every frame. Instead the gradient is painted once into a
  * fixed-size span and the span is translated — transform only, so tracking is compositor
  * work. The two vars SCOPE §5 calls for are that translation, not the gradient's centre.
+ *
+ * G8: at rest the weave is the card. On touch the light comes up under a finger, trails it
+ * across, and fades where it lifts. `touch-action` leaves vertical swipes to the page and
+ * gives sideways ones to the card. Inside something that scrolls sideways, pass
+ * `touchAction: "auto"` in `style`, and it answers a press alone.
  *
  * The weave is genuinely static; it is not animated and does not move. It sits above the
  * light, and what it does there is the opposite of what this comment used to claim.
@@ -89,8 +104,19 @@ export function SpotlightCard({
    * what keeps this component free of the server/client snapshot problem that a
    * capability-driven render would introduce.
    */
-  const hoverCapable = React.useRef(false);
   const motionOk = React.useRef(false);
+  /** Hover and focus are held apart so one ending never cancels the other. */
+  const hovering = React.useRef(false);
+  const focused = React.useRef(false);
+  /** Where the cursor last was, so the light can go back to it after a finger. */
+  const cursor = React.useRef({ x: 0, y: 0 });
+  /**
+   * A finger on the card: where it is, and when the effect rose under it (0 while waiting).
+   * Apart from the cursor, which on a touchscreen laptop may be resting here as well.
+   */
+  const finger = React.useRef<{ x: number; y: number; since: number } | null>(null);
+  /** The next step of a touch: the wait before it answers, or the hold before it lets go. */
+  const step = React.useRef<number | undefined>(undefined);
 
   /**
    * G14 — the card's rectangle, measured once per enter instead of once per move. The
@@ -125,7 +151,13 @@ export function SpotlightCard({
 
   // A card unmounted while hovered — a filtered gallery, a route change — would otherwise
   // leave both listeners on window for the life of the page.
-  React.useEffect(() => () => detach.current?.(), []);
+  React.useEffect(
+    () => () => {
+      detach.current?.();
+      window.clearTimeout(step.current);
+    },
+    [],
+  );
 
   const setVars = (
     el: HTMLDivElement,
@@ -134,32 +166,39 @@ export function SpotlightCard({
     for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
   };
 
-  const enter = (event: React.PointerEvent<HTMLDivElement>) => {
+  /** Where a point falls, measured from the card's centre and held to the card. */
+  const aim = (el: HTMLDivElement, x: number, y: number) => {
+    const rect = boxOf(el);
+    const hold = (v: number, half: number) => Math.max(-half, Math.min(half, v)).toFixed(1);
+    setVars(el, {
+      "--hui-x": `${hold(x - (rect.left + rect.width / 2), rect.width / 2)}px`,
+      "--hui-y": `${hold(y - (rect.top + rect.height / 2), rect.height / 2)}px`,
+    });
+  };
+
+  /** Bring the light up at a point, for a cursor or a finger. */
+  const arrive = (x: number, y: number) => {
     const el = root.current;
     if (!el) return;
 
-    hoverCapable.current = window.matchMedia(
-      "(hover: hover) and (pointer: fine)",
-    ).matches;
     motionOk.current = window.matchMedia(
       "(prefers-reduced-motion: no-preference)",
     ).matches;
-    if (!hoverCapable.current) return;
 
     box.current = el.getBoundingClientRect();
     watchGeometry();
 
     // Place the light at the entry point with tracking suppressed, commit that position,
     // then re-arm. Without the reflow the light slides in from wherever it was left, which
-    // reads as a second cursor arriving late rather than the card lighting up.
+    // reads as a second cursor arriving late rather than the card lighting up. A light that
+    // is still on travels instead, because placing it would be a visible jump.
     if (motionOk.current) {
-      const rect = boxOf(el);
-      setVars(el, { "--hui-duration": "0ms" });
-      setVars(el, {
-        "--hui-x": `${(event.clientX - (rect.left + rect.width / 2)).toFixed(1)}px`,
-        "--hui-y": `${(event.clientY - (rect.top + rect.height / 2)).toFixed(1)}px`,
-      });
-      void el.offsetWidth;
+      if (el.style.getPropertyValue("--hui-on") !== "1") {
+        setVars(el, { "--hui-duration": "0ms" });
+        aim(el, x, y);
+        void el.offsetWidth;
+      }
+      aim(el, x, y);
       setVars(el, { "--hui-duration": TRACK, "--hui-ease": TRACK_EASE });
     }
 
@@ -168,21 +207,74 @@ export function SpotlightCard({
     setVars(el, { "--hui-on": "1", "--hui-scale": "1", "--hui-fade": FADE_IN });
   };
 
+  const enter = (event: React.PointerEvent<HTMLDivElement>) => {
+    // This path is for a cursor. A finger has its own below, on any device.
+    if (event.pointerType === "touch") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    hovering.current = true;
+    cursor.current = { x: event.clientX, y: event.clientY };
+    if (!finger.current) settle();
+  };
+
   // G14 — straight to the node. A setState here would re-render at pointer frequency.
   const move = (event: React.PointerEvent<HTMLDivElement>) => {
     const el = root.current;
-    if (!el || !hoverCapable.current || !motionOk.current) return;
-    const rect = boxOf(el);
-    setVars(el, {
-      "--hui-x": `${(event.clientX - (rect.left + rect.width / 2)).toFixed(1)}px`,
-      "--hui-y": `${(event.clientY - (rect.top + rect.height / 2)).toFixed(1)}px`,
-    });
+    if (!el) return;
+    if (event.pointerType === "touch") {
+      if (!finger.current || !event.isPrimary) return;
+      finger.current.x = event.clientX;
+      finger.current.y = event.clientY;
+      // While the press is still waiting, this only remembers where the finger has got to.
+      if (!finger.current.since) return;
+    } else {
+      if (!hovering.current) return;
+      cursor.current.x = event.clientX;
+      cursor.current.y = event.clientY;
+      if (finger.current) return;
+    }
+    if (motionOk.current) aim(el, event.clientX, event.clientY);
   };
 
-  const leave = () => {
+  const lightFinger = () => {
+    if (!finger.current) return;
+    finger.current.since = now();
+    settle();
+  };
+
+  const endTouch = (cancelled: boolean) => {
+    if (!finger.current) return;
+    window.clearTimeout(step.current);
+    // A tap can be over before the wait is. It was still a press, so it still plays. A
+    // scroll was not one.
+    if (!finger.current.since && !cancelled) lightFinger();
+    const left = cancelled
+      ? 0
+      : Math.max(0, PRESS_HOLD_MS - (now() - finger.current.since));
+    step.current = window.setTimeout(() => {
+      finger.current = null;
+      settle();
+    }, left);
+  };
+
+  /** Whatever still holds the light: a finger, the cursor, focus at the centre, or nothing. */
+  const settle = () => {
     const el = root.current;
     if (!el) return;
+    if (finger.current?.since) return arrive(finger.current.x, finger.current.y);
+    if (hovering.current) return arrive(cursor.current.x, cursor.current.y);
     detach.current?.();
+    if (focused.current) {
+      setVars(el, {
+        "--hui-x": "0px",
+        "--hui-y": "0px",
+        "--hui-duration": TRACK,
+        "--hui-ease": TRACK_EASE,
+        "--hui-on": "1",
+        "--hui-scale": "1",
+        "--hui-fade": FADE_IN,
+      });
+      return;
+    }
     // The light stays where it was and fades from there; sliding it home would animate a
     // position nobody is pointing at any more.
     setVars(el, {
@@ -202,19 +294,12 @@ export function SpotlightCard({
    * would otherwise light the card from a click rather than from the pointer.
    */
   const focus = (event: React.FocusEvent<HTMLDivElement>) => {
-    const el = root.current;
-    if (!el) return;
     const target = event.target;
-    if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
-    setVars(el, {
-      "--hui-x": "0px",
-      "--hui-y": "0px",
-      "--hui-duration": TRACK,
-      "--hui-ease": TRACK_EASE,
-      "--hui-on": "1",
-      "--hui-scale": "1",
-      "--hui-fade": FADE_IN,
-    });
+    const visible = target instanceof HTMLElement && target.matches(":focus-visible");
+    // A click elsewhere in the card also ends a light the keyboard had left on.
+    if (!visible && !focused.current) return;
+    focused.current = visible;
+    settle();
   };
 
   const blur = (event: React.FocusEvent<HTMLDivElement>) => {
@@ -222,7 +307,9 @@ export function SpotlightCard({
     if (!el) return;
     // Only rest when focus leaves the card entirely, not when it moves between children.
     if (event.relatedTarget instanceof Node && el.contains(event.relatedTarget)) return;
-    leave();
+    if (!focused.current) return;
+    focused.current = false;
+    settle();
   };
 
   /**
@@ -270,7 +357,25 @@ export function SpotlightCard({
       }}
       onPointerLeave={(e) => {
         props.onPointerLeave?.(e);
-        leave();
+        // A finger leaves the moment it lifts, and has already been dealt with.
+        if (e.pointerType === "touch") return;
+        hovering.current = false;
+        if (!finger.current) settle();
+      }}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (event.pointerType !== "touch" || !event.isPrimary) return;
+        window.clearTimeout(step.current);
+        finger.current = { x: event.clientX, y: event.clientY, since: 0 };
+        step.current = window.setTimeout(lightFinger, PRESS_WAIT_MS);
+      }}
+      onPointerUp={(event) => {
+        props.onPointerUp?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(false);
+      }}
+      onPointerCancel={(event) => {
+        props.onPointerCancel?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(true);
       }}
       onFocus={(e) => {
         props.onFocus?.(e);
@@ -294,6 +399,7 @@ export function SpotlightCard({
           position: "relative",
           isolation: "isolate",
           overflow: "hidden",
+          touchAction: "pan-y pinch-zoom",
           ...props.style,
         } as React.CSSProperties
       }
@@ -311,7 +417,7 @@ export function SpotlightCard({
        * charge permanently on every phone, which docs/DESIGN.md § Tokens forbids outright,
        * and it lit only this layer: the border annulus below never joined the coarse rest,
        * so touch got the half that darkens the surface and none of the half that reads as
-       * an edge. The weave carries the touch rest state instead — always painted, static,
+       * an edge. The weave carries the rest state instead, on touch as anywhere else — always painted, static,
        * and now in the card's own ink rather than the glow colour.
        */}
       <span
