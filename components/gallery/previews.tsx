@@ -29,6 +29,7 @@ import SundialCardPreview from "@/registry/hover/sundial-card/preview";
 import CutWordPreview from "@/registry/hover/cut-word/preview";
 import TumblerPricePreview from "@/registry/hover/tumbler-price/preview";
 import GaugeStatPreview from "@/registry/hover/gauge-stat/preview";
+import AvatarPartPreview from "@/registry/hover/avatar-part/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -65,4 +66,5 @@ export const previews: Record<string, ComponentType> = {
   "cut-word": CutWordPreview,
   "tumbler-price": TumblerPricePreview,
   "gauge-stat": GaugeStatPreview,
+  "avatar-part": AvatarPartPreview,
 };

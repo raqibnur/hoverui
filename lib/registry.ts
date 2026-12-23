@@ -439,6 +439,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "avatar-part",
+    title: "Avatar Part",
+    group: "list",
+    description:
+      "Overlapping faces step aside so the one you point at shows whole, and it never moves.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

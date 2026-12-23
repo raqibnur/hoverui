@@ -523,6 +523,23 @@
       "categories": [
         "number"
       ]
+    },
+    {
+      "name": "avatar-part",
+      "type": "registry:component",
+      "title": "Avatar Part",
+      "description": "A row of overlapping faces that step aside so the one under the cursor shows whole, without moving itself. The direct children are the faces. Overlap them with a negative margin, each covering the one before it, keep them on one row, and leave room at each end for the row to widen by the overlap. Name each face for screen readers, with alt text or an aria-label. A face's transform and transition are written inline while it runs, so put its own effects on an element inside. On touch the faces part under a press and hand over as a finger slides; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the chosen face comes to the front.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/avatar-part/avatar-part.tsx",
+          "type": "registry:component",
+          "target": "components/hover/avatar-part.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }

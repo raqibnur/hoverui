@@ -87,6 +87,7 @@ Swap the slug to install any of them.
 | [`sibling-recede`](registry/hover/sibling-recede) | The item you point at stays put; the rest step back by distance. |
 | [`dock-swell`](registry/hover/dock-swell) | A swell follows the cursor along a row that never changes width. |
 | [`plucked-list`](registry/hover/plucked-list) | The lines between rows are strings: cross one and it bends, slips off and rings. |
+| [`avatar-part`](registry/hover/avatar-part) | Overlapping faces step aside so the one you point at shows whole. |
 
 #### Numbers
 
