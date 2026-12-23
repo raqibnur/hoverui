@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 type BlurSwapLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "children"> & {
@@ -66,7 +68,16 @@ type BlurSwapLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "children"
  */
 
 /**
- * Technique — no JavaScript ships. A server component with no hooks and no handlers.
+ * How long a finger has to stay before the effect answers. Every scroll that starts on it
+ * begins as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
+/** The 400ms exchange, and a moment to read what arrived. */
+const PRESS_HOLD_MS = 700;
+
+/**
+ * Technique — the exchange is all CSS. The only JavaScript is for touch, where there is no
+ * hover to set it off.
  *
  * Both labels occupy one cell of an inline-level layout, so the box is the wider of the
  * two and neither state can shift anything: SCOPE §11 asks for identical space, and a
@@ -93,10 +104,9 @@ type BlurSwapLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "children"
  * rests in the arrived geometry — and it corrects an earlier claim in this file that G10
  * names the optical channel as one it keeps. It does not; it names opacity and colour.
  *
- * G8 — on touch and anywhere without hover the link rests showing `children`, sharp and
- * fully opaque, and the exchange never runs. That is the finished state rather than an
- * absent one: the label a reader needs is the one on screen. Nothing can strand, because
- * no handler exists to leave the pair half-swapped.
+ * G8 — without hover the link rests showing `children`, sharp and fully opaque. That is the
+ * finished state rather than an absent one: the label a reader needs is the one on screen. On
+ * touch a press runs the exchange, holds `swap` long enough to read, and goes back.
  *
  * G6 — the arriving label starts fully sized and fully soft rather than scaled down, so it
  * resolves out of a defocus instead of popping into existence.
@@ -108,6 +118,66 @@ export function BlurSwapLink({
   className,
   ...props
 }: BlurSwapLinkProps) {
+  /**
+   * G8: a finger has no hover, so on touch a press sets `data-hui-press` and the classes
+   * below treat it as arrival. A quick tap still gets all of it, a scroll cancels it, and it
+   * always clears itself. The host is found through its child, so a ref passed to this
+   * component is left alone.
+   */
+  const inner = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    const host = inner.current?.parentElement;
+    if (!host) return;
+    // The link or button around the label, as in the rules below, or the label itself.
+    const control =
+      host.closest<HTMLElement>("a,button,[role=button],summary") ?? host;
+    let step: number | undefined;
+    let pressed = false;
+    /** When this press began to play. 0 while it is still waiting. */
+    let playedAt = 0;
+
+    const play = () => {
+      playedAt = performance.now();
+      host.dataset.huiPress = "";
+    };
+    const rest = () => {
+      delete host.dataset.huiPress;
+    };
+    const down = (event: PointerEvent) => {
+      if (event.pointerType !== "touch" || !event.isPrimary) return;
+      window.clearTimeout(step);
+      pressed = true;
+      playedAt = 0;
+      step = window.setTimeout(play, PRESS_WAIT_MS);
+    };
+    const up = (event: PointerEvent) => {
+      if (!event.isPrimary || !pressed) return;
+      window.clearTimeout(step);
+      pressed = false;
+      // A tap can be over before the wait is. It was still a press.
+      if (!playedAt) play();
+      step = window.setTimeout(rest, PRESS_HOLD_MS - (performance.now() - playedAt));
+    };
+    const cancel = (event: PointerEvent) => {
+      if (!event.isPrimary || !pressed) return;
+      window.clearTimeout(step);
+      pressed = false;
+      // Even if this touch never played: a tap just before may have, and be waiting to clear.
+      rest();
+    };
+
+    control.addEventListener("pointerdown", down);
+    control.addEventListener("pointerup", up);
+    control.addEventListener("pointercancel", cancel);
+    return () => {
+      window.clearTimeout(step);
+      rest();
+      control.removeEventListener("pointerdown", down);
+      control.removeEventListener("pointerup", up);
+      control.removeEventListener("pointercancel", cancel);
+    };
+  }, []);
+
   /**
    * The lead is derived from the STATE, not bound to a span — and that distinction is the
    * whole correctness argument.
@@ -155,8 +225,12 @@ export function BlurSwapLink({
         // Resting state, and the timing a leave uses.
         "[--hui-swap:0] [--hui-duration:640ms] [--hui-lead:calc(640ms*0.375)] [--hui-out:none] [--hui-in:blur(var(--hui-depth))]",
         // Pointer trigger on the label itself. G7 — `pointer-fine` supplies (pointer: fine)
-        // and Tailwind's hover variant supplies (hover: hover), so a tap cannot latch it.
+        // and Tailwind's hover variant supplies (hover: hover), so a tap
+        // cannot latch it where touch is the main pointer. A touchscreen laptop with a mouse
+        // matches both, so there a tap holds it until the next tap or move elsewhere.
         "pointer-fine:hover:[--hui-swap:1] pointer-fine:hover:[--hui-duration:400ms] pointer-fine:hover:[--hui-lead:calc(400ms*0.375)] pointer-fine:hover:[--hui-out:blur(var(--hui-depth))] pointer-fine:hover:[--hui-in:none]",
+        // G8 — a finger, on the label or on the link around it.
+        "data-[hui-press]:[--hui-swap:1] data-[hui-press]:[--hui-duration:400ms] data-[hui-press]:[--hui-lead:calc(400ms*0.375)] data-[hui-press]:[--hui-out:blur(var(--hui-depth))] data-[hui-press]:[--hui-in:none]",
         // The host itself, when a consumer makes it focusable.
         "focus-visible:[--hui-swap:1] focus-visible:[--hui-duration:400ms] focus-visible:[--hui-lead:calc(400ms*0.375)] focus-visible:[--hui-out:blur(var(--hui-depth))] focus-visible:[--hui-in:none]",
         // The ordinary case: this sits inside a link or button with padding around it. The
@@ -190,6 +264,7 @@ export function BlurSwapLink({
        * It racks out: sharp and opaque idle, soft and gone once engaged.
        */}
       <span
+        ref={inner}
         className="col-start-1 row-start-1"
         style={{ ...baseTiming, filter: "var(--hui-out)", opacity: "calc(1 - var(--hui-swap))" }}
       >

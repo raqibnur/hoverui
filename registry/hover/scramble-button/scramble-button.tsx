@@ -53,6 +53,12 @@ const DECODE_DURATION = 700;
  */
 const LEAD_MS = 170;
 
+/**
+ * How long a finger has to stay before the label answers. Every scroll that starts on the
+ * button begins as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
+
 const getServerSnapshot = () => false;
 
 /**
@@ -89,6 +95,13 @@ export function ScrambleButton({
   const textRef = React.useRef<HTMLSpanElement>(null);
   const rafRef = React.useRef<number | null>(null);
   const startRef = React.useRef<number | null>(null);
+  /** The current label, for a decode that is still running when it changes. */
+  const labelRef = React.useRef(children);
+  React.useEffect(() => {
+    labelRef.current = children;
+  }, [children]);
+  /** Set while a touch is waiting out PRESS_WAIT_MS. */
+  const pressRef = React.useRef<number | null>(null);
 
   /**
    * G7, split into two independent checks instead of the single combined query
@@ -121,7 +134,7 @@ export function ScrambleButton({
     if (rafRef.current !== null) return;
     startRef.current = null;
     const el = textRef.current;
-    if (el) el.textContent = children;
+    if (el) el.textContent = labelRef.current;
   };
 
   const startDecode = () => {
@@ -136,9 +149,10 @@ export function ScrambleButton({
     // replay scramble → cut → scramble, the exact re-trigger flicker G5 exists to prevent.
     if (rafRef.current !== null) return;
 
-    const finalChars = Array.from(children);
-
     const step = (now: number) => {
+      // Read every frame. A tap decodes across its own click, and that click may be what
+      // changes the label ("Copy" to "Copied"). The word it lands on has to be the new one.
+      const finalChars = Array.from(labelRef.current);
       if (startRef.current === null) startRef.current = now;
       const elapsed = now - startRef.current;
 
@@ -197,16 +211,45 @@ export function ScrambleButton({
 
   const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
     props.onPointerEnter?.(e);
-    // G8 — touch resting state (part 1 of 2, see handleFocus for the other trigger):
-    // pointerCapable requires pointer:fine, so a tap's synthetic hover never reaches
-    // startDecode through this path.
-    if (!pointerCapable) return;
+    // G7: this path is for a cursor. A finger has its own below, on any device.
+    if (!pointerCapable || e.pointerType === "touch") return;
     startDecode();
   };
 
   const handlePointerLeave = (e: React.PointerEvent<HTMLButtonElement>) => {
     props.onPointerLeave?.(e);
     resolveToFinal();
+  };
+
+  const cancelPress = () => {
+    if (pressRef.current === null) return false;
+    window.clearTimeout(pressRef.current);
+    pressRef.current = null;
+    return true;
+  };
+
+  // G8: without hover the press is the trigger. The decode always runs to its end by itself,
+  // so a tap gets the whole word and lifting the finger has nothing to undo.
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    props.onPointerDown?.(e);
+    if (e.pointerType !== "touch" || !e.isPrimary) return;
+    cancelPress();
+    pressRef.current = window.setTimeout(() => {
+      pressRef.current = null;
+      startDecode();
+    }, PRESS_WAIT_MS);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    props.onPointerUp?.(e);
+    // A tap can be over before the wait is. It was still a press.
+    if (e.isPrimary && cancelPress()) startDecode();
+  };
+
+  const handlePointerCancel = (e: React.PointerEvent<HTMLButtonElement>) => {
+    props.onPointerCancel?.(e);
+    // A scroll took the touch over, so it was never a press.
+    if (e.isPrimary) cancelPress();
   };
 
   const handleFocus = (e: React.FocusEvent<HTMLButtonElement>) => {
@@ -218,11 +261,7 @@ export function ScrambleButton({
     // "fires on :focus-visible" (registry.json's own description) without a fake
     // React.FocusEvent.
     //
-    // G8 — touch resting state (part 2 of 2): a tap-focused button does not match
-    // :focus-visible in current browsers either, so this path is also closed to touch.
-    // Combined with the pointerCapable guard above, touch matches neither trigger — the
-    // label is always the finished string on touch, with no in-flight decode for a
-    // leave/blur to ever interrupt.
+    // A tap-focused button does not match it either, so a tap decodes once, from its press.
     if (!e.currentTarget.matches(":focus-visible")) return;
     startDecode();
   };
@@ -238,6 +277,7 @@ export function ScrambleButton({
   React.useEffect(() => {
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      if (pressRef.current !== null) window.clearTimeout(pressRef.current);
     };
   }, []);
 
@@ -247,10 +287,15 @@ export function ScrambleButton({
       aria-label={props["aria-label"] ?? children}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
       onFocus={handleFocus}
       onBlur={handleBlur}
       className={[
         "relative inline-flex items-center justify-center",
+        // The decode is the answer to a tap, so the browser's own flash is not needed.
+        "[-webkit-tap-highlight-color:transparent]",
         // Press feedback (G11, G12): written as an arbitrary `transform` property, not
         // the `scale-*` utility — in Tailwind v4 that utility emits the standalone
         // `scale` property, which neither transition below names, so it would snap

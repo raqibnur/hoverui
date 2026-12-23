@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 type SlideMarqueeLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "children"> & {
@@ -10,7 +12,16 @@ type SlideMarqueeLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "child
 };
 
 /**
- * Technique — no JavaScript ships. A server component with no hooks and no handlers.
+ * How long a finger has to stay before the effect answers. Every scroll that starts on it
+ * begins as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
+/** One whole slide. */
+const PRESS_HOLD_MS = 240;
+
+/**
+ * Technique — the movement is all CSS. The only JavaScript is for touch, where there is no
+ * hover to set it off.
  *
  * SCOPE §12's "Not this" is two independently animated spans, and it is right that the
  * illusion collapses if they disagree by a pixel. So there are not two animated things
@@ -90,13 +101,73 @@ type SlideMarqueeLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "child
  * registry description tells installers plainly that the slide is not a focus indicator and
  * their control must show one.
  *
- * G8 — on touch and anywhere without hover the link rests showing the label, still. That is
- * the finished state: a marquee at rest is a word, and no handler exists to strand it.
+ * G8 — without hover the link rests showing the label, still, which is the finished state: a
+ * marquee at rest is a word. On touch a press runs the slide.
  *
  * G6 — nothing appears from nothing; the arriving copy is already set and already full
  * size, waiting one line below the window.
  */
 export function SlideMarqueeLink({ children, className, ...props }: SlideMarqueeLinkProps) {
+  /**
+   * G8: a finger has no hover, so on touch a press sets `data-hui-press` and the classes
+   * below treat it as arrival. A quick tap still gets all of it, a scroll cancels it, and it
+   * always clears itself. The host is found through its child, so a ref passed to this
+   * component is left alone.
+   */
+  const inner = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    const host = inner.current?.parentElement;
+    if (!host) return;
+    // The link or button around the label, as in the rules below, or the label itself.
+    const control =
+      host.closest<HTMLElement>("a,button,[role=button],summary") ?? host;
+    let step: number | undefined;
+    let pressed = false;
+    /** When this press began to play. 0 while it is still waiting. */
+    let playedAt = 0;
+
+    const play = () => {
+      playedAt = performance.now();
+      host.dataset.huiPress = "";
+    };
+    const rest = () => {
+      delete host.dataset.huiPress;
+    };
+    const down = (event: PointerEvent) => {
+      if (event.pointerType !== "touch" || !event.isPrimary) return;
+      window.clearTimeout(step);
+      pressed = true;
+      playedAt = 0;
+      step = window.setTimeout(play, PRESS_WAIT_MS);
+    };
+    const up = (event: PointerEvent) => {
+      if (!event.isPrimary || !pressed) return;
+      window.clearTimeout(step);
+      pressed = false;
+      // A tap can be over before the wait is. It was still a press.
+      if (!playedAt) play();
+      step = window.setTimeout(rest, PRESS_HOLD_MS - (performance.now() - playedAt));
+    };
+    const cancel = (event: PointerEvent) => {
+      if (!event.isPrimary || !pressed) return;
+      window.clearTimeout(step);
+      pressed = false;
+      // Even if this touch never played: a tap just before may have, and be waiting to clear.
+      rest();
+    };
+
+    control.addEventListener("pointerdown", down);
+    control.addEventListener("pointerup", up);
+    control.addEventListener("pointercancel", cancel);
+    return () => {
+      window.clearTimeout(step);
+      rest();
+      control.removeEventListener("pointerdown", down);
+      control.removeEventListener("pointerup", up);
+      control.removeEventListener("pointercancel", cancel);
+    };
+  }, []);
+
   return (
     <span
       {...props}
@@ -121,8 +192,12 @@ export function SlideMarqueeLink({ children, className, ...props }: SlideMarquee
         // Resting state, and the timing a leave uses.
         "[--hui-slide:0] [--hui-duration:400ms]",
         // Pointer trigger on the label itself. G7 — `pointer-fine` supplies (pointer: fine)
-        // and Tailwind's hover variant supplies (hover: hover), so a tap cannot latch it.
+        // and Tailwind's hover variant supplies (hover: hover), so a tap
+        // cannot latch it where touch is the main pointer. A touchscreen laptop with a mouse
+        // matches both, so there a tap holds it until the next tap or move elsewhere.
         "pointer-fine:hover:[--hui-slide:1] pointer-fine:hover:[--hui-duration:240ms]",
+        // G8 — a finger, on the label or on the link around it.
+        "data-[hui-press]:[--hui-slide:1] data-[hui-press]:[--hui-duration:240ms]",
         // The host itself, when a consumer makes it focusable.
         "focus-visible:[--hui-slide:1] focus-visible:[--hui-duration:240ms]",
         // G9 — and when the host IS the focusable thing, it owes a visible state that does
@@ -171,7 +246,7 @@ export function SlideMarqueeLink({ children, className, ...props }: SlideMarquee
        * line box, and the host is left free to paint an outline, a border and anything else
        * outside it.
        */}
-      <span className="relative block [clip-path:inset(0)] [&&]:leading-[1.35]">
+      <span ref={inner} className="relative block [clip-path:inset(0)] [&&]:leading-[1.35]">
       {/*
        * The ruler. In normal flow so it gives the window exactly one line of height, drawn
        * as generated content so it is never found, read, or copied.

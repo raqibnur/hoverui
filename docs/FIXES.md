@@ -18,6 +18,7 @@ in a list.
 | G6 | `scale(0)` or fade from nothing | Start at `scale(0.96)` with `opacity: 0` |
 | G7 | Ungated JS pointer listener | Gate on `window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)")`, stored in state, checked before writing any var. Subscribe to `change` and clean up on unmount. Folding reduced motion in here satisfies G10's handler half in one line |
 | G8 | Content that only exists on hover | Move it into the resting state at reduced emphasis, and let hover change emphasis rather than existence. If the effect dies without the reveal, it is a cut, not a fix |
+| G8 | Nothing happens under a finger | Add a press, slide or scroll version from the table in `MOTION.md`, copying the reference effect named there. Never loosen the G7 hover gate to get one: hover latches on touch |
 | G9 | Missing `:focus-visible` | Add the effect's arrival state as a static transform, plus `focus-visible:outline-none` with a visible ring. Never leave focus with no visual change, and never delete the gate instead |
 | G10 | Missing reduced-motion branch | `motion-reduce:[transform:none]` plus, where the effect carries information, `motion-reduce:[transition:opacity_200ms_ease]`. Remove movement, keep meaning |
 | G11 | No `:active` on a pressable | `active:[transform:...scale(0.97)]`, preserving any existing offset so the element does not jump on press |

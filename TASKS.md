@@ -117,7 +117,12 @@ Candidates and approval rules are in `SCOPE.md`.
 - [x] Batch 2 deployed
 - [ ] Touch pilot: `row-flood` (press), `dock-swell` (slide), `fan-stack` (scroll)
   - [x] Built and reviewed
-  - [ ] Tried on a real phone
-  - [ ] If it feels right: write touch into `docs/MOTION.md` G7 and G8, then convert the rest
+  - [x] Approved
+  - [x] Touch written into `docs/MOTION.md` G7 and G8
+- [ ] Touch for the rest
+  - [x] Press: `liquid-fill-button`, `relay-arrow-button`, `scramble-button`, `border-trace-button`, `blur-swap-link`, `slide-marquee-link`
+  - [ ] Slide: `lens-card`, `spotlight-card`, `glide-highlight`, `sibling-recede`, `tilt-card`
+  - [ ] Scroll: `stagger-text`, `draw-underline`, `reveal-card`, `chase-border-card`
+  - [ ] Press effects tried on a real phone
 - [ ] One clip a week
 - [ ] Collect candidates for batch 3

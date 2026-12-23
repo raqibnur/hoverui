@@ -26,6 +26,11 @@ const ENTER_EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
  * and pulls back reluctantly. This is where the personality lives (G3, G4).
  */
 const LEAVE_DURATION = "420ms";
+/**
+ * How long a finger has to stay before the button answers. Every scroll that starts on it
+ * begins as a press, and without this each one would flash it.
+ */
+const PRESS_WAIT_MS = 70;
 const LEAVE_EASE = "cubic-bezier(0.34, 1.4, 0.64, 1)";
 
 /**
@@ -40,10 +45,15 @@ const LEAVE_EASE = "cubic-bezier(0.34, 1.4, 0.64, 1)";
  * Radius % is resolved by CSS against sqrt((w²+h²)/2) (the RMS diagonal). A radius of
  * 150% therefore clears the full rectangle from any corner-anchored origin.
  *
- * G6: resting radius is 2% (non-zero — objects do not pop from nothing).
+ * G6: resting radius is 0. A flood starts at the point of contact, so growing from a point is
+ * its honest beginning. The 2% this used to rest at showed as a speck on the finished button,
+ * and on touch the speck stayed wherever the finger had lifted.
  */
-const FILL_RADIUS_REST = "2%";
+const FILL_RADIUS_REST = "0%";
 const FILL_RADIUS_FULL = "150%";
+
+/** G10 for the touch path, which cannot use the query below: a finger never matches it. */
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**
  * G7's single query, subscribed rather than copied into state by an effect.
@@ -78,17 +88,30 @@ export function LiquidFillButton({
   fillTextColor,
   className,
   children,
+  onPointerDown,
+  onPointerUp,
+  onPointerCancel,
   ...props
 }: LiquidFillButtonProps) {
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   const fillRef = React.useRef<HTMLSpanElement>(null);
   const labelRef = React.useRef<HTMLSpanElement>(null);
+  /** Whether a cursor is holding the fill, which a passing touch must not drain either. */
+  const hovering = React.useRef(false);
+  /** Whether keyboard focus is holding the fill, which a passing touch must not drain. */
+  const focused = React.useRef(false);
+  /** The next step of a touch: the wait before the fill, or the hold before the retreat. */
+  const step = React.useRef<number | undefined>(undefined);
+  /** Where a press landed, and when it began to fill. 0 while it is still waiting. */
+  const press = React.useRef<{ x: number; y: number; filledAt: number } | null>(null);
+
+  React.useEffect(() => () => window.clearTimeout(step.current), []);
 
   /**
    * Gate: only arm pointer handlers for real cursors, and never under reduced motion
    * (G7). Changes arrive at human frequency, so a re-render on each one is acceptable
-   * (G14). When capable is false (touch or reduced motion), the fill still appears but
-   * snaps without animation, preserving meaning (G10).
+   * (G14). When capable is false under a cursor (reduced motion), the fill still appears
+   * but snaps without animation, preserving meaning (G10). Touch has its own path below.
    *
    * Subscribed rather than copied into state by an effect — see the note on the module
    * constants above.
@@ -116,27 +139,23 @@ export function LiquidFillButton({
       animated: boolean;
     },
   ) => {
-    // G15 fix: strict ordering guarantees the origin mutation is committed while the
-    // clip-path transition is `none`, so only the radius change interpolates.
-    // Order: removeProperty("transition") → set --fill-x/--fill-y → force reflow →
-    //        set transition → set --fill-radius.
-    // Setting the origin AFTER removing the transition — and BEFORE the reflow — ensures
-    // the browser records the new origin as the transition start-state. Any previous
-    // armed transition is cancelled first, so the origin can never slide from a prior
-    // entry/exit point. Applies on both enter and leave (G15).
-    fill.style.removeProperty("transition");
-
-    // Position vars are set on the button so they cascade into the fill span.
-    const btn = buttonRef.current;
-    if (btn) {
-      btn.style.setProperty("--fill-x", opts.x);
-      btn.style.setProperty("--fill-y", opts.y);
+    // G15: the origin may only move while that cannot be seen, which is when nothing is
+    // showing or when the circle covers the button from any origin (its far corner is 141.4%
+    // away). It is moved with the transition off and a reflow after, so it never slides.
+    //
+    // Part-way, the origin stays and only the radius is retargeted, from wherever it has got
+    // to (G5). A second tap mid-retreat, or a scroll that cancels a fill, then turns round
+    // instead of jumping.
+    const live = parseFloat(getComputedStyle(fill).clipPath.replace("circle(", "")) || 0;
+    if (!opts.animated || live < 1 || live > 142) {
+      fill.style.removeProperty("transition");
+      fill.style.setProperty("--fill-radius", `${live}%`);
+      // Set on the button so they cascade into the fill span.
+      buttonRef.current?.style.setProperty("--fill-x", opts.x);
+      buttonRef.current?.style.setProperty("--fill-y", opts.y);
+      void fill.offsetWidth;
     }
-
     if (opts.animated) {
-      // `void` is already an allowed expression statement, so the disable directive that
-      // used to sit here reported as unused.
-      void fill.offsetWidth; // force reflow: pins origin before transition is re-armed
       fill.style.setProperty(
         "transition",
         `clip-path ${opts.transitionDuration} ${opts.transitionEase}`,
@@ -166,6 +185,18 @@ export function LiquidFillButton({
   };
 
   /**
+   * A point on screen as % of the button. Kept inside it, because a finger can lift anywhere
+   * and the full circle only just covers the button from its corners.
+   */
+  const pointAt = (clientX: number, clientY: number) => {
+    const box = buttonRef.current?.getBoundingClientRect();
+    if (!box) return { x: "50%", y: "50%" };
+    const share = (at: number, size: number) =>
+      `${Math.min(100, Math.max(0, (at / size) * 100)).toFixed(2)}%`;
+    return { x: share(clientX - box.left, box.width), y: share(clientY - box.top, box.height) };
+  };
+
+  /**
    * On pointer enter: record where the cursor crossed the button edge as % of the
    * button's own bounding box. These become the clip-path origin, so the circle provably
    * originates at the entry pixel (G15). Left-edge entry → --fill-x ≈ 0% → circle
@@ -174,20 +205,17 @@ export function LiquidFillButton({
    *
    * Under reduced motion (capable = false): jump to filled state with no animation.
    * Movement is removed; colour change is kept so meaning survives (G10).
+   *
+   * Part-way through a fill or a retreat the origin stays where it was; see applyFill.
    */
   const enter = (e: React.PointerEvent<HTMLButtonElement>) => {
+    // A finger fires this too. Its fill comes from the press handlers below.
+    if (e.pointerType === "touch") return;
+    hovering.current = true;
     const fill = fillRef.current;
     if (!fill) return;
-    const btn = buttonRef.current;
-    if (!btn) return;
-
-    const box = btn.getBoundingClientRect();
-    const fx = (((e.clientX - box.left) / box.width) * 100).toFixed(2) + "%";
-    const fy = (((e.clientY - box.top) / box.height) * 100).toFixed(2) + "%";
-
     applyFill(fill, labelRef.current, {
-      x: fx,
-      y: fy,
+      ...pointAt(e.clientX, e.clientY),
       radius: FILL_RADIUS_FULL,
       transitionDuration: ENTER_DURATION,
       transitionEase: ENTER_EASE,
@@ -200,23 +228,17 @@ export function LiquidFillButton({
    * On pointer leave: record the exit point and retract the circle toward it.
    * Setting the origin to the exit point makes the collapse directionally honest — the
    * flood retreats toward where the cursor left (G15).
+   *
+   * Part-way through a fill or a retreat the origin stays where it was; see applyFill.
    */
   const leave = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "touch") return;
+    hovering.current = false;
     const fill = fillRef.current;
     if (!fill) return;
-    const btn = buttonRef.current;
-    if (!btn) return;
-
     if (capable) {
-      const box = btn.getBoundingClientRect();
-      const fx =
-        (((e.clientX - box.left) / box.width) * 100).toFixed(2) + "%";
-      const fy =
-        (((e.clientY - box.top) / box.height) * 100).toFixed(2) + "%";
-
       applyFill(fill, labelRef.current, {
-        x: fx,
-        y: fy,
+        ...pointAt(e.clientX, e.clientY),
         radius: FILL_RADIUS_REST,
         transitionDuration: LEAVE_DURATION,
         transitionEase: LEAVE_EASE,
@@ -236,18 +258,61 @@ export function LiquidFillButton({
   };
 
   /**
+   * G8 — a finger has no hover, so on touch the press is the effect: the fill grows from
+   * where the finger lands and retreats to where it lifts. A quick tap still gets the whole
+   * fill. A scroll cancels it.
+   */
+  const touchFill = (x: number, y: number, filled: boolean) => {
+    const fill = fillRef.current;
+    if (!fill) return;
+    applyFill(fill, labelRef.current, {
+      ...pointAt(x, y),
+      radius: filled ? FILL_RADIUS_FULL : FILL_RADIUS_REST,
+      transitionDuration: filled ? ENTER_DURATION : LEAVE_DURATION,
+      transitionEase: filled ? ENTER_EASE : LEAVE_EASE,
+      animated: !window.matchMedia(REDUCED_QUERY).matches,
+    });
+  };
+
+  const startPress = () => {
+    if (!press.current) return;
+    press.current.filledAt = performance.now();
+    touchFill(press.current.x, press.current.y, true);
+  };
+
+  const endPress = (e: React.PointerEvent<HTMLButtonElement>, cancelled: boolean) => {
+    if (!e.isPrimary || !press.current) return;
+    window.clearTimeout(step.current);
+    // A tap can be over before the wait is. It was still a press, so it still fills. A
+    // scroll was not one.
+    if (!press.current.filledAt && !cancelled) startPress();
+    const { x, y, filledAt } = press.current;
+    press.current = null;
+    // A cancel carries no position, so that one goes back to where it began. It also ends
+    // at once, and does so even if this touch never filled: a tap just before may have.
+    const to = cancelled ? { x, y } : { x: e.clientX, y: e.clientY };
+    const retreat = () => {
+      if (!focused.current && !hovering.current) touchFill(to.x, to.y, false);
+    };
+    if (cancelled) return retreat();
+    const left = parseFloat(ENTER_DURATION) - (performance.now() - filledAt);
+    step.current = window.setTimeout(retreat, Math.max(0, left));
+  };
+
+  /**
    * G9 — Keyboard arrival state.
    * A keyboard user has no cursor position, so the fill appears centred and fully
    * covering — the same visual result a mouse user sees, without directional tracking.
-   * Written via style.setProperty (G14). Focus fires for both mouse and keyboard; the
-   * fill is idempotent if already shown by the pointer enter handler.
+   * Written via style.setProperty (G14). A click or a tap focuses the button too, and
+   * must not latch the fill on, so only :focus-visible counts.
    * Animation is omitted on focus: keyboard users do not watch an approach, so the
    * animated entry adds no meaning and could be distracting.
    */
   const onFocus = () => {
     const fill = fillRef.current;
     const btn = buttonRef.current;
-    if (!fill || !btn) return;
+    if (!fill || !btn || !btn.matches(":focus-visible")) return;
+    focused.current = true;
 
     // Centre the origin; radius grows to full coverage (G9).
     btn.style.setProperty("--fill-x", "50%");
@@ -268,7 +333,8 @@ export function LiquidFillButton({
    */
   const onBlur = () => {
     const fill = fillRef.current;
-    if (!fill) return;
+    if (!fill || !focused.current) return;
+    focused.current = false;
 
     fill.style.removeProperty("transition");
     fill.style.setProperty("--fill-radius", FILL_RADIUS_REST);
@@ -285,6 +351,21 @@ export function LiquidFillButton({
       ref={buttonRef}
       onPointerEnter={enter}
       onPointerLeave={leave}
+      onPointerDown={(e) => {
+        onPointerDown?.(e);
+        if (e.pointerType !== "touch" || !e.isPrimary) return;
+        window.clearTimeout(step.current);
+        press.current = { x: e.clientX, y: e.clientY, filledAt: 0 };
+        step.current = window.setTimeout(startPress, PRESS_WAIT_MS);
+      }}
+      onPointerUp={(e) => {
+        onPointerUp?.(e);
+        endPress(e, false);
+      }}
+      onPointerCancel={(e) => {
+        onPointerCancel?.(e);
+        endPress(e, true);
+      }}
       onFocus={onFocus}
       onBlur={onBlur}
       style={
@@ -305,6 +386,8 @@ export function LiquidFillButton({
       className={[
         // Base layout
         "inline-flex items-center justify-center",
+        // The fill is the answer to a tap, so the browser's own flash is not needed.
+        "[-webkit-tap-highlight-color:transparent]",
         // Press feedback: compositor-only scale (G11, G12).
         // Written as an arbitrary transform, not the `scale-*` shorthand: in Tailwind v4
         // that utility emits the standalone `scale` property, which neither transition
@@ -338,14 +421,14 @@ export function LiquidFillButton({
     >
       {/*
        * Fill layer: absolutely positioned, full-size, z-index below the label.
-       * Background is the fill colour. clip-path grows from a 2% circle at the entry
+       * Background is the fill colour. clip-path grows from the entry
        * pixel to a 150% circle covering the whole button (G6, G12, G15).
        *
        * The fill is NOT the button's background-image. It is a child element behind the
        * label. This means any consumer bg-* class on the button sets the button's own
        * background-color, which shows through wherever clip-path leaves the fill layer
        * absent — robustness: fill works above any consumer background (G8 resting state
-       * still shows the button's own background colour through the tiny 2% circle).
+       * shows the button's own background colour).
        *
        * Transition is written by applyFill() via style.setProperty() (G14). It is never
        * set here as a Tailwind class so it cannot conflict with the button element's
@@ -360,7 +443,7 @@ export function LiquidFillButton({
             position: "absolute",
             inset: 0,
             background: fillColor,
-            // clip-path is compositor-only (G12). Radius starts at 2% (G6: not from 0).
+            // clip-path is compositor-only (G12). Radius starts at a point (G6, above).
             // Origin reads --fill-x / --fill-y inherited from the button element (G15).
             clipPath:
               "circle(var(--fill-radius) at var(--fill-x) var(--fill-y))",
