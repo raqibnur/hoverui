@@ -228,6 +228,20 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "peek-link",
+    title: "Peek Link",
+    group: "text",
+    description:
+      "An image rides just off the cursor, leaning against its speed and swinging upright when the hand stops.",
+    motion: {
+      // Position trails on 140ms. The release is the swing back upright, which runs whenever
+      // the hand stops and not only on leave.
+      track: "140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
     slug: "glide-highlight",
     title: "Glide Highlight",
     group: "list",

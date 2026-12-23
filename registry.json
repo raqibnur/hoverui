@@ -251,6 +251,23 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "peek-link",
+      "type": "registry:component",
+      "title": "Peek Link",
+      "description": "A link that carries an image beside the cursor, leaning with speed and swinging upright when the pointer stops. Keyboard focus shows it above the link, or below when there is no room. On devices without hover it rests as a small thumbnail in the text. The image is positioned inside the link, so an ancestor with overflow hidden will clip it, and it is hidden from assistive technology, so the label must stand on its own.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/peek-link/peek-link.tsx",
+          "type": "registry:component",
+          "target": "components/hover/peek-link.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }
