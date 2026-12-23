@@ -14,6 +14,7 @@ import BlurSwapLinkPreview from "@/registry/hover/blur-swap-link/preview";
 import SlideMarqueeLinkPreview from "@/registry/hover/slide-marquee-link/preview";
 import GlideHighlightPreview from "@/registry/hover/glide-highlight/preview";
 import PeekLinkPreview from "@/registry/hover/peek-link/preview";
+import LensCardPreview from "@/registry/hover/lens-card/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -35,4 +36,5 @@ export const previews: Record<string, ComponentType> = {
   "slide-marquee-link": SlideMarqueeLinkPreview,
   "glide-highlight": GlideHighlightPreview,
   "peek-link": PeekLinkPreview,
+  "lens-card": LensCardPreview,
 };

@@ -166,6 +166,20 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "lens-card",
+    title: "Lens Card",
+    group: "card",
+    description:
+      "A soft lens shows a second image through the first, follows the cursor, and drifts home on leave.",
+    motion: {
+      // Tracking sits at the top of its band because the lag is what makes it read as glass.
+      // The release is the lens closing and going home on the spring.
+      track: "140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
     slug: "stagger-text",
     title: "Stagger Text",
     group: "text",

@@ -268,6 +268,23 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "lens-card",
+      "type": "registry:component",
+      "title": "Lens Card",
+      "description": "Two images in register and a soft lens that shows the second through the first. The lens waits on the card at rest on every device, follows the cursor, and drifts home on leave. Use as=\"a\" when the card is the link; otherwise put something focusable inside for keyboard users, with relative z-10 so the lens does not cover it. Both images should fill the card the same way, and the card needs a size of its own. The component pins position, isolation and overflow on its root.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/lens-card/lens-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/lens-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }
