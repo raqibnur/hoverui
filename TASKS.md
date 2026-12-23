@@ -114,6 +114,10 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `dock-swell`
   - [x] `fan-stack`
 - [ ] Batch 2 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 2 deployed
+- [x] Batch 2 deployed
+- [ ] Touch pilot: `row-flood` (press), `dock-swell` (slide), `fan-stack` (scroll)
+  - [x] Built and reviewed
+  - [ ] Tried on a real phone
+  - [ ] If it feels right: write touch into `docs/MOTION.md` G7 and G8, then convert the rest
 - [ ] One clip a week
 - [ ] Collect candidates for batch 3

@@ -21,6 +21,11 @@ const FILL_MS = 220;
  * empty has nothing to show, so a spring would only look like stopping early.
  */
 const DRAIN_MS = 380;
+/**
+ * How long a finger has to stay before the row answers. Every scroll that starts on a row
+ * begins as a press, and without this each one would flash it.
+ */
+const PRESS_WAIT_MS = 70;
 const OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
@@ -58,7 +63,9 @@ const isEmpty = (el: HTMLElement) => {
  * and let the row be the control. Colours set inside `children` apply to both copies; use
  * opacity for quieter text and it will follow the flood.
  *
- * G8: at rest the row is a plain, complete row. Touch never floods it.
+ * G8: at rest the row is a plain, complete row. A finger has no hover, so on touch the
+ * press is the effect: the row fills from the edge nearer the finger and drains when it
+ * lifts. A quick tap still gets the whole fill. A scroll cancels it.
  */
 export function RowFlood({
   as = "a",
@@ -77,6 +84,12 @@ export function RowFlood({
   const focused = React.useRef(false);
   /** Set on arrival, until the first move has said which way the pointer was travelling. */
   const arriving = React.useRef(false);
+  /** The next step of a touch: the wait before the fill, or the hold before the drain. */
+  const step = React.useRef<number | undefined>(undefined);
+  /** Where a press will fill from, and when it began to. 0 while it is still waiting. */
+  const press = React.useRef<{ edge: Edge; filledAt: number } | null>(null);
+
+  React.useEffect(() => () => window.clearTimeout(step.current), []);
 
   const fill = (from: Edge) => {
     const el = flood.current;
@@ -144,13 +157,56 @@ export function RowFlood({
     return from.top + from.height / 2 < box.top + box.height / 2 ? "top" : "bottom";
   };
 
+  const startPress = () => {
+    if (!press.current) return;
+    press.current.filledAt = performance.now();
+    fill(press.current.edge);
+  };
+
+  const release = (to: Edge) => {
+    if (!focused.current && !hovering.current) drain(to);
+  };
+
+  const endPress = (clientY: number, cancelled: boolean) => {
+    if (!press.current) return;
+    window.clearTimeout(step.current);
+    // A tap can be over before the wait is. It was still a press, so it still fills. A
+    // scroll was not one.
+    if (!press.current.filledAt && !cancelled) startPress();
+    const { edge, filledAt } = press.current;
+    press.current = null;
+    // Drained even if this touch never filled it: a tap just before may have, and this
+    // touch took over from its drain. A cancel carries no position, so it goes back the way
+    // it came.
+    if (cancelled) return release(edge);
+    const to = edgeAt(clientY);
+    const left = Math.max(0, FILL_MS - (performance.now() - filledAt));
+    step.current = window.setTimeout(() => release(to), left);
+  };
+
   return (
     <Tag
       {...props}
       ref={row}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (event.pointerType !== "touch" || !event.isPrimary) return;
+        window.clearTimeout(step.current);
+        press.current = { edge: edgeAt(event.clientY), filledAt: 0 };
+        step.current = window.setTimeout(startPress, PRESS_WAIT_MS);
+      }}
+      onPointerUp={(event) => {
+        props.onPointerUp?.(event);
+        if (event.isPrimary) endPress(event.clientY, false);
+      }}
+      onPointerCancel={(event) => {
+        props.onPointerCancel?.(event);
+        if (event.isPrimary) endPress(event.clientY, true);
+      }}
       onPointerEnter={(event) => {
         props.onPointerEnter?.(event);
-        // G7: a tap must not flood the row, on a touchscreen laptop either.
+        // G7: this path is for a cursor. A finger has its own above, on any device, and one
+        // that ends when it lifts.
         if (event.pointerType === "touch" || !window.matchMedia(FINE_POINTER).matches) return;
         hovering.current = true;
         arriving.current = true;
@@ -189,7 +245,8 @@ export function RowFlood({
         if (!hovering.current) drain(edgeOf(event.relatedTarget));
       }}
       className={[
-        "block",
+        // The flood is the answer to a tap, so the browser's own grey flash is not needed.
+        "block [-webkit-tap-highlight-color:transparent]",
         "focus-visible:outline-none focus-visible:ring-2",
         // G11: only when the row is itself the pressable thing.
         as === "a"
