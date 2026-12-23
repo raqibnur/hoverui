@@ -110,7 +110,7 @@
       "name": "tilt-card",
       "type": "registry:component",
       "title": "Tilt Card",
-      "description": "The card turns up to eight degrees toward the cursor, with a specular sheen that travels against the turn. Keyboard focus lifts it without tilting; reduced motion holds it flat. Note: the component pins position, isolation and overflow:hidden on its own root, so content that must escape the card's bounds — popovers, tooltips, outside focus rings — will be clipped.",
+      "description": "The card turns up to eight degrees toward the cursor, with a specular sheen that travels against the turn. Keyboard focus lifts it without tilting; reduced motion holds it flat. On touch it yields under a finger and follows it across. Inside something that scrolls sideways, pass touchAction: \"auto\" in style, and it answers a press alone. Note: the component pins position, isolation and overflow:hidden on its own root, so content that must escape the card's bounds — popovers, tooltips, outside focus rings — will be clipped.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
