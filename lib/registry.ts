@@ -1,4 +1,4 @@
-export type EffectGroup = "button" | "card" | "image" | "text" | "list";
+export type EffectGroup = "button" | "card" | "image" | "text" | "list" | "number";
 
 /**
  * The motion signature shown in mono on each gallery tile. These are the real values from
@@ -381,6 +381,18 @@ export const effects: Effect[] = [
       curve: "damped swing",
     },
   },
+  {
+    slug: "tumbler-price",
+    title: "Tumbler Price",
+    group: "number",
+    description:
+      "Each digit rolls the shortest way round to the new price, units first.",
+    motion: {
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
@@ -399,6 +411,7 @@ export const groups: { id: EffectGroup; label: string; density: GroupDensity }[]
   { id: "image", label: "Images", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
   { id: "list", label: "Lists", density: "compact" },
+  { id: "number", label: "Numbers", density: "compact" },
 ];
 
 /**

@@ -85,6 +85,12 @@ Swap the slug to install any of them.
 | [`dock-swell`](registry/hover/dock-swell) | A swell follows the cursor along a row that never changes width. |
 | [`plucked-list`](registry/hover/plucked-list) | The lines between rows are strings: cross one and it bends, slips off and rings. |
 
+#### Numbers
+
+| Slug | What it does |
+|---|---|
+| [`tumbler-price`](registry/hover/tumbler-price) | Each digit rolls the shortest way round to the new price, units first. |
+
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.
 
@@ -130,6 +136,7 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | v2 batch 1: four effects and the Lists group |
 | ✅ | v2 batch 2: four more, three of them lists |
 | ✅ | v2 batch 3: four more, and the Images group |
+| ✅ | v2 batch 4: four more, and the Numbers group |
 | ⬜ | Choose the next batch from the candidates in [`SCOPE.md`](SCOPE.md#candidates) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 

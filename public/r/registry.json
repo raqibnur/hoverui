@@ -438,6 +438,23 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "tumbler-price",
+      "type": "registry:component",
+      "title": "Tumbler Price",
+      "description": "A price on number wheels: each digit rolls the shortest way round to the new one, so 9 to 0 is a single step, and the units go first. Pass both prices as text, with their currency sign and separators. Prices of different lengths line up on the right. Screen readers get the first price only and a phone shows the second only under a press, so write the second price out nearby as well. Put it inside a link or button and it answers that control's hover, focus and press. Under reduced motion the price changes at once.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/tumbler-price/tumbler-price.tsx",
+          "type": "registry:component",
+          "target": "components/hover/tumbler-price.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
     }
   ]
 }
