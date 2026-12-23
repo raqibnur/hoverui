@@ -106,5 +106,14 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `lens-card`
   - [x] `relay-arrow-button`
 - [ ] Batch 1 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 1 deployed, then one clip a week
-- [ ] Choose batch 2 from the remaining candidates and any new references
+- [x] Batch 1 deployed
+- [x] Choose batch 2: the four remaining candidates
+- [x] Build batch 2, one commit each
+  - [x] `row-flood`
+  - [x] `sibling-recede`
+  - [x] `dock-swell`
+  - [x] `fan-stack`
+- [ ] Batch 2 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 2 deployed
+- [ ] One clip a week
+- [ ] Collect candidates for batch 3

@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/raqibnur/hoverui/actions/workflows/ci.yml/badge.svg)](https://github.com/raqibnur/hoverui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Effects](https://img.shields.io/badge/effects-16-black)
+![Effects](https://img.shields.io/badge/effects-20-black)
 ![Runtime deps](https://img.shields.io/badge/runtime%20deps-0-black)
 
 [Effects](#the-effects) · [Curves](#the-curves) · [Accessibility](#accessibility) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
@@ -55,6 +55,7 @@ Swap the slug to install any of them.
 | [`reveal-card`](registry/hover/reveal-card) | The image recedes so the caption can rise into the space it vacated. |
 | [`chase-border-card`](registry/hover/chase-border-card) | A gradient border that rotates only while hovered and eases to a stop on leave. |
 | [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
+| [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
 
 #### Text and links
 
@@ -71,6 +72,9 @@ Swap the slug to install any of them.
 | Slug | What it does |
 |---|---|
 | [`glide-highlight`](registry/hover/glide-highlight) | One highlight travels between items, stretching as it moves. |
+| [`row-flood`](registry/hover/row-flood) | Colour fills a row from the edge you crossed and drains out of the edge you leave by. |
+| [`sibling-recede`](registry/hover/sibling-recede) | The item you point at stays put; the rest step back by distance. |
+| [`dock-swell`](registry/hover/dock-swell) | A swell follows the cursor along a row that never changes width. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.
@@ -114,8 +118,9 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | Verified installable from a separate project with the shadcn CLI |
 | ✅ | Registry live at `hoverui.com` |
 | ⬜ | Close the open gate findings — see [`TASKS.md`](TASKS.md) |
-| ✅ | First v2 batch built: four effects and the Lists group |
-| ⬜ | Choose the next batch — see [`SCOPE.md`](SCOPE.md#v2) |
+| ✅ | v2 batch 1: four effects and the Lists group |
+| ✅ | v2 batch 2: four more, three of them lists |
+| ⬜ | Collect candidates for the next batch — see [`SCOPE.md`](SCOPE.md#v2) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 
 **v2 is growing in batches of up to four.** A new effect is merged only once it
