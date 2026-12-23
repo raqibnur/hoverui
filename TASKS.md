@@ -98,7 +98,13 @@ open, and `docs/FIXES.md` governs what happens next.
 Candidates and approval rules are in `SCOPE.md`.
 
 - [ ] Re-run `/ship-check` on the twelve, then fix or dismiss what is left of the 53 findings
-- [ ] Collect references and match them to the candidates
-- [ ] Approve the first batch: up to four, each with an Intent and a Not this
-- [ ] Decide whether "lists" becomes a fourth group
-- [ ] Build one at a time, one commit each: motion review, clean install, clip
+- [x] Approve the first batch: up to four, each with an Intent and a Not this
+- [x] Decide whether "lists" becomes a fourth group: yes
+- [x] Build batch 1, one commit each
+  - [x] `glide-highlight`
+  - [x] `peek-link`
+  - [x] `lens-card`
+  - [x] `relay-arrow-button`
+- [ ] Batch 1 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 1 deployed, then one clip a week
+- [ ] Choose batch 2 from the remaining candidates and any new references

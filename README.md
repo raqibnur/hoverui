@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/raqibnur/hoverui/actions/workflows/ci.yml/badge.svg)](https://github.com/raqibnur/hoverui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Effects](https://img.shields.io/badge/effects-12-black)
+![Effects](https://img.shields.io/badge/effects-16-black)
 ![Runtime deps](https://img.shields.io/badge/runtime%20deps-0-black)
 
 [Effects](#the-effects) · [Curves](#the-curves) · [Accessibility](#accessibility) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
@@ -44,6 +44,7 @@ Swap the slug to install any of them.
 | [`liquid-fill-button`](registry/hover/liquid-fill-button) | Colour floods in from the exact edge the cursor crossed. |
 | [`border-trace-button`](registry/hover/border-trace-button) | A point of light runs one lap of the border and settles into a low glow. |
 | [`scramble-button`](registry/hover/scramble-button) | The label decodes left to right, so the eye can follow a wavefront across the word. |
+| [`relay-arrow-button`](registry/hover/relay-arrow-button) | The arrow leaves through one corner; a beat later its twin arrives from the opposite one. |
 
 #### Cards
 
@@ -53,6 +54,7 @@ Swap the slug to install any of them.
 | [`tilt-card`](registry/hover/tilt-card) | Capped at 8°, with a specular sheen that moves *opposite* the tilt. |
 | [`reveal-card`](registry/hover/reveal-card) | The image recedes so the caption can rise into the space it vacated. |
 | [`chase-border-card`](registry/hover/chase-border-card) | A gradient border that rotates only while hovered and eases to a stop on leave. |
+| [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
 
 #### Text and links
 
@@ -62,6 +64,13 @@ Swap the slug to install any of them.
 | [`draw-underline`](registry/hover/draw-underline) | Draws from the side you entered, retracts toward the side you left. |
 | [`blur-swap-link`](registry/hover/blur-swap-link) | A camera rack focus between two labels, not a crossfade. |
 | [`slide-marquee-link`](registry/hover/slide-marquee-link) | One continuous strip moving past a window, pixel-exact. |
+| [`peek-link`](registry/hover/peek-link) | An image rides beside the cursor, leaning with its speed. |
+
+#### Lists
+
+| Slug | What it does |
+|---|---|
+| [`glide-highlight`](registry/hover/glide-highlight) | One highlight travels between items, stretching as it moves. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.
@@ -105,10 +114,11 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | Verified installable from a separate project with the shadcn CLI |
 | ✅ | Registry live at `hoverui.com` |
 | ⬜ | Close the open gate findings — see [`TASKS.md`](TASKS.md) |
-| ⬜ | Choose and build the first v2 batch — see [`SCOPE.md`](SCOPE.md#v2) |
+| ✅ | First v2 batch built: four effects and the Lists group |
+| ⬜ | Choose the next batch — see [`SCOPE.md`](SCOPE.md#v2) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 
-**The first twelve are live, and v2 is being chosen.** A new effect is merged only once it
+**v2 is growing in batches of up to four.** A new effect is merged only once it
 is approved in [`SCOPE.md`](SCOPE.md#v2) — file an
 [effect proposal](https://github.com/raqibnur/hoverui/issues/new?template=effect_request.yml)
 to suggest one.
@@ -129,7 +139,7 @@ it is ordinary source code you own.
 ## Contributing
 
 Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), which has the full authoring pipeline.
-Fixes to the existing twelve are very welcome.
+Fixes to the existing effects are very welcome.
 
 ```bash
 git clone https://github.com/raqibnur/hoverui.git
@@ -140,7 +150,7 @@ npm run dev
 
 | File | What it covers |
 |---|---|
-| [`SCOPE.md`](SCOPE.md) | The live twelve with Intent and Not this, plus the v2 candidates. Read before building anything. |
+| [`SCOPE.md`](SCOPE.md) | Every effect with its Intent and Not this, plus the v2 candidates. Read before building anything. |
 | [`docs/AUTHORING.md`](docs/AUTHORING.md) | How to write an effect, with the reference implementation. |
 | [`docs/MOTION.md`](docs/MOTION.md) | G1-G16, the motion and accessibility gate. Non-negotiable. |
 | [`docs/FIXES.md`](docs/FIXES.md) | The canonical repair for every gate. |

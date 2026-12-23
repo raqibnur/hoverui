@@ -5,7 +5,7 @@ import { ChaseBorderCard } from "./chase-border-card";
 /**
  * A release card — the one on a landing page that says "this just shipped". A slow turn
  * suits it: something is live, and it is expensive enough not to hurry. The figures are the
- * product's own (twelve effects, one file each, no dependencies), so the demo makes no
+ * product's own (sixteen effects, one file each, no dependencies), so the demo makes no
  * claim the registry does not.
  *
  * The ring is left on `currentColor` — tonal, not accent. docs/DESIGN.md § Thesis keeps the
@@ -18,7 +18,7 @@ import { ChaseBorderCard } from "./chase-border-card";
  * tabbing rather than only existing in the source.
  */
 const figures: [string, string][] = [
-  ["12", "effects"],
+  ["16", "effects"],
   ["1", "file each"],
   ["0", "dependencies"],
 ];

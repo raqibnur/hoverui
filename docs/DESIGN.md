@@ -139,7 +139,7 @@ first row of tiles shows above the fold on a laptop.
 │   HOVER EFFECTS FOR                                    │  display, clamp to ~96px+
 │   REACT AND TAILWIND.                                  │  "HOVER" runs stagger-text
 │                                                        │
-│   Twelve of them. One file each. No dependencies.      │
+│   16 of them. One file each. No dependencies.          │
 │                                                        │
 │   $ npx shadcn@latest add hoverui.com/r/…    [copy]    │  magnetic-button
 │                                                        │
@@ -181,7 +181,7 @@ decoration dropped into the headline: it occupies the exact position of a word t
 already there, carries the same information that word carried, and is hoverable — so it
 obeys the same "the hero demonstrates itself" logic as the other two. It is deliberately
 *not* a HoverUI effect. It is vendored from the Originkit registry, lives in
-`components/hero/`, never enters `registry.json`, and leaves the frozen 12 in `SCOPE.md`
+`components/hero/`, never enters `registry.json`, and leaves the list in `SCOPE.md`
 untouched. It imports nothing but React, so rule 2 in `CLAUDE.md` still holds.
 
 Only the mark is sampled. A particle field resolves no finer than its lattice, and at this
@@ -217,8 +217,9 @@ grid and tracks those vars.
 Each tile is a bezel holding a recessed stage where the effect performs uncovered, with a
 footer strip beneath: the name, a persistent one-line readout of the motion values in mono
 (`track 120ms · release 420ms`), the install-command copy, and an arrow that opens the
-**effect sheet**. Groups lay out two columns wide — each group is four effects, so it is a
-clean 2x2 and every stage has room.
+**effect sheet**. Groups lay out two columns wide so every stage has room. Where a
+group has an odd number of effects the last tile spans both columns, so no group ends on an
+empty cell.
 
 The tile carries the page thesis in three places, all achromatic at rest:
 
@@ -234,7 +235,7 @@ The tile carries the page thesis in three places, all achromatic at rest:
 - **The bench.** A faint dot lattice on the stage, strongest at the walls and masked out
   at the centre, so nothing ever sits behind the effect itself.
 
-The footer leads with the effect's channel number in the frozen 12 (`01`–`12`, mono, hidden
+The footer leads with the effect's channel number, counted down the page (mono, hidden
 below `sm` so the readout keeps its room).
 
 The effect sheet (`components/gallery/effect-sheet.tsx`) is the page an effect would
@@ -259,8 +260,8 @@ hovering, reachable by keyboard, identical on touch. The source is read off disk
 
 Each section heading carries its count in brackets (`Buttons [04]`), resting in `--mid` and
 warming to `--charge` while the pointer is in the section, plus `built / planned` on the
-right (e.g. `03 / 04 shipped`). Showing both against the
-frozen four communicates a complete, curated, finite set in progress — the positioning.
+right (e.g. `03 / 04 shipped`). Showing both
+communicates a complete, curated, finite set in progress — the positioning.
 Unbuilt slots render as offline channels (dashed, a flat "signal" line, no copy controls),
 so the set is visible without ever faking a working effect.
 
@@ -273,7 +274,7 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 ## Copy
 
 > **Hover effects for React and Tailwind.**
-> Twelve of them. One file each. No dependencies.
+> 16 of them. One file each. No dependencies. (The number is read from `lib/registry.ts`.)
 > `npx shadcn@latest add hoverui.com/r/magnetic-button.json`
 > Built for landing pages, not dashboards.
 
@@ -292,4 +293,4 @@ this is serious.
 - [ ] Keyboard tab through the whole page shows a visible focus state at every stop
 - [ ] `prefers-reduced-motion` disables the charge tracking and all travel
 - [ ] Real phone: no stranded hover states, all tiles legible at rest
-- [ ] Lighthouse performance ≥ 95 with all 12 previews mounted
+- [ ] Lighthouse performance ≥ 95 with every preview mounted
