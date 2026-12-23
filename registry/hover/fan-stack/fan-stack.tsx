@@ -18,6 +18,12 @@ type FanStackProps = React.ComponentPropsWithoutRef<"a"> & {
 
 /** How long the fan takes to close, and so how long until it counts as closed. */
 const CLOSE_MS = 420;
+/** Between one print and the next when the stack is dealt by scrolling to it. */
+const SCROLL_DEAL_MS = 60;
+/** How much of the stack should be on screen before it is dealt. */
+const IN_VIEW = 0.6;
+/** One that stops short of that, being too tall or clipped, is dealt this long after it stops. */
+const IN_VIEW_WAIT_MS = 500;
 const FULL_MOTION =
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
@@ -36,7 +42,9 @@ const FULL_MOTION =
  * until the stack has finished closing, which takes it out of a quick return as well.
  *
  * G8: closed, the stack still shows the edges of every print. Where there is no hover it
- * rests half open instead, since a phone has no way to open it.
+ * rests half open instead, since a phone has no way to open it, and it is dealt into that
+ * the first time it is scrolled to. A stack already on screen when the page loads is left
+ * open: closing it in front of someone only to open it again would read as a fault.
  *
  * The open fan is wider than the component's box, which is one print in size. Leave room.
  */
@@ -54,7 +62,63 @@ export function FanStack({
   const prints = React.Children.toArray(children);
   const closing = React.useRef<number | undefined>(undefined);
 
+  const root = React.useRef<HTMLAnchorElement>(null);
+  /** Deals a stack that is waiting to be scrolled to. Null when none is. */
+  const dealNow = React.useRef<(() => void) | null>(null);
+
   React.useEffect(() => () => window.clearTimeout(closing.current), []);
+
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const depth = el.children.length - 1;
+    let fallback: number | undefined;
+    let dealt: number | undefined;
+    const deal = () => {
+      dealNow.current = null;
+      window.clearTimeout(fallback);
+      observer.disconnect();
+      el.style.setProperty("--hui-deal", `${SCROLL_DEAL_MS}ms`);
+      el.style.removeProperty("--hui-open");
+      dealt = window.setTimeout(
+        () => el.style.removeProperty("--hui-deal"),
+        CLOSE_MS + depth * SCROLL_DEAL_MS,
+      );
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Several can arrive at once on a busy page. Only the newest is still true.
+        const entry = entries[entries.length - 1];
+        if (!dealNow.current) {
+          // Any of it already showing: leave it as it is.
+          if (entry.isIntersecting) return observer.disconnect();
+          dealNow.current = deal;
+          el.style.setProperty("--hui-open", "0");
+        } else if (entry.intersectionRatio >= IN_VIEW) {
+          deal();
+        } else {
+          // Started again at each step, so it only runs out once the stack stops moving, and
+          // not at all if the stack has gone past.
+          window.clearTimeout(fallback);
+          if (entry.isIntersecting) fallback = window.setTimeout(deal, IN_VIEW_WAIT_MS);
+        }
+      },
+      { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, IN_VIEW] },
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      dealNow.current = null;
+      window.clearTimeout(fallback);
+      window.clearTimeout(dealt);
+      el.style.removeProperty("--hui-open");
+      el.style.removeProperty("--hui-deal");
+    };
+  }, []);
 
   const open = () => window.clearTimeout(closing.current);
   const close = (el: HTMLElement) => {
@@ -69,6 +133,7 @@ export function FanStack({
   return (
     <Tag
       {...props}
+      ref={root}
       onPointerEnter={(event) => {
         props.onPointerEnter?.(event);
         open();
@@ -87,6 +152,8 @@ export function FanStack({
       onFocus={(event) => {
         props.onFocus?.(event);
         open();
+        // The closed state it waits in is written inline, which no focus rule can outrank.
+        dealNow.current?.();
       }}
       onBlur={(event) => {
         props.onBlur?.(event);

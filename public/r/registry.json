@@ -358,7 +358,7 @@
       "name": "fan-stack",
       "type": "registry:component",
       "title": "Fan Stack",
-      "description": "A stack of images that opens like a hand of cards, dealt away from the side the cursor came in on. Each child is one print, front first. Give the component the size of one print, and leave room around it, since the open fan is wider. Use as=\"a\" when the stack is the link; otherwise put something focusable inside for keyboard users. Rests half open on touch and under reduced motion.",
+      "description": "A stack of images that opens like a hand of cards, dealt away from the side the cursor came in on. Each child is one print, front first. Give the component the size of one print, and leave room around it, since the open fan is wider. Use as=\"a\" when the stack is the link; otherwise put something focusable inside for keyboard users. Rests half open under reduced motion and on touch, where it is dealt into place the first time it is scrolled to.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
