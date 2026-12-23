@@ -93,7 +93,7 @@
       "name": "spotlight-card",
       "type": "registry:component",
       "title": "Spotlight Card",
-      "description": "A soft light sits beneath the card's surface and trails the cursor by 140ms, lifting the border and the weave as it passes. Keyboard focus holds the light at centre; on touch it rests lit. Reduced motion keeps the light and drops the travel.",
+      "description": "A soft light sits beneath the card's surface and trails the cursor by 140ms, lifting the border and the weave as it passes. Keyboard focus holds the light at centre; on touch the light comes up under a finger and follows it across. Reduced motion keeps the light and drops the travel. Inside something that scrolls sideways, pass touchAction: \"auto\" in style, and it answers a press alone.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -110,7 +110,7 @@
       "name": "tilt-card",
       "type": "registry:component",
       "title": "Tilt Card",
-      "description": "The card turns up to eight degrees toward the cursor, with a specular sheen that travels against the turn. Keyboard focus lifts it without tilting; reduced motion holds it flat. Note: the component pins position, isolation and overflow:hidden on its own root, so content that must escape the card's bounds — popovers, tooltips, outside focus rings — will be clipped.",
+      "description": "The card turns up to eight degrees toward the cursor, with a specular sheen that travels against the turn. Keyboard focus lifts it without tilting; reduced motion holds it flat. On touch it yields under a finger and follows it across. Inside something that scrolls sideways, pass touchAction: \"auto\" in style, and it answers a press alone. Note: the component pins position, isolation and overflow:hidden on its own root, so content that must escape the card's bounds — popovers, tooltips, outside focus rings — will be clipped.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -239,7 +239,7 @@
       "name": "glide-highlight",
       "type": "registry:component",
       "title": "Glide Highlight",
-      "description": "One highlight shared by a whole nav or list. It travels to the item under the cursor, leading with the edge that faces it, and goes home to the item marked aria-current on leave. Items are the links and buttons inside it (change that with itemSelector), and the highlight copies their corner radius. Without an aria-current item there is no highlight at rest, including on touch. Borders and shadows on the highlight are clipped away; use a background.",
+      "description": "One highlight shared by a whole nav or list. It travels to the item under the cursor, leading with the edge that faces it, and goes home to the item marked aria-current on leave. Items are the links and buttons inside it (change that with itemSelector), and the highlight copies their corner radius. Without an aria-current item there is no highlight at rest. On touch it comes to the item under a finger and follows it along a row; in a vertical list it answers a press. Borders and shadows on the highlight are clipped away; use a background. If the row scrolls sideways, or sits inside something that does, pass touchAction: \"auto\" in style, and it answers a press alone.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -290,7 +290,7 @@
       "name": "lens-card",
       "type": "registry:component",
       "title": "Lens Card",
-      "description": "Two images in register and a soft lens that shows the second through the first. The lens waits on the card at rest on every device, follows the cursor, and drifts home on leave. Use as=\"a\" when the card is the link; otherwise put something focusable inside for keyboard users, with relative z-10 so the lens does not cover it. Both images should fill the card the same way, and the card needs a size of its own. The component pins position, isolation and overflow on its root.",
+      "description": "Two images in register and a soft lens that shows the second through the first. The lens waits on the card at rest on every device, follows the cursor or a finger, and drifts home on leave. Inside something that scrolls sideways, pass touchAction: \"auto\" in style, and it answers a press alone. Use as=\"a\" when the card is the link; otherwise put something focusable inside for keyboard users, with relative z-10 so the lens does not cover it. Both images should fill the card the same way, and the card needs a size of its own. The component pins position, isolation and overflow on its root.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -324,7 +324,7 @@
       "name": "sibling-recede",
       "type": "registry:component",
       "title": "Sibling Recede",
-      "description": "Wrap a list, row or grid: the item under the cursor or holding focus stays as it is while the others step back by their distance from it. Its direct children are the items, and their transform, opacity and transition are written inline while it runs, so put an item's own effects on an element inside it. farOpacity fades the furthest items; keep it high enough to read. Plain at rest and on touch.",
+      "description": "Wrap a list, row or grid: the item under the cursor or holding focus stays as it is while the others step back by their distance from it. Its direct children are the items, and their transform, opacity and transition are written inline while it runs, so put an item's own effects on an element inside it. farOpacity fades the furthest items; keep it high enough to read. Plain at rest. On touch a press does the same, and sliding along a row or grid moves it on; a vertical list leaves the slide to the page. Inside something that scrolls sideways, pass touchAction: \"auto\" in style.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {

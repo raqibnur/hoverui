@@ -121,8 +121,8 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] Touch written into `docs/MOTION.md` G7 and G8
 - [ ] Touch for the rest
   - [x] Press: `liquid-fill-button`, `relay-arrow-button`, `scramble-button`, `border-trace-button`, `blur-swap-link`, `slide-marquee-link`
-  - [ ] Slide: `lens-card`, `spotlight-card`, `glide-highlight`, `sibling-recede`, `tilt-card`
+  - [x] Slide: `lens-card`, `spotlight-card`, `glide-highlight`, `sibling-recede`, `tilt-card`
   - [ ] Scroll: `stagger-text`, `draw-underline`, `reveal-card`, `chase-border-card`
-  - [ ] Press effects tried on a real phone
+  - [ ] Press and slide effects tried on a real phone
 - [ ] One clip a week
 - [ ] Collect candidates for batch 3

@@ -17,6 +17,13 @@ const RECEDE_MS = 220;
 const RETURN_MS = 420;
 /** The gap between one step of distance and the next, which is the ripple. */
 const RIPPLE_MS = 30;
+/**
+ * How long a finger has to stay before the list answers. Every scroll that starts here begins
+ * as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
+/** A quick tap holds the arrangement this long: the step back, and the ripple's last item. */
+const PRESS_HOLD_MS = 280;
 /** Distance stops counting here, or a long list would shrink to nothing. */
 const FURTHEST = 3;
 const OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
@@ -43,7 +50,11 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
  * The items' own `transform`, `opacity` and `transition` are written inline while this runs
  * and removed afterwards. Put an item's own effects on an element inside it.
  *
- * G8: at rest, and always on touch, this is the list exactly as it was written.
+ * G8: at rest this is the list exactly as it was written. On touch the item under a finger
+ * holds its place while the others step back, sliding sideways hands over to the next, and
+ * all of them return when it lifts. `touch-action` leaves vertical swipes to the page, so a
+ * vertical list answers a press and not a slide. Inside something that scrolls sideways, pass
+ * `touchAction: "auto"` in `style`, and a row answers a press there too.
  */
 export function SiblingRecede({
   as = "ul",
@@ -58,12 +69,25 @@ export function SiblingRecede({
   /** Hover and focus are held apart so one ending never cancels the other. */
   const hovered = React.useRef<HTMLElement | null>(null);
   const focused = React.useRef<HTMLElement | null>(null);
+  /**
+   * A finger on the set: the item under it, and when the others stepped back (0 while
+   * waiting). Apart from the cursor, which on a touchscreen laptop may be here as well.
+   */
+  const finger = React.useRef<{ item: HTMLElement | null; since: number } | null>(null);
+  /** The next step of a touch: the wait before it answers, or the hold before it lets go. */
+  const timer = React.useRef<number | undefined>(undefined);
   const shown = React.useRef<HTMLElement | null>(null);
   /** Nothing chosen and nothing still on its way back. */
   const resting = React.useRef(true);
   const cleanup = React.useRef<number | undefined>(undefined);
 
-  React.useEffect(() => () => window.clearTimeout(cleanup.current), []);
+  React.useEffect(
+    () => () => {
+      window.clearTimeout(cleanup.current);
+      window.clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const items = () =>
     Array.from(root.current?.children ?? []).filter(
@@ -147,22 +171,52 @@ export function SiblingRecede({
     }, RETURN_MS + 50);
   };
 
-  /** Whatever still holds the set: the cursor first, then focus, then nothing. */
+  /** Whatever still holds the set: a finger, then the cursor, then focus, then nothing. */
   const settle = () => {
-    const holder = hovered.current ?? focused.current;
+    const touched = finger.current?.since ? finger.current.item : null;
+    const holder = touched ?? hovered.current ?? focused.current;
     if (holder) choose(holder);
     else release();
   };
 
+  const stepBack = () => {
+    if (!finger.current) return;
+    finger.current.since = performance.now();
+    if (finger.current.item) choose(finger.current.item);
+  };
+
+  const endTouch = (cancelled: boolean) => {
+    if (!finger.current) return;
+    window.clearTimeout(timer.current);
+    // A tap can be over before the wait is. It was still a press, so it still plays. A
+    // scroll was not one.
+    if (!finger.current.since && !cancelled) stepBack();
+    const left = cancelled
+      ? 0
+      : Math.max(0, PRESS_HOLD_MS - (performance.now() - finger.current.since));
+    timer.current = window.setTimeout(() => {
+      finger.current = null;
+      settle();
+    }, left);
+  };
+
   const follow = (event: React.PointerEvent) => {
-    // G7: a tap fires these too, and must not push the list back, on a touchscreen laptop
-    // either.
-    if (event.pointerType === "touch" || !window.matchMedia(FINE_POINTER).matches) return;
+    if (event.pointerType === "touch") {
+      if (!finger.current || !event.isPrimary) return;
+      // A touch keeps reporting the element it began on, so the place decides.
+      const item = itemAt(event.clientX, event.clientY);
+      if (!item || item === finger.current.item) return;
+      finger.current.item = item;
+      if (finger.current.since) choose(item);
+      return;
+    }
+    // G7: the rest is for a cursor.
+    if ( !window.matchMedia(FINE_POINTER).matches) return;
     const item = itemFrom(event.target) ?? itemAt(event.clientX, event.clientY);
     // In a gap between items the last one keeps its place, so nothing flickers.
     if (!item || item === hovered.current) return;
     hovered.current = item;
-    choose(item);
+    settle();
   };
 
   return (
@@ -177,9 +231,25 @@ export function SiblingRecede({
         props.onPointerMove?.(event);
         follow(event);
       }}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (event.pointerType !== "touch" || !event.isPrimary) return;
+        window.clearTimeout(timer.current);
+        finger.current = { item: itemAt(event.clientX, event.clientY), since: 0 };
+        timer.current = window.setTimeout(stepBack, PRESS_WAIT_MS);
+      }}
+      onPointerUp={(event) => {
+        props.onPointerUp?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(false);
+      }}
+      onPointerCancel={(event) => {
+        props.onPointerCancel?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(true);
+      }}
       onPointerLeave={(event) => {
         props.onPointerLeave?.(event);
-        if (!hovered.current) return;
+        // A finger leaves the moment it lifts, and has already been dealt with.
+        if (event.pointerType === "touch" || !hovered.current) return;
         hovered.current = null;
         settle();
       }}
@@ -199,7 +269,7 @@ export function SiblingRecede({
         settle();
       }}
       // The items are measured from this box.
-      style={{ ...props.style, position: "relative" }}
+      style={{ touchAction: "pan-y pinch-zoom", ...props.style, position: "relative" }}
     >
       {children}
     </Tag>

@@ -93,6 +93,8 @@ Whichever it is:
 - A quick tap still plays the whole effect. A tap is often over in under 100ms.
 - The page scrolls normally. A press waits 70ms before it answers, and a
   cancelled one never plays. A slide leaves vertical swipes to the page (`touch-action`).
+  So a vertical list answers a press, not a slide. Set `touch-action` where the consumer's
+  `style` can still win: inside a sideways scroller they need `auto`, and the description says so.
 - Links and buttons work on the first tap. Never call `preventDefault` to fit an effect in.
 - Reduced motion applies to a finger too (G10).
 

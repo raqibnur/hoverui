@@ -29,11 +29,17 @@ const ARRIVE_MS = 220;
 const TRACK_MS = 140;
 /** Drifting home: G3's release band. */
 const RELEASE_MS = 420;
+/**
+ * How long a finger has to stay before the lens answers. Every scroll that starts here begins
+ * as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
 /** How far the lens closes while it waits. */
 const CLOSED = 0.72;
 
 const ARMED =
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+const REDUCED = "(prefers-reduced-motion: reduce)";
 
 /**
  * Technique (G5, G12, G14).
@@ -48,9 +54,11 @@ const ARMED =
  *
  * Position is written in percent of the card, so a resize needs no measuring.
  *
- * G8: the lens rests on the card, small and open, on every device. The second image is
- * therefore visible without a cursor, and a phone shows the finished idea.
- * G10: under reduced motion the pointer never moves the lens. Keyboard focus still opens it
+ * G8: the lens rests on the card, small and open, on every device. On touch it comes to a
+ * finger, follows it across, and drifts home when it lifts. `touch-action` leaves vertical
+ * swipes to the page and gives sideways ones to the card. Inside something that scrolls
+ * sideways, pass `touchAction: "auto"` in `style`, and it answers a press alone.
+ * G10: under reduced motion neither cursor nor finger moves the lens. Keyboard focus still opens it
  * at the centre, with no transition.
  */
 export function LensCard({
@@ -67,8 +75,17 @@ export function LensCard({
   const root = React.useRef<HTMLAnchorElement>(null);
   const hovering = React.useRef(false);
   const focused = React.useRef(false);
-  /** When the pointer came in, so the first stretch runs on the enter band. */
-  const entered = React.useRef(0);
+  /** The cursor: where it is, and when it came in, so its first stretch runs on the enter band. */
+  const cursor = React.useRef({ x: 0, y: 0, since: 0 });
+  /**
+   * A finger on the card: where it is, and when the effect rose under it (0 while waiting).
+   * Apart from the cursor, which on a touchscreen laptop may be resting here as well.
+   */
+  const finger = React.useRef<{ x: number; y: number; since: number } | null>(null);
+  /** The next step of a touch: the wait before it answers, or the hold before it lets go. */
+  const step = React.useRef<number | undefined>(undefined);
+
+  React.useEffect(() => () => window.clearTimeout(step.current), []);
 
   const homeX = `${((home.x - 0.5) * 100).toFixed(2)}%`;
   const homeY = `${((home.y - 0.5) * 100).toFixed(2)}%`;
@@ -83,20 +100,45 @@ export function LensCard({
     el.style.setProperty("--hui-scale", String(scale));
   };
 
-  const follow = (event: React.PointerEvent) => {
+  const follow = (at: { x: number; y: number; since: number }) => {
     const el = root.current;
     if (!el) return;
     const box = el.getBoundingClientRect();
-    const x = ((event.clientX - box.left) / box.width - 0.5) * 100;
-    const y = ((event.clientY - box.top) / box.height - 0.5) * 100;
-    const arriving = event.timeStamp - entered.current < ARRIVE_MS;
+    // Held to the card, because a finger can slide off the side and still be followed.
+    const share = (v: number) => (Math.min(1, Math.max(0, v)) - 0.5) * 100;
+    const x = share((at.x - box.left) / box.width);
+    const y = share((at.y - box.top) / box.height);
+    const arriving = performance.now() - at.since < ARRIVE_MS;
     move(`${x.toFixed(2)}%`, `${y.toFixed(2)}%`, 1, arriving ? ARRIVE_MS : TRACK_MS, OUT);
   };
 
-  /** Focus opens the lens in the middle; otherwise it goes home. */
+  /** Whatever still holds the lens: a finger, the cursor, focus in the middle, or home. */
   const settle = () => {
-    if (focused.current) move("0%", "0%", 1, ARRIVE_MS, OUT);
+    if (finger.current?.since) follow(finger.current);
+    else if (hovering.current) follow(cursor.current);
+    else if (focused.current) move("0%", "0%", 1, ARRIVE_MS, OUT);
     else move(homeX, homeY, CLOSED, RELEASE_MS, SPRING);
+  };
+
+  const comeToFinger = () => {
+    if (!finger.current) return;
+    finger.current.since = performance.now();
+    settle();
+  };
+
+  const endTouch = (cancelled: boolean) => {
+    if (!finger.current) return;
+    window.clearTimeout(step.current);
+    // A tap can be over before the wait is. It was still a press, so it still plays. A
+    // scroll was not one.
+    if (!finger.current.since && !cancelled) comeToFinger();
+    const left = cancelled
+      ? 0
+      : Math.max(0, ARRIVE_MS - (performance.now() - finger.current.since));
+    step.current = window.setTimeout(() => {
+      finger.current = null;
+      settle();
+    }, left);
   };
 
   const moving =
@@ -108,18 +150,41 @@ export function LensCard({
       ref={root}
       onPointerEnter={(event) => {
         props.onPointerEnter?.(event);
-        if (!window.matchMedia(ARMED).matches) return;
+        // G7: this path is for a cursor. A finger has its own below, on any device.
+        if (event.pointerType === "touch" || !window.matchMedia(ARMED).matches) return;
         hovering.current = true;
-        entered.current = event.timeStamp;
-        follow(event);
+        cursor.current = { x: event.clientX, y: event.clientY, since: performance.now() };
+        settle();
+      }}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (event.pointerType !== "touch" || !event.isPrimary) return;
+        window.clearTimeout(step.current);
+        if (window.matchMedia(REDUCED).matches) return;
+        finger.current = { x: event.clientX, y: event.clientY, since: 0 };
+        step.current = window.setTimeout(comeToFinger, PRESS_WAIT_MS);
+      }}
+      onPointerUp={(event) => {
+        props.onPointerUp?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(false);
+      }}
+      onPointerCancel={(event) => {
+        props.onPointerCancel?.(event);
+        if (event.pointerType === "touch" && event.isPrimary) endTouch(true);
       }}
       onPointerMove={(event) => {
         props.onPointerMove?.(event);
-        if (hovering.current) follow(event);
+        const held = event.pointerType === "touch" ? finger.current : hovering.current && cursor.current;
+        if (!held || !event.isPrimary) return;
+        held.x = event.clientX;
+        held.y = event.clientY;
+        // While the press is still waiting, this only remembers where the finger has got to.
+        if (held !== finger.current || held.since) settle();
       }}
       onPointerLeave={(event) => {
         props.onPointerLeave?.(event);
-        if (!hovering.current) return;
+        // A finger leaves the moment it lifts, and has already been dealt with.
+        if (event.pointerType === "touch" || !hovering.current) return;
         hovering.current = false;
         settle();
       }}
@@ -128,16 +193,16 @@ export function LensCard({
         // G9: from the card or anything in it. A mouse click focuses too, and must not.
         if (!event.target.matches(":focus-visible")) return;
         focused.current = true;
-        if (!hovering.current) settle();
+        settle();
       }}
       onBlur={(event) => {
         props.onBlur?.(event);
         if (!focused.current) return;
         focused.current = false;
-        if (!hovering.current) settle();
+        settle();
       }}
       className={[
-        "block",
+        "block [-webkit-tap-highlight-color:transparent]",
         "focus-visible:outline-none focus-visible:ring-2",
         // G11: only when the card is itself the pressable thing. `:active` also matches a
         // plain div under the mouse, and a card that is not a control should not press.
@@ -155,6 +220,7 @@ export function LensCard({
           "--hui-scale": CLOSED,
           "--hui-duration": `${RELEASE_MS}ms`,
           "--hui-ease": SPRING,
+          touchAction: "pan-y pinch-zoom",
           ...props.style,
           // Pinned after the consumer's style: the lens is placed against this box and has
           // to be cut off at its edge.
