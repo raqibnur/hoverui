@@ -11,6 +11,14 @@ type BorderTraceButtonProps = React.ComponentPropsWithoutRef<"button"> & {
 };
 
 /**
+ * How long a finger has to stay before the effect answers. Every scroll that starts on it
+ * begins as a press, and without this each one would set it off.
+ */
+const PRESS_WAIT_MS = 70;
+/** The 600ms lap, and the glow all the way up behind it. */
+const PRESS_HOLD_MS = 740;
+
+/**
  * Technique (SCOPE.md §3, G5, G12):
  * A masked ring sits on the button's own box — padding + mask-composite:"exclude" knocks
  * out the interior, leaving only a border-width annulus (the classic gradient-border
@@ -27,6 +35,8 @@ type BorderTraceButtonProps = React.ComponentPropsWithoutRef<"button"> & {
  * because the lap is genuinely continuous, one-shot motion, not something a cursor
  * retargets — transitions only take over for the settle and the leave.
  *
+ * Touch (G8): without hover, a press runs the same lap and settle, and a tap gets all of it.
+ *
  * Named group (G15/G16): `group/trace` — not a bare `group`. Tailwind's `group-hover:`
  * matches ANY ancestor carrying the `group` class, and components/gallery/tile.tsx puts
  * a bare `group` on the tile `<article>`. An unnamed group here would fire the lap the
@@ -40,6 +50,64 @@ export function BorderTraceButton({
   children,
   ...props
 }: BorderTraceButtonProps) {
+  /**
+   * G8: a finger has no hover, so on touch a press sets `data-hui-press` and the classes
+   * below treat it as arrival. A quick tap still gets all of it, a scroll cancels it, and it
+   * always clears itself. The host is found through its child, so a ref passed to this
+   * component is left alone.
+   */
+  const inner = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    const host = inner.current?.parentElement;
+    if (!host) return;
+    const control: HTMLElement = host;
+    let step: number | undefined;
+    let pressed = false;
+    /** When this press began to play. 0 while it is still waiting. */
+    let playedAt = 0;
+
+    const play = () => {
+      playedAt = performance.now();
+      host.dataset.huiPress = "";
+    };
+    const rest = () => {
+      delete host.dataset.huiPress;
+    };
+    const down = (event: PointerEvent) => {
+      if (event.pointerType !== "touch" || !event.isPrimary) return;
+      window.clearTimeout(step);
+      pressed = true;
+      playedAt = 0;
+      step = window.setTimeout(play, PRESS_WAIT_MS);
+    };
+    const up = (event: PointerEvent) => {
+      if (!event.isPrimary || !pressed) return;
+      window.clearTimeout(step);
+      pressed = false;
+      // A tap can be over before the wait is. It was still a press.
+      if (!playedAt) play();
+      step = window.setTimeout(rest, PRESS_HOLD_MS - (performance.now() - playedAt));
+    };
+    const cancel = (event: PointerEvent) => {
+      if (!event.isPrimary || !pressed) return;
+      window.clearTimeout(step);
+      pressed = false;
+      // Even if this touch never played: a tap just before may have, and be waiting to clear.
+      rest();
+    };
+
+    control.addEventListener("pointerdown", down);
+    control.addEventListener("pointerup", up);
+    control.addEventListener("pointercancel", cancel);
+    return () => {
+      window.clearTimeout(step);
+      rest();
+      control.removeEventListener("pointerdown", down);
+      control.removeEventListener("pointerup", up);
+      control.removeEventListener("pointercancel", cancel);
+    };
+  }, []);
+
   return (
     <button
       style={{ "--hui-trace-color": traceColor } as React.CSSProperties}
@@ -62,6 +130,8 @@ export function BorderTraceButton({
         // non-white backgrounds (magnetic-button.tsx documents the same call) — and
         // there's no flood here for an offset to clear in the first place.
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current",
+        // The lap is the answer to a tap, so the browser's own flash is not needed.
+        "[-webkit-tap-highlight-color:transparent]",
         className,
       ]
         .filter(Boolean)
@@ -83,6 +153,7 @@ export function BorderTraceButton({
        * It waits out the lap so the two do not arrive together, then holds.
        */}
       <span
+        ref={inner}
         aria-hidden="true"
         className={[
           "absolute inset-0 opacity-0",
@@ -90,12 +161,16 @@ export function BorderTraceButton({
           "motion-safe:pointer-fine:group-hover/trace:opacity-100",
           "motion-safe:pointer-fine:group-hover/trace:[transition:opacity_320ms_ease_420ms]",
           "motion-safe:group-focus-visible/trace:opacity-100",
+          "motion-safe:group-data-[hui-press]/trace:opacity-100",
           "motion-safe:group-focus-visible/trace:[transition:opacity_320ms_ease_420ms]",
+          "motion-safe:group-data-[hui-press]/trace:[transition:opacity_320ms_ease_420ms]",
           // G10 — reduced motion keeps the glow and drops the wait, arriving settled.
           "motion-reduce:pointer-fine:group-hover/trace:opacity-100",
           "motion-reduce:pointer-fine:group-hover/trace:[transition:opacity_180ms_ease]",
           "motion-reduce:group-focus-visible/trace:opacity-100",
+          "motion-reduce:group-data-[hui-press]/trace:opacity-100",
           "motion-reduce:group-focus-visible/trace:[transition:opacity_180ms_ease]",
+          "motion-reduce:group-data-[hui-press]/trace:[transition:opacity_180ms_ease]",
         ].join(" ")}
         style={
           {
@@ -166,13 +241,17 @@ export function BorderTraceButton({
             "motion-safe:pointer-fine:group-hover/trace:opacity-45",
             "motion-safe:pointer-fine:group-hover/trace:[transition:opacity_200ms_ease]",
             "motion-safe:group-focus-visible/trace:opacity-45",
+            "motion-safe:group-data-[hui-press]/trace:opacity-45",
             "motion-safe:group-focus-visible/trace:[transition:opacity_200ms_ease]",
+            "motion-safe:group-data-[hui-press]/trace:[transition:opacity_200ms_ease]",
             // G10 — reduced motion keeps the information (the glow still appears) and
             // drops the delay along with the lap: it jumps straight to settled.
             "motion-reduce:pointer-fine:group-hover/trace:opacity-45",
             "motion-reduce:pointer-fine:group-hover/trace:[transition:opacity_180ms_ease]",
             "motion-reduce:group-focus-visible/trace:opacity-45",
+            "motion-reduce:group-data-[hui-press]/trace:opacity-45",
             "motion-reduce:group-focus-visible/trace:[transition:opacity_180ms_ease]",
+            "motion-reduce:group-data-[hui-press]/trace:[transition:opacity_180ms_ease]",
           ].join(" ")}
           style={{ background: "var(--hui-trace-color)" } as React.CSSProperties}
         />
@@ -218,6 +297,7 @@ export function BorderTraceButton({
             "motion-safe:pointer-fine:group-hover/trace:[animation:hui-trace-lap_600ms_linear_1]",
             // Keyboard arrival: same single lap, no pointer/touch gate (G9).
             "motion-safe:group-focus-visible/trace:[animation:hui-trace-lap_600ms_linear_1]",
+            "motion-safe:group-data-[hui-press]/trace:[animation:hui-trace-lap_600ms_linear_1]",
             // G10 — under reduced motion the lap never runs; only the glow (above) marks
             // the arrival. Movement is removed, the meaning (something is armed) stays.
           ].join(" ")}
