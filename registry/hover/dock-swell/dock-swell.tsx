@@ -20,6 +20,11 @@ const TRACK_MS = 120;
 const RISE_MS = 220;
 /** Flattening out: G3's release band, on the spring. */
 const RELEASE_MS = 420;
+/**
+ * How long a finger has to stay before the row answers. Every scroll that starts on the row
+ * begins as a press, and without this each one would make it jump.
+ */
+const PRESS_WAIT_MS = 70;
 const OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const SPRING = "cubic-bezier(0.34, 1.4, 0.64, 1)";
 
@@ -41,7 +46,10 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
  * The items' own `transform` and `transition` are written inline. Put an item's own effects
  * on an element inside it. The row must not wrap.
  *
- * G8: at rest, and always on touch, it is an even row.
+ * G8: at rest it is an even row. On touch the swell rises under a finger, follows it along
+ * the row, and flattens when it lifts. `touch-action` leaves vertical swipes to the page and
+ * gives sideways ones to the row, so do not put it inside something that scrolls sideways,
+ * or pass a `touchAction` of your own in `style`.
  */
 export function DockSwell({
   as = "div",
@@ -61,7 +69,21 @@ export function DockSwell({
   const cursor = React.useRef(0);
   const cleanup = React.useRef<number | undefined>(undefined);
 
-  React.useEffect(() => () => window.clearTimeout(cleanup.current), []);
+  /** The next step of a touch: the wait before the swell, or the hold before it flattens. */
+  const step = React.useRef<number | undefined>(undefined);
+  /**
+   * A finger on the row: where it is, and when the swell rose under it (0 while waiting).
+   * Apart from the cursor, which on a touchscreen laptop may be resting here as well.
+   */
+  const finger = React.useRef<{ x: number; since: number } | null>(null);
+
+  React.useEffect(
+    () => () => {
+      window.clearTimeout(cleanup.current);
+      window.clearTimeout(step.current);
+    },
+    [],
+  );
 
   const items = () =>
     Array.from(root.current?.children ?? []).filter(
@@ -130,20 +152,43 @@ export function DockSwell({
   const itemFrom = (target: EventTarget | null) =>
     target instanceof Node ? (items().find((item) => item.contains(target)) ?? null) : null;
 
-  /** Whatever still holds the swell: the cursor first, then focus, then nothing. */
+  /** The enter band until the swell has risen, and the tracking band from then on. */
+  const paceSince = (since: number) => (performance.now() - since < RISE_MS ? RISE_MS : TRACK_MS);
+
+  /** Whatever still holds the swell: a finger, then the cursor, then focus, then nothing. */
   const settle = () => {
     const item = focused.current;
-    if (hovering.current) swell(cursor.current, TRACK_MS);
+    if (finger.current?.since) swell(finger.current.x, TRACK_MS);
+    else if (hovering.current) swell(cursor.current, paceSince(entered.current));
     else if (item) swell(item.offsetLeft + item.offsetWidth / 2, RISE_MS);
     else flatten();
   };
 
-  const follow = (event: React.PointerEvent) => {
+  /** The pointer's position along the row, from the row's own left edge. */
+  const along = (event: React.PointerEvent) => {
     const el = root.current;
-    if (!el) return;
-    const arriving = event.timeStamp - entered.current < RISE_MS;
-    cursor.current = event.clientX - el.getBoundingClientRect().left - el.clientLeft;
-    swell(cursor.current, arriving ? RISE_MS : TRACK_MS);
+    return el ? event.clientX - el.getBoundingClientRect().left - el.clientLeft : 0;
+  };
+
+  const riseUnderFinger = () => {
+    if (!finger.current) return;
+    finger.current.since = performance.now();
+    swell(finger.current.x, RISE_MS);
+  };
+
+  const endTouch = (cancelled: boolean) => {
+    if (!finger.current) return;
+    window.clearTimeout(step.current);
+    // A tap can be over before the wait is. It was still a press, so it still swells. A
+    // scroll was not one.
+    if (!finger.current.since && !cancelled) riseUnderFinger();
+    const left = cancelled
+      ? 0
+      : Math.max(0, RISE_MS - (performance.now() - finger.current.since));
+    step.current = window.setTimeout(() => {
+      finger.current = null;
+      settle();
+    }, left);
   };
 
   return (
@@ -152,19 +197,46 @@ export function DockSwell({
       ref={root}
       onPointerEnter={(event) => {
         props.onPointerEnter?.(event);
-        // G7: a tap must not swell the row, on a touchscreen laptop either.
+        // G7: this path is for a cursor. A finger has its own below, on any device, and one
+        // that ends when it lifts.
         if (event.pointerType === "touch" || !window.matchMedia(FINE_POINTER).matches) return;
         hovering.current = true;
-        entered.current = event.timeStamp;
-        follow(event);
+        entered.current = performance.now();
+        cursor.current = along(event);
+        settle();
+      }}
+      onPointerDown={(event) => {
+        props.onPointerDown?.(event);
+        if (event.pointerType !== "touch" || !event.isPrimary) return;
+        window.clearTimeout(step.current);
+        finger.current = { x: along(event), since: 0 };
+        step.current = window.setTimeout(riseUnderFinger, PRESS_WAIT_MS);
+      }}
+      onPointerUp={(event) => {
+        props.onPointerUp?.(event);
+        if (event.isPrimary) endTouch(false);
+      }}
+      onPointerCancel={(event) => {
+        props.onPointerCancel?.(event);
+        if (event.isPrimary) endTouch(true);
       }}
       onPointerMove={(event) => {
         props.onPointerMove?.(event);
-        if (hovering.current) follow(event);
+        if (event.pointerType === "touch") {
+          if (!finger.current || !event.isPrimary) return;
+          finger.current.x = along(event);
+          // While it is still waiting, this only remembers where the finger has got to.
+          const { x, since } = finger.current;
+          if (since) swell(x, paceSince(since));
+        } else if (hovering.current) {
+          cursor.current = along(event);
+          if (!finger.current) swell(cursor.current, paceSince(entered.current));
+        }
       }}
       onPointerLeave={(event) => {
         props.onPointerLeave?.(event);
-        if (!hovering.current) return;
+        // A finger leaves the moment it lifts, and has already been dealt with.
+        if (event.pointerType === "touch" || !hovering.current) return;
         hovering.current = false;
         settle();
       }}
@@ -184,7 +256,7 @@ export function DockSwell({
         settle();
       }}
       // The items are measured from this box.
-      style={{ ...props.style, position: "relative" }}
+      style={{ touchAction: "pan-y pinch-zoom", ...props.style, position: "relative" }}
     >
       {children}
     </Tag>
