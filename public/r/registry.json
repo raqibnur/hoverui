@@ -270,6 +270,23 @@
       ]
     },
     {
+      "name": "relay-arrow-button",
+      "type": "registry:component",
+      "title": "Relay Arrow Button",
+      "description": "The arrow leaves through the corner it points at and its twin arrives from the opposite one a beat later. No JavaScript. Renders a button, or a link with as=\"a\". Pass icon to replace the arrow and iconClassName to style the window it passes through.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/relay-arrow-button/relay-arrow-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/relay-arrow-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
       "name": "lens-card",
       "type": "registry:component",
       "title": "Lens Card",

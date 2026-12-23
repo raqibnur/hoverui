@@ -107,6 +107,20 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "relay-arrow-button",
+    title: "Relay Arrow Button",
+    group: "button",
+    description:
+      "The arrow leaves through one corner and, a beat later, its twin arrives from the opposite one.",
+    motion: {
+      // The lead is the beat between one arrow going and the other coming, which SCOPE §16
+      // names as the effect. The release is the original landing back on the spring.
+      lead: "70ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
     slug: "spotlight-card",
     title: "Spotlight Card",
     group: "card",
