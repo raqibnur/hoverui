@@ -303,9 +303,9 @@ export function TiltCard({
     } else if (hovering.current) {
       setMotion(TRACK, TRACK_EASE);
       // Under reduced motion `tracking` is always false, and a still-hovered card keeps the
-      // brighter sheen, which is the only feedback it gives.
+      // brighter sheen, which paint leaves on and is the only feedback it gives.
       if (tracking.current) paint(at.current.x, at.current.y, focused.current);
-      else if (sheen.current) sheen.current.style.opacity = "1";
+      else paint(0, 0, focused.current && window.matchMedia(MOTION_OK).matches);
     } else if (focused.current) {
       // Focus outlives the pointer: tabbing to a card and then sweeping the mouse past it
       // must not strip the keyboard state.
@@ -449,7 +449,14 @@ export function TiltCard({
    */
   const focus = (event: React.FocusEvent<HTMLDivElement>) => {
     const target = event.target;
-    if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+    if (!(target instanceof Element) || !target.matches(":focus-visible")) {
+      // A click elsewhere in the card also ends a lift the keyboard had left on.
+      if (focused.current) {
+        focused.current = false;
+        settle();
+      }
+      return;
+    }
     focused.current = true;
     // A finger still holds the panel. The lift follows when it lets go; see settle.
     if (finger.current?.since) return;

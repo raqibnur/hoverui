@@ -37,7 +37,13 @@ const DRAW_MS = 220;
  * nothing, so the asymmetry G4 asks for is carried by the durations alone.
  */
 const RETRACT_MS = 380;
+/** Drawing because it was scrolled to: G3's scroll arrival, since no hand is waiting on it. */
+const SEEN_DRAW_MS = 420;
+/** How long after it is on screen that starts, so it is not missed at the very edge. */
+const SEEN_WAIT_MS = 200;
 const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+/** The resting rule: undrawn where there is hover to draw it, drawn where there is not. */
+const REST = "translateX(0%) scaleX(var(--hui-rest))";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const MOTION_OK = "(prefers-reduced-motion: no-preference)";
@@ -78,6 +84,11 @@ const FULL: Span = { a: 0, b: 1 };
  * G6 — the rest state is a zero-width span, which is the one place scaling from nothing is
  * right: a rule is progressively revealed from an edge, not popped into existence, and a
  * non-zero rest would leave a permanent dot under the text.
+ *
+ * G8 — where there is no hover the rule rests drawn, and draws itself the first time it is
+ * scrolled to: from the centre, as for the keyboard, since a scroll has no side either. One
+ * already on screen when the page loads is left drawn, because taking a rule away in front of
+ * someone only to draw it again would read as a fault.
  */
 export function DrawUnderline({
   as = "span",
@@ -96,6 +107,50 @@ export function DrawUnderline({
   /** Hover and focus are held apart so neither one's exit cancels the other. */
   const hovering = React.useRef(false);
   const focused = React.useRef(false);
+  /** Stops waiting for the rule to be scrolled to. Null when it is not waiting. */
+  const stopWaiting = React.useRef<(() => void) | null>(null);
+
+  React.useEffect(() => {
+    const el = rule.current;
+    const box = host.current;
+    if (!el || !box) return;
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let next: number | undefined;
+    const stop = () => {
+      stopWaiting.current = null;
+      observer.disconnect();
+      window.clearTimeout(next);
+    };
+    const draw = () => {
+      stop();
+      // Asked again, because this can be minutes after the page loaded.
+      const animated = window.matchMedia(MOTION_OK).matches;
+      el.style.transition = !animated ? "none" : `transform ${SEEN_DRAW_MS}ms ${EASE}`;
+      el.style.transform = REST;
+    };
+    const observer = new IntersectionObserver((entries) => {
+      const seen = entries[entries.length - 1].isIntersecting;
+      if (stopWaiting.current) {
+        // Cleared on the way out, so a rule that is only scrolled past is still to draw.
+        window.clearTimeout(next);
+        if (seen) next = window.setTimeout(draw, SEEN_WAIT_MS);
+      } else if (seen) {
+        observer.disconnect();
+      } else {
+        stopWaiting.current = stop;
+        el.style.transition = "none";
+        el.style.transform = "translateX(50%) scaleX(0)";
+      }
+    });
+    observer.observe(box);
+    return () => {
+      stop();
+      el.style.transition = "none";
+      el.style.transform = REST;
+    };
+  }, []);
 
   const css = (s: Span) =>
     `translateX(${(s.a * 100).toFixed(3)}%) scaleX(${Math.max(0, s.b - s.a).toFixed(4)})`;
@@ -172,6 +227,8 @@ export function DrawUnderline({
     const target = event.target;
     if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
     focused.current = true;
+    // From here the keyboard draws it, and blur hands it back to its rest.
+    stopWaiting.current?.();
     arrive(CENTRE, window.matchMedia(MOTION_OK).matches);
   };
 
@@ -190,7 +247,7 @@ export function DrawUnderline({
       const el = rule.current;
       if (el) {
         el.style.transition = "none";
-        el.style.transform = "translateX(0%) scaleX(var(--hui-rest))";
+        el.style.transform = REST;
       }
       return;
     }
@@ -264,7 +321,7 @@ export function DrawUnderline({
           background: color,
           pointerEvents: "none",
           transformOrigin: "left",
-          transform: "translateX(0%) scaleX(var(--hui-rest))",
+          transform: REST,
         }}
       />
     </Tag>

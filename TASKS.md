@@ -122,7 +122,7 @@ Candidates and approval rules are in `SCOPE.md`.
 - [ ] Touch for the rest
   - [x] Press: `liquid-fill-button`, `relay-arrow-button`, `scramble-button`, `border-trace-button`, `blur-swap-link`, `slide-marquee-link`
   - [x] Slide: `lens-card`, `spotlight-card`, `glide-highlight`, `sibling-recede`, `tilt-card`
-  - [ ] Scroll: `stagger-text`, `draw-underline`, `reveal-card`, `chase-border-card`
-  - [ ] Press and slide effects tried on a real phone
+  - [x] Scroll: `stagger-text`, `draw-underline`, `reveal-card`, `chase-border-card`
+  - [ ] Press, slide and scroll effects tried on a real phone
 - [ ] One clip a week
 - [ ] Collect candidates for batch 3

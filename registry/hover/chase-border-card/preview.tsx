@@ -20,7 +20,7 @@ import { ChaseBorderCard } from "./chase-border-card";
 const figures: [string, string][] = [
   ["20", "effects"],
   ["1", "file each"],
-  ["0", "dependencies"],
+  ["0", "deps"],
 ];
 
 export default function Preview() {

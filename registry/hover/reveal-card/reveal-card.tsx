@@ -42,8 +42,19 @@ type RevealCardProps = React.ComponentPropsWithoutRef<"div"> & {
  */
 const MAX_RECEDE = 0.28;
 
+/** How much of the card should be on screen before the exchange runs on touch. */
+const IN_VIEW = 0.6;
+/** One that stops short of that, being too tall or clipped, runs this long after it stops. */
+const IN_VIEW_WAIT_MS = 500;
+/** The exchange when scrolled to: G3's scroll arrival, and the caption's 60ms wait. */
+const SEEN_MS = 420 + 60;
+
 /**
  * Technique.
+ *
+ * G8: where there is no hover the card rests arrived, and the exchange runs once, the first
+ * time the card is scrolled to. One already on screen when the page loads is left arrived:
+ * taking its caption away in front of someone only to bring it back would read as a fault.
  *
  * The root sets custom properties under its trigger conditions and the children derive
  * transform and opacity from them. Custom properties do not themselves transition, but the
@@ -131,6 +142,66 @@ export function RevealCard({
     return () => ro.disconnect();
   }, [recede]);
 
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let waiting = false;
+    let fallback: number | undefined;
+    let done: number | undefined;
+    const settle = () => {
+      el.style.removeProperty("--hui-reveal");
+      el.style.removeProperty("--hui-ease");
+    };
+    const reveal = () => {
+      if (!waiting) return;
+      waiting = false;
+      observer.disconnect();
+      window.clearTimeout(fallback);
+      // The out-curve, as on hover. The resting spring would lift the caption past the
+      // card's edge and show a gap under it.
+      el.style.setProperty("--hui-ease", "cubic-bezier(0.23,1,0.32,1)");
+      el.style.removeProperty("--hui-reveal");
+      done = window.setTimeout(settle, SEEN_MS);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Several can arrive at once on a busy page. Only the newest is still true.
+        const entry = entries[entries.length - 1];
+        if (!waiting) {
+          if (entry.isIntersecting) return observer.disconnect();
+          waiting = true;
+          // At once, or a card scrolled to straight away would be seen closing first.
+          el.style.setProperty("--hui-duration", "0ms");
+          el.style.setProperty("--hui-reveal", "0");
+          void el.offsetHeight;
+          el.style.removeProperty("--hui-duration");
+        } else if (entry.intersectionRatio >= IN_VIEW) {
+          reveal();
+        } else {
+          // Started again at each step, so it only runs out once the card stops moving, and
+          // not at all if the card has gone past.
+          window.clearTimeout(fallback);
+          if (entry.isIntersecting) fallback = window.setTimeout(reveal, IN_VIEW_WAIT_MS);
+        }
+      },
+      { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, IN_VIEW] },
+    );
+    observer.observe(el);
+    // The waiting state is written inline, which no focus rule can outrank.
+    el.addEventListener("focusin", reveal);
+
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("focusin", reveal);
+      window.clearTimeout(fallback);
+      window.clearTimeout(done);
+      settle();
+    };
+  }, []);
+
   return (
     <div
       {...props}
@@ -176,8 +247,8 @@ export function RevealCard({
           ? ({ "--hui-recede": recede } as React.CSSProperties)
           : null),
         ...props.style,
-        // Pinned after the consumer's style. Nothing in this component writes to the node
-        // after mount except the measured `--hui-recede`, so these genuinely hold. They are
+        // Pinned after the consumer's style. After mount this component writes
+        // only its own `--hui-*` properties to the node, so these genuinely hold. They are
         // not overridable through `className` either — no class outranks an inline
         // declaration (G16); see AUTHORING's className caveat.
         position: "relative",

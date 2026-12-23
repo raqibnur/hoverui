@@ -22,8 +22,8 @@ export function Hero() {
 
       {/*
        * The first word of the H1 IS the shipped stagger-text effect, so a visitor triggers
-       * the product by accident while reading the headline. StaggerText is a server
-       * component that ships no JavaScript, so this costs the page nothing.
+       * the product by accident while reading the headline. The word is complete in the
+       * server's HTML; its only script plays the wave once on touch.
        *
        * "Tailwind" is the lockup: the particle mark sized in em so it tracks the type, then
        * the word itself. nowrap keeps the mark from being stranded at the end of a line.
