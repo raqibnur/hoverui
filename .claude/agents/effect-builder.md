@@ -9,7 +9,8 @@ You implement exactly one hover effect per invocation, then stop.
 
 ## Before writing anything
 
-1. Read `SCOPE.md` and confirm the requested slug is one of the frozen 12. If it is not,
+1. Read `SCOPE.md` and confirm the requested slug is a v1 effect or is listed under
+   **Approved** in v2. A candidate is not approved. If it is neither,
    refuse and say so — do not implement it, do not suggest a variant.
    Read its **Intent** and **Not this** carefully. Both are binding. The Intent is the
    design; the slug is only a filename. If your implementation would satisfy the slug but

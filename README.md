@@ -9,7 +9,7 @@
 ![Effects](https://img.shields.io/badge/effects-12-black)
 ![Runtime deps](https://img.shields.io/badge/runtime%20deps-0-black)
 
-[Effects](#the-twelve) · [Curves](#the-curves) · [Accessibility](#accessibility) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
+[Effects](#the-effects) · [Curves](#the-curves) · [Accessibility](#accessibility) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
 
 <img src="docs/hover-ui.png" alt="The HoverUI gallery: a hero reading “Hover effects for React and Tailwind” above the install command, with a row of four button tiles below — each showing the effect live and the motion values it runs on." width="100%">
 
@@ -23,11 +23,6 @@ One file lands in `components/hover/`. Nothing is installed, nothing is added to
 `globals.css`, and there is no package to keep up to date. The code is yours from that
 moment on.
 
-> [!IMPORTANT]
-> **Pre-launch.** All twelve are built and reviewed, but `hoverui.com` still serves a
-> waitlist page, so the command above 404s today. Run the registry locally and install
-> from `http://localhost:3000/r/<slug>.json` — see [Contributing](#contributing).
-
 ## What it's for
 
 Landing pages, portfolios, marketing sites — surfaces a visitor arrives at once and
@@ -37,7 +32,7 @@ hover animation is usually none, and the 420ms release curves in here would be w
 Not a component library either. No Button, no Card, no Dialog — shadcn/ui already won
 that. HoverUI ships one thing: the hover effect.
 
-## The twelve
+## The effects
 
 Swap the slug to install any of them.
 
@@ -108,15 +103,17 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | Open source: license, contribution path, CI, registry drift check |
 | ✅ | OG image, favicon, meta |
 | ✅ | Verified installable from a separate project with the shadcn CLI |
+| ✅ | Registry live at `hoverui.com` |
 | ⬜ | Close the open gate findings — see [`TASKS.md`](TASKS.md) |
-| ⬜ | Deploy the registry to `hoverui.com` — it currently serves a waitlist page |
+| ⬜ | Choose and build the first v2 batch — see [`SCOPE.md`](SCOPE.md#v2) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 
-**The scope is frozen.** A thirteenth effect is not merged until all twelve are live —
-file an [effect proposal](.github/ISSUE_TEMPLATE/effect_request.yml) and it joins the
-post-launch queue.
+**The first twelve are live, and v2 is being chosen.** A new effect is merged only once it
+is approved in [`SCOPE.md`](SCOPE.md#v2) — file an
+[effect proposal](https://github.com/raqibnur/hoverui/issues/new?template=effect_request.yml)
+to suggest one.
 
-After v1: **one new effect per week, posted as a clip.** Never an npm package, MDX docs
+The plan is **one new effect per week, posted as a clip.** Never an npm package, MDX docs
 site, playground, Figma file, Pro tier, or framework port — every one of those is how a
 previous attempt at this project died. Full list in [`SCOPE.md`](SCOPE.md).
 
@@ -143,7 +140,7 @@ npm run dev
 
 | File | What it covers |
 |---|---|
-| [`SCOPE.md`](SCOPE.md) | The frozen twelve, with Intent and Not this. Read before building anything. |
+| [`SCOPE.md`](SCOPE.md) | The live twelve with Intent and Not this, plus the v2 candidates. Read before building anything. |
 | [`docs/AUTHORING.md`](docs/AUTHORING.md) | How to write an effect, with the reference implementation. |
 | [`docs/MOTION.md`](docs/MOTION.md) | G1-G16, the motion and accessibility gate. Non-negotiable. |
 | [`docs/FIXES.md`](docs/FIXES.md) | The canonical repair for every gate. |

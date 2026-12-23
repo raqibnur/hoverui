@@ -63,7 +63,7 @@ and you ship broken snippets by week two. The code tab reads the file with
 
 ## Docs in this repo
 
-- `SCOPE.md` — the frozen 12. Read before agreeing to build anything.
+- `SCOPE.md` — the live 12, plus v2 candidates and approvals. Read before agreeing to build anything.
 - `docs/AUTHORING.md` — how to write an effect, with the reference implementation.
 - `docs/MOTION.md` — the motion + a11y quality gate. Non-negotiable.
 - `docs/REGISTRY.md` — registry.json, build, serve, deploy, namespace.

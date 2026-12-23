@@ -43,8 +43,8 @@ none of it can be committed — it lives in GitHub settings.
 
 ## 3. Contribution path
 
-- [x] `CONTRIBUTING.md` at the root, leading with the scope freeze. A contributor who
-      learns about the frozen 12 *after* building an effect is a contributor you lose.
+- [x] `CONTRIBUTING.md` at the root, leading with the approval rule. A contributor who
+      learns about it *after* building an effect is a contributor you lose.
 - [x] Issue form for bug reports, scoped to effect behaviour.
 - [x] Issue form for effect proposals that requires an **Intent** and a **Not this**.
       Same shape as `SCOPE.md`. A slug alone is a category, not a design — the form
@@ -89,21 +89,17 @@ check that is specific to this project being a registry:
       saying `public/r/` is generated but deliberately **not** ignored. Without that note,
       the next person to tidy the file removes the distribution.
 
-> **Known red.** The first CI run fails, and it is failing correctly. `npm run lint`
-> reports `react-hooks/set-state-in-effect` in `liquid-fill-button.tsx:71` and
-> `magnetic-button.tsx:38` — both call `setState` in an effect body to read the initial
-> value of a `matchMedia` query. Both predate this workflow. The lint step is deliberately
+> **Green on `main`** as of the last push, 2026-09-30. The two `set-state-in-effect` lint
+> errors this note used to track were fixed in `1250cb2`. The lint step is deliberately
 > **not** `continue-on-error`: a green check that ignores a real failure is worth less than
-> no check. Fix them through `/fix-motion` — they are shipped effect files, so the change
-> needs a motion review, a `registry:build`, and a re-verified install, not a drive-by edit
-> in a chore commit.
+> no check.
 
 ## 6. GitHub settings — cannot be committed, do these by hand
 
 - [ ] Repo **description**: `Hover effects for React and Tailwind. Copy, paste, no dependencies.`
 - [ ] Repo **topics**: `react`, `tailwindcss`, `shadcn-ui`, `shadcn-registry`, `hover-effects`,
       `css-animation`, `nextjs`, `ui-components`
-- [ ] Website field → `https://hoverui.com`
+- [x] Website field → `https://hoverui.com`
 - [ ] **Private vulnerability reporting** on (Settings → Security). `SECURITY.md` points
       at it and the link 404s until it is enabled.
 - [ ] **Discussions** on. Effect ideas that are not yet in scope need somewhere to live
@@ -134,6 +130,6 @@ The pre-flight for `shadcn-ui/ui` (`docs/REGISTRY.md`), all of which section 1�
 satisfy:
 
 - [ ] Repo public, LICENSE present, README explains install
-- [ ] `https://hoverui.com/r/registry.json` reachable and current
+- [x] `https://hoverui.com/r/registry.json` reachable and current
 - [ ] All 12 items install clean from a fresh project
-- [ ] CI green on `main`
+- [x] CI green on `main`

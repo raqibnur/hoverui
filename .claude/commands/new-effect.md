@@ -1,12 +1,12 @@
 ---
-description: Build one HoverUI effect from the frozen 12, review it, and wire it into the gallery
+description: Build one HoverUI effect approved in SCOPE.md, review it, and wire it into the gallery
 argument-hint: <slug>
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
 Build the effect `$1`.
 
-1. Delegate to `scope-guard` to confirm `$1` is in `SCOPE.md`. Stop if OUT OF SCOPE.
+1. Delegate to `scope-guard` to confirm `$1` is a v1 effect or Approved in v2 in `SCOPE.md`. Stop if OUT OF SCOPE.
 2. Delegate to `effect-builder` to implement it.
 3. Delegate to `motion-reviewer` on the result.
 4. If BLOCKED, hand the table back to `effect-builder` to fix, then re-review. Two
