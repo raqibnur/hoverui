@@ -27,6 +27,7 @@ Colour and opacity: plain `ease` is fine. Continuous motion: `linear`.
 | Cursor tracking (magnetic, spotlight, tilt) | 100-140ms |
 | Enter transition (fill, underline, blur swap) | 180-260ms |
 | Release / settle back to rest | 350-450ms with `--ease-spring` |
+| Arrival played by scrolling to it (G8) | 350-450ms with `--ease-out`, or `--ease-spring` where an overshoot shows no gap or flip |
 | Press feedback (`:active`) | 100-160ms |
 
 ---
@@ -85,7 +86,7 @@ play the effect:
 |---|---|---|
 | Press | The effect answers one control | `row-flood`, or `relay-arrow-button` where CSS does the moving |
 | Slide | The effect follows a position | `dock-swell` |
-| Scroll | The effect is an arrival | `fan-stack` |
+| Scroll | The effect is an arrival, or plays by itself with nothing for a finger to steer | `fan-stack` |
 
 Whichever it is:
 
@@ -95,6 +96,9 @@ Whichever it is:
   cancelled one never plays. A slide leaves vertical swipes to the page (`touch-action`).
   So a vertical list answers a press, not a slide. Set `touch-action` where the consumer's
   `style` can still win: inside a sideways scroller they need `auto`, and the description says so.
+- A scroll plays once. If it starts by hiding something, it hides it only while it is off
+  screen, and shows it the moment focus lands inside. All of it is over within five seconds
+  (WCAG 2.2.2), however long the hover version runs.
 - Links and buttons work on the first tap. Never call `preventDefault` to fit an effect in.
 - Reduced motion applies to a finger too (G10).
 
