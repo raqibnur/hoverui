@@ -125,4 +125,12 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] Scroll: `stagger-text`, `draw-underline`, `reveal-card`, `chase-border-card`
   - [ ] Press, slide and scroll effects tried on a real phone
 - [ ] One clip a week
-- [ ] Collect candidates for batch 3
+- [x] Collect candidates for batch 3: twenty-four, in `SCOPE.md`
+- [x] Choose batch 3, and add the Images group
+- [x] Build batch 3, one commit each, with touch from the start
+  - [x] `scrub-image`
+  - [x] `register-print`
+  - [x] `tear-ticket`
+  - [x] `plucked-list`
+- [ ] Batch 3 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 3 deployed
