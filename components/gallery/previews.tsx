@@ -12,6 +12,7 @@ import StaggerTextPreview from "@/registry/hover/stagger-text/preview";
 import DrawUnderlinePreview from "@/registry/hover/draw-underline/preview";
 import BlurSwapLinkPreview from "@/registry/hover/blur-swap-link/preview";
 import SlideMarqueeLinkPreview from "@/registry/hover/slide-marquee-link/preview";
+import GlideHighlightPreview from "@/registry/hover/glide-highlight/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -31,4 +32,5 @@ export const previews: Record<string, ComponentType> = {
   "draw-underline": DrawUnderlinePreview,
   "blur-swap-link": BlurSwapLinkPreview,
   "slide-marquee-link": SlideMarqueeLinkPreview,
+  "glide-highlight": GlideHighlightPreview,
 };

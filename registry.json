@@ -234,6 +234,23 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "glide-highlight",
+      "type": "registry:component",
+      "title": "Glide Highlight",
+      "description": "One highlight shared by a whole nav or list. It travels to the item under the cursor, leading with the edge that faces it, and goes home to the item marked aria-current on leave. Items are the links and buttons inside it (change that with itemSelector), and the highlight copies their corner radius. Without an aria-current item there is no highlight at rest, including on touch. Borders and shadows on the highlight are clipped away; use a background.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/glide-highlight/glide-highlight.tsx",
+          "type": "registry:component",
+          "target": "components/hover/glide-highlight.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }

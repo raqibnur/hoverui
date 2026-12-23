@@ -227,6 +227,22 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "glide-highlight",
+    title: "Glide Highlight",
+    group: "list",
+    description:
+      "One highlight travels between the items of a nav or list, stretching as it moves and gathering itself on arrival.",
+    motion: {
+      // Two edges on two clocks: 220ms on the edge facing the destination and 380ms on the
+      // one behind it. That 160ms gap is the stretch, so it is published as the lead. The
+      // release is the trailing edge going home, on the spring for hops up to 160px and on
+      // the out-curve past that, where 5% of overshoot would be too much.
+      lead: "160ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
