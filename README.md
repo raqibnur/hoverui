@@ -45,6 +45,7 @@ Swap the slug to install any of them.
 | [`border-trace-button`](registry/hover/border-trace-button) | A point of light runs one lap of the border and settles into a low glow. |
 | [`scramble-button`](registry/hover/scramble-button) | The label decodes left to right, so the eye can follow a wavefront across the word. |
 | [`relay-arrow-button`](registry/hover/relay-arrow-button) | The arrow leaves through one corner; a beat later its twin arrives from the opposite one. |
+| [`door-button`](registry/hover/door-button) | The label slides apart like two doors, with a second label standing behind. |
 
 #### Cards
 

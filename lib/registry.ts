@@ -382,6 +382,17 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "door-button",
+    title: "Door Button",
+    group: "button",
+    description:
+      "The label slides apart like two doors, with a second label standing behind it.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
     slug: "tumbler-price",
     title: "Tumbler Price",
     group: "number",

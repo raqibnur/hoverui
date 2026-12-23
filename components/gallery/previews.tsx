@@ -24,6 +24,7 @@ import ScrubImagePreview from "@/registry/hover/scrub-image/preview";
 import RegisterPrintPreview from "@/registry/hover/register-print/preview";
 import TearTicketPreview from "@/registry/hover/tear-ticket/preview";
 import PluckedListPreview from "@/registry/hover/plucked-list/preview";
+import DoorButtonPreview from "@/registry/hover/door-button/preview";
 import TumblerPricePreview from "@/registry/hover/tumbler-price/preview";
 
 /**
@@ -56,5 +57,6 @@ export const previews: Record<string, ComponentType> = {
   "register-print": RegisterPrintPreview,
   "tear-ticket": TearTicketPreview,
   "plucked-list": PluckedListPreview,
+  "door-button": DoorButtonPreview,
   "tumbler-price": TumblerPricePreview,
 };

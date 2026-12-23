@@ -440,6 +440,23 @@
       ]
     },
     {
+      "name": "door-button",
+      "type": "registry:component",
+      "title": "Door Button",
+      "description": "A button whose face slides apart like two doors, with a second label standing still behind it. The label goes in children and is the accessible name; what is behind is hidden from screen readers, so put nothing there that is not said elsewhere. className sets the padding and radius, doorClassName the colours of the doors, which need a solid background, and behindClassName the colours behind them. The button is as wide as the wider label. Use as=\"a\" for links. On touch it opens under a press, holds long enough to read, and shuts. Under reduced motion the doors fade.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/door-button/door-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/door-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
       "name": "tumbler-price",
       "type": "registry:component",
       "title": "Tumbler Price",
