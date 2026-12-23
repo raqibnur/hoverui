@@ -450,6 +450,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "file-drawer",
+    title: "File Drawer",
+    group: "list",
+    description:
+      "The file you point at comes up, and the ones in front tip forward to let you see it.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

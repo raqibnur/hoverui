@@ -88,6 +88,7 @@ Swap the slug to install any of them.
 | [`dock-swell`](registry/hover/dock-swell) | A swell follows the cursor along a row that never changes width. |
 | [`plucked-list`](registry/hover/plucked-list) | The lines between rows are strings: cross one and it bends, slips off and rings. |
 | [`avatar-part`](registry/hover/avatar-part) | Overlapping faces step aside so the one you point at shows whole. |
+| [`file-drawer`](registry/hover/file-drawer) | The file you point at comes up, and those in front tip forward. |
 
 #### Numbers
 

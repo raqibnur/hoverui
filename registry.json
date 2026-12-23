@@ -540,6 +540,23 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "file-drawer",
+      "type": "registry:component",
+      "title": "File Drawer",
+      "description": "A stack of files where the one under the cursor comes up and those in front tip forward. The direct children are the files, from the back to the front. Overlap them with a negative margin so each shows a strip at its top, and leave room above the first for it to come up. rise and tip set how far. A file's transform, transition and filter are written inline while it runs, so put its own effects on an element inside. On touch a press brings one up; running a finger down the tabs scrolls the page. Under reduced motion nothing moves and the other files darken.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/file-drawer/file-drawer.tsx",
+          "type": "registry:component",
+          "target": "components/hover/file-drawer.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }
