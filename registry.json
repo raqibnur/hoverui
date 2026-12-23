@@ -370,6 +370,74 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "scrub-image",
+      "type": "registry:component",
+      "title": "Scrub Image",
+      "description": "Moving across the image flips through its frames, the way a thumb runs down a flipbook, and letting go riffles them back to the resting one. Pass the frames as children, first to last; 12 to 24 reads as movement. All of them load with the page, so keep them small. Give the component a size, such as an aspect ratio, and describe the whole sequence in the resting frame's alt text. Use as=\"a\" when the image is the link: keyboard focus plays the frames through to the last. A div has no keyboard path, and nothing inside a frame can be clicked. On touch the frames follow a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the frame under the cursor is shown at once and nothing riffles.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/scrub-image/scrub-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/scrub-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "name": "register-print",
+      "type": "registry:component",
+      "title": "Register Print",
+      "description": "A picture pulled apart into its three ink plates, sitting slightly out of line, which slide into register one after another on hover. It works on any opaque image or svg with no prepared files, because the plates are made with blend modes. Pass one picture; it is rendered three times. The paper has to be light, so it stays white in dark mode. Padding on the component is the paper's margin, and gives the loose edges somewhere to show. Use as=\"a\" for a keyboard path. On touch it rests in register, and the plates come together once, the first time it is scrolled to. Under reduced motion it rests in register and hover deepens the ink.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/register-print/register-print.tsx",
+          "type": "registry:component",
+          "target": "components/hover/register-print.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "name": "tear-ticket",
+      "type": "registry:component",
+      "title": "Tear Ticket",
+      "description": "A ticket whose stub tears along the perforation, starting from the end nearer the cursor and hanging by the other. The holes are cut out of both halves, so whatever is behind shows through them. Set the corner radius on the component, and the paper's background and border with paperClassName. The stub swings outside the ticket, by about a seventh of its height to the side and a little above or below, so leave room. Use as=\"a\" when the ticket is the link; otherwise put something focusable inside for keyboard users. On touch it tears under a press and closes when the finger lifts. Under reduced motion the stub is shaded and does not move.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/tear-ticket/tear-ticket.tsx",
+          "type": "registry:component",
+          "target": "components/hover/tear-ticket.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "plucked-list",
+      "type": "registry:component",
+      "title": "Plucked List",
+      "description": "A list whose dividers are strings. Cross one and it bends with the cursor, slips off and rings; sweep down the list and you strum it. Each child becomes one li, and rows keep their own clicks and hover, because the list does the listening. Leave vertical padding in the rows for the strings to swing in. Tabbing between rows plucks the string in between and keeps it lit. On touch the strings are strummed once, when the list is first on screen. Under reduced motion a crossed string brightens and does not move.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/plucked-list/plucked-list.tsx",
+          "type": "registry:component",
+          "target": "components/hover/plucked-list.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }

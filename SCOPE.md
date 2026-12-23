@@ -5,7 +5,7 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batch 1 is live and batch 2 is approved.** See [v2](#v2) for both, and for
+**v2 is under way: batches 1 and 2 are live and batch 3 is approved.** See [v2](#v2) for all three, and for
 what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
@@ -154,7 +154,7 @@ in from the corner behind it. The beat is the effect: for a moment the window is
 **Not this:** an arrow nudged a few pixels to the right, or two arrows moving as one strip,
 which is `slide-marquee-link` on a diagonal.
 
-Batch 2, approved 2026-12-23. Read-only until all four are live.
+Batch 2, approved 2026-12-23 and live the same day.
 
 ### 17. `row-flood`
 A row fills from the edge the cursor crossed and drains through the edge it leaves by, so
@@ -185,9 +185,66 @@ are squared up together, on the spring.
 **Not this:** prints thrown to random angles, or a fan that always opens the same way.
 *Technique:* one direction variable set on entry; each print derives its place from it.
 
+Batch 3, approved 2026-12-23. Read-only until all four are live. It also approves a fifth
+group, **Images**: effects where the picture itself is what responds.
+
+### 21. `scrub-image`
+Crossing the image runs through its frames, the way a thumb runs down a flipbook. The hand is
+the playhead. The moment that sells it is letting go: the frames riffle back to where they
+started, every one of them shown on the way.
+**Not this:** an autoplaying slideshow, or two pictures crossfading.
+*Technique:* stacked frames, one opaque; a playhead moved in `requestAnimationFrame`.
+
+### 22. `register-print`
+A picture printed in three inks, with the plates slightly out of line. They slide into
+register one after another, and at the last one the picture snaps true. It should feel like
+relief.
+**Not this:** a glitch or an RGB-split shake. Nothing jitters, and the misprint is the resting
+state rather than the effect.
+*Technique:* each plate is the picture under a flat ink on `lighten`; the plates multiply.
+
+### 23. `tear-ticket`
+The stub tears along its perforation, from the end nearer the cursor, and hangs by the other.
+The gap is a wedge, because one end is still attached.
+**Not this:** two halves sliding apart, or a tear that always starts at the top.
+*Technique:* one rotation about whichever corner is still attached; the holes are a mask.
+
+### 24. `plucked-list`
+The dividers are strings. One bends with the cursor as it is crossed, slips off, and rings to
+rest. Sweeping down the list strums it.
+**Not this:** a line that changes colour, or one that wobbles by itself.
+*Technique:* two halves of a line, each given a matrix that joins them at the cursor.
+
 ## Candidates
 
-None left. New ones come from references and from effect proposals.
+Ideas, not permission. The names are working titles until approval. The last column is how
+each would play on touch (`docs/MOTION.md` G8).
+
+| Slug | Group | Idea | Not this | Touch |
+|---|---|---|---|---|
+| `door-button` | Buttons | The label parts like sliding doors, with a second label behind | Two labels crossfading | Press |
+| `peel-button` | Buttons | The corner nearest the cursor peels back over a colour | Always the same corner | Press |
+| `halftone-button` | Buttons | Dots swell from the entry edge until they merge into solid colour | A wipe with a dot texture | Press |
+| `trade-places-button` | Buttons | Icon and label swap sides, one passing behind the other | An icon that slides in | Press |
+| `hinge-card` | Cards | The cover opens a little from the side you entered, showing the inside | A 180° flip | Press |
+| `exploded-card` | Cards | The layers lift apart like an assembly drawing | Tilting the whole card | Scroll |
+| `sundial-card` | Cards | The cursor is the sun: only the shadows move | A glow that follows the cursor | Slide |
+| `compass-card` | Cards | A field of small needles turns to point at the cursor | Dots that light up nearby | Slide |
+| `louvre-image` | Images | Slats turn one after another to show a second image | Bars that only fade | Scroll |
+| `depth-image` | Images | Subject and background shift against each other | Zooming the whole photo | Slide |
+| `crop-image` | Images | The frame closes in on a detail while the photo holds still | A scale-up in a fixed frame | Scroll |
+| `cut-word` | Text & links | The word is sliced through and opens to show a small line inside | A random glitch slice | Press |
+| `echo-text` | Text & links | Outlined copies trail behind the word, away from the cursor | A blurred drop shadow | Slide |
+| `sag-text` | Text & links | The word hangs like a string, sags under the cursor and springs back | Letters jumping at random | Slide |
+| `bracket-link` | Text & links | Brackets spread from the centre and clasp the word | Brackets fading in at the ends | Press |
+| `file-drawer` | Lists | The file you point at rises, and the ones in front tip forward | Every item lifting the same way | Slide |
+| `breathe-panels` | Lists | One panel opens as its neighbours narrow, with no picture squashed | Animated widths | Press |
+| `avatar-part` | Lists | Overlapping faces part so one shows whole | The hovered face jumping up | Slide |
+| `tumbler-price` | Numbers | Each digit rolls the shortest way to the new price | Counting up from zero | Press |
+| `gauge-stat` | Numbers | A needle swings to its value, overshoots and settles | A progress bar filling | Scroll |
+
+**Numbers** would be a new group, to approve with its first effect. `halftone-button`,
+`compass-card` and `breathe-panels` move many pieces at once, so try those last.
 
 ---
 

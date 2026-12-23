@@ -1,4 +1,4 @@
-export type EffectGroup = "button" | "card" | "text" | "list";
+export type EffectGroup = "button" | "card" | "image" | "text" | "list";
 
 /**
  * The motion signature shown in mono on each gallery tile. These are the real values from
@@ -335,6 +335,52 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "scrub-image",
+    title: "Scrub Image",
+    group: "image",
+    description:
+      "Crossing the image flips through its frames like a flipbook, then riffles back when you leave.",
+    motion: {
+      track: "120ms",
+      release: "420ms",
+      curve: "linear",
+    },
+  },
+  {
+    slug: "register-print",
+    title: "Register Print",
+    group: "image",
+    description:
+      "Three ink plates sit slightly out of line, then slide into register and the picture snaps true.",
+    motion: {
+      stagger: "40ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "tear-ticket",
+    title: "Tear Ticket",
+    group: "card",
+    description:
+      "The stub tears along its perforation from the end nearer the cursor, and hangs by the other.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "plucked-list",
+    title: "Plucked List",
+    group: "list",
+    description:
+      "The lines between rows are strings: cross one and it bends, slips off the cursor and rings.",
+    motion: {
+      release: "450ms",
+      curve: "damped swing",
+    },
+  },
 ];
 
 /**
@@ -350,6 +396,7 @@ export type GroupDensity = "compact" | "wide";
 export const groups: { id: EffectGroup; label: string; density: GroupDensity }[] = [
   { id: "button", label: "Buttons", density: "compact" },
   { id: "card", label: "Cards", density: "wide" },
+  { id: "image", label: "Images", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
   { id: "list", label: "Lists", density: "compact" },
 ];

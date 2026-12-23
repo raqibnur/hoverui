@@ -56,6 +56,14 @@ Swap the slug to install any of them.
 | [`chase-border-card`](registry/hover/chase-border-card) | A gradient border that rotates only while hovered and eases to a stop on leave. |
 | [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
 | [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
+| [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
+
+#### Images
+
+| Slug | What it does |
+|---|---|
+| [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
+| [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
 
 #### Text and links
 
@@ -75,6 +83,7 @@ Swap the slug to install any of them.
 | [`row-flood`](registry/hover/row-flood) | Colour fills a row from the edge you crossed and drains out of the edge you leave by. |
 | [`sibling-recede`](registry/hover/sibling-recede) | The item you point at stays put; the rest step back by distance. |
 | [`dock-swell`](registry/hover/dock-swell) | A swell follows the cursor along a row that never changes width. |
+| [`plucked-list`](registry/hover/plucked-list) | The lines between rows are strings: cross one and it bends, slips off and rings. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.
@@ -120,7 +129,8 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ⬜ | Close the open gate findings — see [`TASKS.md`](TASKS.md) |
 | ✅ | v2 batch 1: four effects and the Lists group |
 | ✅ | v2 batch 2: four more, three of them lists |
-| ⬜ | Collect candidates for the next batch — see [`SCOPE.md`](SCOPE.md#v2) |
+| ✅ | v2 batch 3: four more, and the Images group |
+| ⬜ | Choose the next batch from the candidates in [`SCOPE.md`](SCOPE.md#candidates) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 
 **v2 is growing in batches of up to four.** A new effect is merged only once it
