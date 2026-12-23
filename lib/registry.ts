@@ -1,4 +1,4 @@
-export type EffectGroup = "button" | "card" | "image" | "text" | "list";
+export type EffectGroup = "button" | "card" | "image" | "text" | "list" | "number";
 
 /**
  * The motion signature shown in mono on each gallery tile. These are the real values from
@@ -381,6 +381,52 @@ export const effects: Effect[] = [
       curve: "damped swing",
     },
   },
+  {
+    slug: "door-button",
+    title: "Door Button",
+    group: "button",
+    description:
+      "The label slides apart like two doors, with a second label standing behind it.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "sundial-card",
+    title: "Sundial Card",
+    group: "card",
+    description:
+      "The cursor is the sun. Nothing moves but the shadows, each falling away from its own foot.",
+    motion: {
+      track: "120ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "cut-word",
+    title: "Cut Word",
+    group: "text",
+    description:
+      "The word is sliced across the middle and opens just enough to show a line inside.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "tumbler-price",
+    title: "Tumbler Price",
+    group: "number",
+    description:
+      "Each digit rolls the shortest way round to the new price, units first.",
+    motion: {
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
@@ -399,6 +445,7 @@ export const groups: { id: EffectGroup; label: string; density: GroupDensity }[]
   { id: "image", label: "Images", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
   { id: "list", label: "Lists", density: "compact" },
+  { id: "number", label: "Numbers", density: "compact" },
 ];
 
 /**

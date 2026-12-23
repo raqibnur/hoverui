@@ -63,9 +63,10 @@ export function SiteHeader() {
         {/*
          * The menu is the page's own structure, mapped from lib/registry.ts — the gallery is
          * built from the same `groups` array, so the two cannot drift. Anchors, not routes:
-         * SCOPE.md keeps this a single page. Hidden below `md`, where it would crowd the logo.
+         * SCOPE.md keeps this a single page. Hidden below `lg`: six groups are wider
+         * than a tablet has room for between the logo and the controls.
          */}
-        <nav aria-label="Sections" className={`${pill} hidden items-center p-1 md:flex`}>
+        <nav aria-label="Sections" className={`${pill} hidden items-center whitespace-nowrap p-1 lg:flex`}>
           <ul className="flex items-center">
             {groups.map((group, i) => (
               <li key={group.id} className="flex items-center">

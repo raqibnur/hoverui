@@ -438,6 +438,74 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "door-button",
+      "type": "registry:component",
+      "title": "Door Button",
+      "description": "A button whose face slides apart like two doors, with a second label standing still behind it. The label goes in children and is the accessible name; what is behind is hidden from screen readers, so put nothing there that is not said elsewhere. className sets the padding and radius, doorClassName the colours of the doors, which need a solid background, and behindClassName the colours behind them. The button is as wide as the wider label. Use as=\"a\" for links. On touch it opens under a press, holds long enough to read, and shuts. Under reduced motion the doors fade.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/door-button/door-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/door-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "sundial-card",
+      "type": "registry:component",
+      "title": "Sundial Card",
+      "description": "A card on which the cursor is the sun: things stand still and their shadows fall away from it, each from its own foot. Put each thing in the Standing component from the same file and place it with className; its foot is the bottom of its box, and its shadow is its own shape. Place it by its edges and not with a transform or z-index. Anything else that fills the card, such as a picture of the ground, needs -z-20 to be under the shadows. Everything in Standing is rendered twice, so give it pictures or words and nothing clickable. The card needs a background light enough to show a shadow. Use as=\"a\" when the card is the link: keyboard focus moves the sun round to the afternoon. On touch the sun follows a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the shadows deepen and do not move.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/sundial-card/sundial-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/sundial-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "cut-word",
+      "type": "registry:component",
+      "title": "Cut Word",
+      "description": "A word sliced across the middle that opens to show a small line inside. Made for short words in large type. The line is real text, read by screen readers after the word. The halves move out of the line without shifting anything around them, so leave about a fifth of the type size free above and below. Put it inside a link or button and it answers that control's hover, focus and press. On touch it opens under a press, holds long enough to read, and closes. Under reduced motion it opens at once.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/cut-word/cut-word.tsx",
+          "type": "registry:component",
+          "target": "components/hover/cut-word.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
+    },
+    {
+      "name": "tumbler-price",
+      "type": "registry:component",
+      "title": "Tumbler Price",
+      "description": "A price on number wheels: each digit rolls the shortest way round to the new one, so 9 to 0 is a single step, and the units go first. Pass both prices as text, with their currency sign and separators. Prices of different lengths line up on the right. Screen readers get the first price only and a phone shows the second only under a press, so write the second price out nearby as well. Put it inside a link or button and it answers that control's hover, focus and press. Under reduced motion the price changes at once.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/tumbler-price/tumbler-price.tsx",
+          "type": "registry:component",
+          "target": "components/hover/tumbler-price.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
     }
   ]
 }

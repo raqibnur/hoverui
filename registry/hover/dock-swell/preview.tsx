@@ -21,8 +21,9 @@ export default function Preview() {
   return (
     <DockSwell as="ul" className="flex items-center gap-1 sm:gap-2">
       {marks.map(([name, mark], i) => (
-        // Seven marks do not fit a phone-width stage, so the last two step aside.
-        <li key={name} className={i > 4 ? "hidden sm:block" : undefined}>
+        // Seven marks do not fit a phone, or a tile once the gallery goes to two columns, so
+        // the last two step aside until there is room.
+        <li key={name} className={i > 4 ? "hidden sm:block md:hidden lg:block" : undefined}>
           <a
             href="#dock-swell"
             aria-label={name}
