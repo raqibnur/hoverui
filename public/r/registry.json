@@ -324,7 +324,7 @@
       "name": "sibling-recede",
       "type": "registry:component",
       "title": "Sibling Recede",
-      "description": "Wrap a list, row or grid: the item under the cursor or holding focus stays as it is while the others step back by their distance from it. Its direct children are the items, and their transform, opacity and transition are written inline while it runs, so put an item's own effects on an element inside it. farOpacity fades the furthest items; keep it high enough to read. Plain at rest and on touch.",
+      "description": "Wrap a list, row or grid: the item under the cursor or holding focus stays as it is while the others step back by their distance from it. Its direct children are the items, and their transform, opacity and transition are written inline while it runs, so put an item's own effects on an element inside it. farOpacity fades the furthest items; keep it high enough to read. Plain at rest. On touch a press does the same, and sliding along a row or grid moves it on; a vertical list leaves the slide to the page. Inside something that scrolls sideways, pass touchAction: \"auto\" in style.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
