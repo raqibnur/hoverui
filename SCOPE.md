@@ -5,8 +5,8 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: the first batch of four is approved.** See [v2](#v2) for the batch, the
-remaining candidates, and what has to happen before one can be built.
+**v2 is under way: batch 1 is live and batch 2 is approved.** See [v2](#v2) for both, and for
+what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
 a category, not a design — "liquid fill" describes a thousand different effects, and an
@@ -122,8 +122,7 @@ Slugs are permanent once published (`docs/REGISTRY.md`), so settle the name at a
 
 ## Approved
 
-Batch 1, approved 2026-12-23. Read-only until all four are live. It also approves a fourth
-group, **Lists**: effects where hovering one item affects the set.
+Batch 1, approved 2026-12-23 and live the same day. It also approved a fourth group, **Lists**: effects where hovering one item affects the set.
 
 ### 13. `glide-highlight`
 One highlight belongs to the whole set and travels to whichever item you point at. The edge
@@ -155,20 +154,40 @@ in from the corner behind it. The beat is the effect: for a moment the window is
 **Not this:** an arrow nudged a few pixels to the right, or two arrows moving as one strip,
 which is `slide-marquee-link` on a diagonal.
 
+Batch 2, approved 2026-12-23. Read-only until all four are live.
+
+### 17. `row-flood`
+A row fills from the edge the cursor crossed and drains through the edge it leaves by, so
+running down a list pours one level of colour from row to row. The text changes colour
+exactly at the waterline, not when the row does.
+**Not this:** a background that always wipes in from the left, or text that cross-fades to
+its new colour while the fill is somewhere else.
+*Technique:* a second copy of the row in the flood's colours, revealed with `clip-path`.
+
+### 18. `sibling-recede`
+The item you point at does nothing. Everything else steps back, further the further away it
+is, in a ripple that starts beside the cursor. The set bends around your choice, as if it
+were laid over a curve.
+**Not this:** every other item dimmed by the same amount, or the hovered item growing.
+*Technique:* scale and opacity per item, from its measured distance to the chosen one.
+
+### 19. `dock-swell`
+A swell passes under a row and follows the cursor. The row keeps its width: whatever the near
+items gain, the far ones give up, so the two ends never move.
+**Not this:** a copy of the macOS dock, which grows, pushes its ends outward and shifts the
+layout around it.
+*Technique:* a bell curve of scale, normalised to the row's own width, applied as transforms.
+
+### 20. `fan-stack`
+A neat stack of prints opens like a hand of cards. The front print stays on the side the
+cursor came from and the rest are dealt away from it, one just after another. On leave they
+are squared up together, on the spring.
+**Not this:** prints thrown to random angles, or a fan that always opens the same way.
+*Technique:* one direction variable set on entry; each print derives its place from it.
+
 ## Candidates
 
-Drafted 2026-12-23, before references were collected. Any of these can be renamed, merged,
-replaced or dropped. The order is a suggestion.
-
-| # | Slug | Group | Idea | Not this |
-|---|---|---|---|---|
-| 1 | `row-flood` | list | A row fills from the top or bottom edge the cursor crossed, then drains out the exit side | Always filling from the left |
-| 2 | `sibling-recede` | list | Neighbours step back by distance, so the hovered item wins without changing | Dimming every neighbour equally |
-| 3 | `dock-swell` | list | Icons or logos swell in a smooth falloff around the cursor | A macOS dock copy that shifts layout |
-| 4 | `fan-stack` | card | A photo stack fans open from the side the cursor entered | Random rotation |
-
-**The gap these aim at:** every v1 effect acts on one element alone. Nothing covers a set of
-items where hovering one affects its neighbours, and only `reveal-card` is about an image.
+None left. New ones come from references and from effect proposals.
 
 ---
 
