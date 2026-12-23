@@ -5,7 +5,7 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 and 2 are live and batch 3 is approved.** See [v2](#v2) for all three, and for
+**v2 is under way: batches 1 to 3 are live and batch 4 is approved.** See [v2](#v2) for all four, and for
 what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
@@ -185,7 +185,7 @@ are squared up together, on the spring.
 **Not this:** prints thrown to random angles, or a fan that always opens the same way.
 *Technique:* one direction variable set on entry; each print derives its place from it.
 
-Batch 3, approved 2026-12-23. Read-only until all four are live. It also approves a fifth
+Batch 3, approved 2026-12-23 and live the same day. It also approves a fifth
 group, **Images**: effects where the picture itself is what responds.
 
 ### 21. `scrub-image`
@@ -215,6 +215,33 @@ rest. Sweeping down the list strums it.
 **Not this:** a line that changes colour, or one that wobbles by itself.
 *Technique:* two halves of a line, each given a matrix that joins them at the cursor.
 
+Batch 4, approved 2026-12-23. Read-only until all four are live. It also approves a sixth
+group, **Numbers**: effects where the figure is what responds.
+
+### 25. `door-button`
+The face of the button slides apart like two doors, cutting its label down the middle, and a
+second label is standing behind. It was there all along, which is why it never moves.
+**Not this:** two labels crossfading, or a second label that slides in with the doors.
+*Technique:* two copies of the face, each clipped to one half and moved by a transform.
+
+### 26. `sundial-card`
+The cursor is the sun. Things stand on the card and only their shadows move, each falling away
+from its own foot, so with the sun among them they point outwards in every direction.
+**Not this:** a glow that follows the cursor, or one drop shadow shared by the whole card.
+*Technique:* each shadow is the thing itself, blacked out and laid down about its foot.
+
+### 27. `cut-word`
+A blade goes through the word. The halves part and slip a little past each other, and there is
+a small line inside, uncovered by the gap.
+**Not this:** a random glitch slice, or a line that fades in over the word.
+*Technique:* two clipped copies of the word; the line is clipped to the gap on the same timing.
+
+### 28. `tumbler-price`
+A price on number wheels. Each digit rolls the shortest way round to the new one, so 9 to 0 is
+one step on, and the units go first.
+**Not this:** counting up from zero, or every wheel spinning the same way.
+*Technique:* a strip per digit holding only the figures it passes, moved by one transform.
+
 ## Candidates
 
 Ideas, not permission. The names are working titles until approval. The last column is how
@@ -222,29 +249,25 @@ each would play on touch (`docs/MOTION.md` G8).
 
 | Slug | Group | Idea | Not this | Touch |
 |---|---|---|---|---|
-| `door-button` | Buttons | The label parts like sliding doors, with a second label behind | Two labels crossfading | Press |
 | `peel-button` | Buttons | The corner nearest the cursor peels back over a colour | Always the same corner | Press |
 | `halftone-button` | Buttons | Dots swell from the entry edge until they merge into solid colour | A wipe with a dot texture | Press |
 | `trade-places-button` | Buttons | Icon and label swap sides, one passing behind the other | An icon that slides in | Press |
 | `hinge-card` | Cards | The cover opens a little from the side you entered, showing the inside | A 180° flip | Press |
 | `exploded-card` | Cards | The layers lift apart like an assembly drawing | Tilting the whole card | Scroll |
-| `sundial-card` | Cards | The cursor is the sun: only the shadows move | A glow that follows the cursor | Slide |
 | `compass-card` | Cards | A field of small needles turns to point at the cursor | Dots that light up nearby | Slide |
 | `louvre-image` | Images | Slats turn one after another to show a second image | Bars that only fade | Scroll |
 | `depth-image` | Images | Subject and background shift against each other | Zooming the whole photo | Slide |
 | `crop-image` | Images | The frame closes in on a detail while the photo holds still | A scale-up in a fixed frame | Scroll |
-| `cut-word` | Text & links | The word is sliced through and opens to show a small line inside | A random glitch slice | Press |
 | `echo-text` | Text & links | Outlined copies trail behind the word, away from the cursor | A blurred drop shadow | Slide |
 | `sag-text` | Text & links | The word hangs like a string, sags under the cursor and springs back | Letters jumping at random | Slide |
 | `bracket-link` | Text & links | Brackets spread from the centre and clasp the word | Brackets fading in at the ends | Press |
 | `file-drawer` | Lists | The file you point at rises, and the ones in front tip forward | Every item lifting the same way | Slide |
 | `breathe-panels` | Lists | One panel opens as its neighbours narrow, with no picture squashed | Animated widths | Press |
 | `avatar-part` | Lists | Overlapping faces part so one shows whole | The hovered face jumping up | Slide |
-| `tumbler-price` | Numbers | Each digit rolls the shortest way to the new price | Counting up from zero | Press |
 | `gauge-stat` | Numbers | A needle swings to its value, overshoots and settles | A progress bar filling | Scroll |
 
-**Numbers** would be a new group, to approve with its first effect. `halftone-button`,
-`compass-card` and `breathe-panels` move many pieces at once, so try those last.
+`halftone-button`, `compass-card` and `breathe-panels` move many pieces at once, so try those
+last.
 
 ---
 
