@@ -404,6 +404,23 @@
       "categories": [
         "image"
       ]
+    },
+    {
+      "name": "tear-ticket",
+      "type": "registry:component",
+      "title": "Tear Ticket",
+      "description": "A ticket whose stub tears along the perforation, starting from the end nearer the cursor and hanging by the other. The holes are cut out of both halves, so whatever is behind shows through them. Set the corner radius on the component, and the paper's background and border with paperClassName. The stub swings outside the ticket, by about a seventh of its height to the side and a little above or below, so leave room. Use as=\"a\" when the ticket is the link; otherwise put something focusable inside for keyboard users. On touch it tears under a press and closes when the finger lifts. Under reduced motion the stub is shaded and does not move.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/tear-ticket/tear-ticket.tsx",
+          "type": "registry:component",
+          "target": "components/hover/tear-ticket.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

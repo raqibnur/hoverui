@@ -359,6 +359,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "tear-ticket",
+    title: "Tear Ticket",
+    group: "card",
+    description:
+      "The stub tears along its perforation from the end nearer the cursor, and hangs by the other.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**
