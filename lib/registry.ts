@@ -285,6 +285,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "row-flood",
+    title: "Row Flood",
+    group: "list",
+    description:
+      "Colour fills a row from the edge the cursor crossed and drains out of the edge it leaves by.",
+    motion: {
+      // Not the spring: an overshoot past empty would have nothing to show.
+      release: "380ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**
