@@ -1,4 +1,4 @@
-export type EffectGroup = "button" | "card" | "text" | "list";
+export type EffectGroup = "button" | "card" | "image" | "text" | "list";
 
 /**
  * The motion signature shown in mono on each gallery tile. These are the real values from
@@ -335,6 +335,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "scrub-image",
+    title: "Scrub Image",
+    group: "image",
+    description:
+      "Crossing the image flips through its frames like a flipbook, then riffles back when you leave.",
+    motion: {
+      track: "120ms",
+      release: "420ms",
+      curve: "linear",
+    },
+  },
 ];
 
 /**
@@ -350,6 +362,7 @@ export type GroupDensity = "compact" | "wide";
 export const groups: { id: EffectGroup; label: string; density: GroupDensity }[] = [
   { id: "button", label: "Buttons", density: "compact" },
   { id: "card", label: "Cards", density: "wide" },
+  { id: "image", label: "Images", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
   { id: "list", label: "Lists", density: "compact" },
 ];

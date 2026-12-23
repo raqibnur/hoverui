@@ -57,6 +57,12 @@ Swap the slug to install any of them.
 | [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
 | [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
 
+#### Images
+
+| Slug | What it does |
+|---|---|
+| [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
+
 #### Text and links
 
 | Slug | What it does |
@@ -120,7 +126,8 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ⬜ | Close the open gate findings — see [`TASKS.md`](TASKS.md) |
 | ✅ | v2 batch 1: four effects and the Lists group |
 | ✅ | v2 batch 2: four more, three of them lists |
-| ⬜ | Collect candidates for the next batch — see [`SCOPE.md`](SCOPE.md#v2) |
+| ✅ | v2 batch 3: four more, and the Images group |
+| ⬜ | Choose the next batch from the candidates in [`SCOPE.md`](SCOPE.md#candidates) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 
 **v2 is growing in batches of up to four.** A new effect is merged only once it

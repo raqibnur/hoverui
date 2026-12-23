@@ -370,6 +370,23 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "scrub-image",
+      "type": "registry:component",
+      "title": "Scrub Image",
+      "description": "Moving across the image flips through its frames, the way a thumb runs down a flipbook, and letting go riffles them back to the resting one. Pass the frames as children, first to last; 12 to 24 reads as movement. All of them load with the page, so keep them small. Give the component a size, such as an aspect ratio, and describe the whole sequence in the resting frame's alt text. Use as=\"a\" when the image is the link: keyboard focus plays the frames through to the last. A div has no keyboard path, and nothing inside a frame can be clicked. On touch the frames follow a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the frame under the cursor is shown at once and nothing riffles.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/scrub-image/scrub-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/scrub-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
     }
   ]
 }

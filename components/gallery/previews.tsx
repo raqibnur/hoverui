@@ -20,6 +20,7 @@ import RowFloodPreview from "@/registry/hover/row-flood/preview";
 import SiblingRecedePreview from "@/registry/hover/sibling-recede/preview";
 import DockSwellPreview from "@/registry/hover/dock-swell/preview";
 import FanStackPreview from "@/registry/hover/fan-stack/preview";
+import ScrubImagePreview from "@/registry/hover/scrub-image/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -47,4 +48,5 @@ export const previews: Record<string, ComponentType> = {
   "sibling-recede": SiblingRecedePreview,
   "dock-swell": DockSwellPreview,
   "fan-stack": FanStackPreview,
+  "scrub-image": ScrubImagePreview,
 };
