@@ -58,6 +58,7 @@ Swap the slug to install any of them.
 | [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
 | [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
 | [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
+| [`sundial-card`](registry/hover/sundial-card) | The cursor is the sun: only the shadows move, each from its own foot. |
 
 #### Images
 

@@ -457,6 +457,23 @@
       ]
     },
     {
+      "name": "sundial-card",
+      "type": "registry:component",
+      "title": "Sundial Card",
+      "description": "A card on which the cursor is the sun: things stand still and their shadows fall away from it, each from its own foot. Put each thing in the Standing component from the same file and place it with className; its foot is the bottom of its box, and its shadow is its own shape. Place it by its edges and not with a transform or z-index. Anything else that fills the card, such as a picture of the ground, needs -z-20 to be under the shadows. Everything in Standing is rendered twice, so give it pictures or words and nothing clickable. The card needs a background light enough to show a shadow. Use as=\"a\" when the card is the link: keyboard focus moves the sun round to the afternoon. On touch the sun follows a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the shadows deepen and do not move.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/sundial-card/sundial-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/sundial-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
       "name": "tumbler-price",
       "type": "registry:component",
       "title": "Tumbler Price",

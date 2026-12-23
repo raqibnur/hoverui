@@ -393,6 +393,18 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "sundial-card",
+    title: "Sundial Card",
+    group: "card",
+    description:
+      "The cursor is the sun. Nothing moves but the shadows, each falling away from its own foot.",
+    motion: {
+      track: "120ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
     slug: "tumbler-price",
     title: "Tumbler Price",
     group: "number",
