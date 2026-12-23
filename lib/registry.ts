@@ -347,6 +347,18 @@ export const effects: Effect[] = [
       curve: "linear",
     },
   },
+  {
+    slug: "register-print",
+    title: "Register Print",
+    group: "image",
+    description:
+      "Three ink plates sit slightly out of line, then slide into register and the picture snaps true.",
+    motion: {
+      stagger: "40ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

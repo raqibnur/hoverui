@@ -62,6 +62,7 @@ Swap the slug to install any of them.
 | Slug | What it does |
 |---|---|
 | [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
+| [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
 
 #### Text and links
 

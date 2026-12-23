@@ -387,6 +387,23 @@
       "categories": [
         "image"
       ]
+    },
+    {
+      "name": "register-print",
+      "type": "registry:component",
+      "title": "Register Print",
+      "description": "A picture pulled apart into its three ink plates, sitting slightly out of line, which slide into register one after another on hover. It works on any opaque image or svg with no prepared files, because the plates are made with blend modes. Pass one picture; it is rendered three times. The paper has to be light, so it stays white in dark mode. Padding on the component is the paper's margin, and gives the loose edges somewhere to show. Use as=\"a\" for a keyboard path. On touch it rests in register, and the plates come together once, the first time it is scrolled to. Under reduced motion it rests in register and hover deepens the ink.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/register-print/register-print.tsx",
+          "type": "registry:component",
+          "target": "components/hover/register-print.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
     }
   ]
 }
