@@ -31,6 +31,7 @@ import TumblerPricePreview from "@/registry/hover/tumbler-price/preview";
 import GaugeStatPreview from "@/registry/hover/gauge-stat/preview";
 import AvatarPartPreview from "@/registry/hover/avatar-part/preview";
 import FileDrawerPreview from "@/registry/hover/file-drawer/preview";
+import EchoTextPreview from "@/registry/hover/echo-text/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -69,4 +70,5 @@ export const previews: Record<string, ComponentType> = {
   "gauge-stat": GaugeStatPreview,
   "avatar-part": AvatarPartPreview,
   "file-drawer": FileDrawerPreview,
+  "echo-text": EchoTextPreview,
 };

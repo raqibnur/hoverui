@@ -77,6 +77,7 @@ Swap the slug to install any of them.
 | [`slide-marquee-link`](registry/hover/slide-marquee-link) | One continuous strip moving past a window, pixel-exact. |
 | [`peek-link`](registry/hover/peek-link) | An image rides beside the cursor, leaning with its speed. |
 | [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
+| [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |
 
 #### Lists
 

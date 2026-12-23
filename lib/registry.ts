@@ -461,6 +461,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "echo-text",
+    title: "Echo Text",
+    group: "text",
+    description:
+      "Outlines of the word trail out behind it, always on the far side from the cursor.",
+    motion: {
+      track: "110-140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

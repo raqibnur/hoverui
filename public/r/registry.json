@@ -557,6 +557,23 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "echo-text",
+      "type": "registry:component",
+      "title": "Echo Text",
+      "description": "A word with outlined copies stacked behind it that trail out on the far side from the cursor. Pass one short word or phrase, on one line, in large type. The outlines are filled with the colour of whatever is behind the word, so set paper to match it: the default is the page's own Canvas colour. They reach out of the line without shifting anything around it, so leave about a third of the type size free on every side. Put it inside a link or button and it answers that control's hover, focus and press. On touch the echoes come out under a press and follow a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Give the link or button the same touch-action (pan-y pinch-zoom, or auto) so a finger on its padding works too. Under reduced motion they fade in without moving.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/echo-text/echo-text.tsx",
+          "type": "registry:component",
+          "target": "components/hover/echo-text.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }
