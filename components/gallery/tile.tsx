@@ -90,10 +90,13 @@ export async function GalleryTile({
   ) : (
     <span className="font-mono text-xs text-[var(--mid)]">preview missing</span>
   );
-  // Position in the frozen 12, not within the group: the numbering runs down the page.
+  // Position in the whole set, not within the group: the numbering runs down the page.
   const index = pad(effects.indexOf(effect) + 1);
 
   return (
+    // The tile in use sits above its neighbours, because an effect may reach past its own
+    // stage (peek-link's image does) and the copy buttons next door are raised.
+    // An odd last tile takes the whole row, so a group never ends on an empty cell.
     // The id gives each tile a real fragment target, so a preview that needs a focusable
     // affordance can link somewhere that exists instead of writing a dead fragment.
     <article
@@ -101,7 +104,7 @@ export async function GalleryTile({
       // On touch the charge anchors to whichever tile is nearest the viewport centre
       // (docs/DESIGN.md § Touch); components/gallery/charge-field.tsx queries this attribute.
       data-charge-anchor=""
-      className="gallery-tile group/tile flex scroll-mt-28 flex-col rounded-[22px] p-1.5"
+      className="gallery-tile group/tile relative hover:z-20 focus-within:z-20 md:last:odd:col-span-2 flex scroll-mt-28 flex-col rounded-[22px] p-1.5"
     >
       <div
         className={`gallery-stage relative flex flex-1 items-center justify-center rounded-2xl border border-[var(--rule)] bg-[var(--paper)] p-8 shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] ${stageHeight[density]}`}
@@ -144,7 +147,7 @@ export async function GalleryTile({
 }
 
 /**
- * A placeholder for one of the frozen 12 that isn't built yet (SCOPE.md). Same bezel so the
+ * A placeholder for an approved effect that isn't built yet (SCOPE.md). Same bezel so the
  * grid stays aligned, but unmistakably offline: dashed edges, no fill, no live preview, no
  * controls, a flat "signal" line across the stage.
  */

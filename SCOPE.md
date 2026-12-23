@@ -5,8 +5,8 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is open for selection, and nothing in it is approved yet.** See [v2](#v2) for the
-candidates and for what has to happen before one can be built.
+**v2 is under way: the first batch of four is approved.** See [v2](#v2) for the batch, the
+remaining candidates, and what has to happen before one can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
 a category, not a design — "liquid fill" describes a thousand different effects, and an
@@ -122,7 +122,38 @@ Slugs are permanent once published (`docs/REGISTRY.md`), so settle the name at a
 
 ## Approved
 
-None yet.
+Batch 1, approved 2026-12-23. Read-only until all four are live. It also approves a fourth
+group, **Lists**: effects where hovering one item affects the set.
+
+### 13. `glide-highlight`
+One highlight belongs to the whole set and travels to whichever item you point at. The edge
+facing the destination leaves first and the other catches up, so the shape stretches across
+the gap and then gathers itself. The gathering is the moment that sells it. When the cursor
+leaves, it goes home to the current item.
+**Not this:** a background that fades in on each item, or a rigid pill that slides at a
+constant width.
+*Technique:* two nested `clip-path` insets, one per edge, on different timings.
+
+### 14. `peek-link`
+An image rides just off the cursor like a card held by its edge. It leans against the
+direction of travel in proportion to speed, and swings upright when the hand stops.
+**Not this:** a tooltip with a picture in it, fixed in place, or an image glued rigidly to
+the pointer.
+*Technique:* one element carries the lagging position, a nested one the lean.
+
+### 15. `lens-card`
+Two images of the same thing in perfect register, and a soft-edged lens that shows the
+second through the first. The lens is a resident of the card: it waits small at its own spot,
+opens as it comes to the cursor, and drifts home on release.
+**Not this:** a hard circle glued to the cursor, or a second image that moves with the lens
+rather than staying registered with the first.
+*Technique:* a masked window translated one way and its contents translated back.
+
+### 16. `relay-arrow-button`
+A handoff. The arrow leaves through the corner it points at, and a beat later its twin comes
+in from the corner behind it. The beat is the effect: for a moment the window is nearly empty.
+**Not this:** an arrow nudged a few pixels to the right, or two arrows moving as one strip,
+which is `slide-marquee-link` on a diagonal.
 
 ## Candidates
 
@@ -131,20 +162,13 @@ replaced or dropped. The order is a suggestion.
 
 | # | Slug | Group | Idea | Not this |
 |---|---|---|---|---|
-| 1 | `glide-highlight` | lists (proposed) | One highlight travels between nav items, stretching as it moves | A separate background fading in on each item |
-| 2 | `peek-link` | text | An image trails the cursor beside a link, leaning with its speed | A static tooltip image |
-| 3 | `lens-card` | card | A soft lens uncovers a second image under the first | A hard circle glued to the cursor |
-| 4 | `relay-arrow-button` | button | The arrow exits one corner while its twin enters from the opposite one | An arrow nudging 4px right |
-| 5 | `row-flood` | lists (proposed) | A row fills from the top or bottom edge the cursor crossed, then drains out the exit side | Always filling from the left |
-| 6 | `sibling-recede` | lists (proposed) | Neighbours step back by distance, so the hovered item wins without changing | Dimming every neighbour equally |
-| 7 | `dock-swell` | lists (proposed) | Icons or logos swell in a smooth falloff around the cursor | A macOS dock copy that shifts layout |
-| 8 | `fan-stack` | card | A photo stack fans open from the side the cursor entered | Random rotation |
+| 1 | `row-flood` | list | A row fills from the top or bottom edge the cursor crossed, then drains out the exit side | Always filling from the left |
+| 2 | `sibling-recede` | list | Neighbours step back by distance, so the hovered item wins without changing | Dimming every neighbour equally |
+| 3 | `dock-swell` | list | Icons or logos swell in a smooth falloff around the cursor | A macOS dock copy that shifts layout |
+| 4 | `fan-stack` | card | A photo stack fans open from the side the cursor entered | Random rotation |
 
 **The gap these aim at:** every v1 effect acts on one element alone. Nothing covers a set of
 items where hovering one affects its neighbours, and only `reveal-card` is about an image.
-
-**Open question — a fourth group.** "Lists" does not exist in `lib/registry.ts`. It is
-decided when the first list effect is approved, not before.
 
 ---
 

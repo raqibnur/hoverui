@@ -1,4 +1,4 @@
-export type EffectGroup = "button" | "card" | "text";
+export type EffectGroup = "button" | "card" | "text" | "list";
 
 /**
  * The motion signature shown in mono on each gallery tile. These are the real values from
@@ -243,10 +243,11 @@ export const groups: { id: EffectGroup; label: string; density: GroupDensity }[]
   { id: "button", label: "Buttons", density: "compact" },
   { id: "card", label: "Cards", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
+  { id: "list", label: "Lists", density: "compact" },
 ];
 
 /**
- * The rest of the frozen 12 (SCOPE.md), not yet built. These are metadata only — they
+ * Effects approved in SCOPE.md but not yet built. These are metadata only — they
  * never enter registry.json and never render a live preview. The gallery uses them to
  * show the finite, curated set as quiet placeholders so an empty section reads as
  * "curated and in progress", not "broken". Order matches SCOPE.md.

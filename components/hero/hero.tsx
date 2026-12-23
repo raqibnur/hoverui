@@ -43,7 +43,7 @@ export function Hero() {
 
       <div className="mt-10 grid gap-8 border-t border-[var(--rule)] pt-8 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end lg:gap-16">
         <p className="max-w-xl text-pretty text-base leading-relaxed text-[var(--mid)] sm:text-lg">
-          {effects.length === 12 ? "Twelve" : effects.length} of them. One file each, no
+          {effects.length} of them. One file each, no
           dependencies — you own the code the moment it lands. Add any of them with the
           shadcn CLI.{" "}
           <span className="whitespace-nowrap text-[var(--ink)]">
