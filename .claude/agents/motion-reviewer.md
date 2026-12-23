@@ -33,7 +33,9 @@ Gate identifiers are canonical. Read `docs/MOTION.md` for the full text of each.
 - **G5** transitions rather than keyframes for anything cursor-driven
 - **G6** nothing scales from 0 or fades from a state that doesn't exist
 - **G7** pointer listeners gated on `(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`
-- **G8** resting state on touch looks finished and intentional on its own
+- **G8** resting state on touch looks finished and intentional on its own, and a finger can play
+  the effect (press, slide or scroll) or the file says why not. Nothing strands after a lift or a
+  scroll, and a quick tap plays the whole effect
 - **G9** `:focus-visible` produces a visible static equivalent of the effect
 - **G10** `prefers-reduced-motion` removes movement but keeps meaning
 - **G11** `:active` scales to ~0.97 on a press-band duration

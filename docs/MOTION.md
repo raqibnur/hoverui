@@ -69,9 +69,35 @@ window.matchMedia(
 )
 ```
 
-**G8 — Every effect has a documented touch resting state.** Not "hover doesn't work on
-mobile" — a decided answer. The rest state must look finished and intentional on its own.
-A card whose caption only exists on hover is broken on every phone.
+That gate is for the cursor's path only. A finger gets its own, below, and never borrows
+hover: its handlers check `event.pointerType === "touch"`. `:active` is not enough on its own.
+A tap is over before the effect is, and iOS sets it at once, so a scroll sets it off too.
+
+Known limit: on a touchscreen laptop with a mouse the media query matches, so an effect that
+hovers in CSS alone can hold after a tap until the next tap or mouse move elsewhere.
+
+**G8 — Every effect has a touch version and a touch resting state.** Both are decided
+answers. The rest state must look finished and intentional on its own: a card whose caption
+only exists on hover is broken on every phone. On top of it, pick the one way a finger can
+play the effect:
+
+| Type | When | Reference |
+|---|---|---|
+| Press | The effect answers one control | `row-flood`, or `relay-arrow-button` where CSS does the moving |
+| Slide | The effect follows a position | `dock-swell` |
+| Scroll | The effect is an arrival | `fan-stack` |
+
+Whichever it is:
+
+- Nothing stays on after the finger lifts, or after a scroll takes the touch over.
+- A quick tap still plays the whole effect. A tap is often over in under 100ms.
+- The page scrolls normally. A press waits 70ms before it answers, and a
+  cancelled one never plays. A slide leaves vertical swipes to the page (`touch-action`).
+- Links and buttons work on the first tap. Never call `preventDefault` to fit an effect in.
+- Reduced motion applies to a finger too (G10).
+
+An effect may keep only its resting state when a finger would cover it or it has nothing
+left to show (`magnetic-button`, `peek-link`). Say so in the file.
 
 **G9 — Keyboard parity.** A keyboard user has no cursor, so they get the effect's
 *arrival* state, not its tracking: the fill completes, the underline draws, the card lifts
@@ -140,6 +166,6 @@ One markdown table, one row per finding, citing the gate:
   sticks, or restarts is using keyframes where it needs transitions (G5).
 - For G16, open devtools and read the computed style. Do not reason about which class
   "should" win from the source.
-- Test on a real phone over local IP. Check the resting state (G8) and check that tapping
-  doesn't strand the effect.
+- Test on a real phone over local IP. Check the resting state (G8), a quick tap, a long
+  press, and a scroll that starts on the effect. None of them may strand it.
 - Review it again the next morning. You will see things you cannot see today.
