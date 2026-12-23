@@ -310,6 +310,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "dock-swell",
+    title: "Dock Swell",
+    group: "list",
+    description:
+      "A swell follows the cursor along a row that keeps its width: what the near items gain, the far ones give up.",
+    motion: {
+      track: "120ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

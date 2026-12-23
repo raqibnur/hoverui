@@ -336,6 +336,23 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "dock-swell",
+      "type": "registry:component",
+      "title": "Dock Swell",
+      "description": "A row of icons or logos that swells under the cursor without changing width: what the near items gain, the far ones give up, so nothing around the row moves. Its direct children are the items, in one line that does not wrap. Their transform is written inline, so put an item's own effects on an element inside it. Swollen items reach above and below the row. An even row at rest and on touch.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/dock-swell/dock-swell.tsx",
+          "type": "registry:component",
+          "target": "components/hover/dock-swell.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }
