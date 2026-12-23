@@ -370,6 +370,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "plucked-list",
+    title: "Plucked List",
+    group: "list",
+    description:
+      "The lines between rows are strings: cross one and it bends, slips off the cursor and rings.",
+    motion: {
+      release: "450ms",
+      curve: "damped swing",
+    },
+  },
 ];
 
 /**

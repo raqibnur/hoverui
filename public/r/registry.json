@@ -421,6 +421,23 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "plucked-list",
+      "type": "registry:component",
+      "title": "Plucked List",
+      "description": "A list whose dividers are strings. Cross one and it bends with the cursor, slips off and rings; sweep down the list and you strum it. Each child becomes one li, and rows keep their own clicks and hover, because the list does the listening. Leave vertical padding in the rows for the strings to swing in. Tabbing between rows plucks the string in between and keeps it lit. On touch the strings are strummed once, when the list is first on screen. Under reduced motion a crossed string brightens and does not move.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/plucked-list/plucked-list.tsx",
+          "type": "registry:component",
+          "target": "components/hover/plucked-list.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }

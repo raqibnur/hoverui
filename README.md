@@ -83,6 +83,7 @@ Swap the slug to install any of them.
 | [`row-flood`](registry/hover/row-flood) | Colour fills a row from the edge you crossed and drains out of the edge you leave by. |
 | [`sibling-recede`](registry/hover/sibling-recede) | The item you point at stays put; the rest step back by distance. |
 | [`dock-swell`](registry/hover/dock-swell) | A swell follows the cursor along a row that never changes width. |
+| [`plucked-list`](registry/hover/plucked-list) | The lines between rows are strings: cross one and it bends, slips off and rings. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.

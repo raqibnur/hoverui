@@ -23,6 +23,7 @@ import FanStackPreview from "@/registry/hover/fan-stack/preview";
 import ScrubImagePreview from "@/registry/hover/scrub-image/preview";
 import RegisterPrintPreview from "@/registry/hover/register-print/preview";
 import TearTicketPreview from "@/registry/hover/tear-ticket/preview";
+import PluckedListPreview from "@/registry/hover/plucked-list/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -53,4 +54,5 @@ export const previews: Record<string, ComponentType> = {
   "scrub-image": ScrubImagePreview,
   "register-print": RegisterPrintPreview,
   "tear-ticket": TearTicketPreview,
+  "plucked-list": PluckedListPreview,
 };
