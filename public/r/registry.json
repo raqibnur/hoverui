@@ -307,7 +307,7 @@
       "name": "row-flood",
       "type": "registry:component",
       "title": "Row Flood",
-      "description": "A list row that fills with colour from the edge the cursor crossed and drains through the edge it leaves by. The text changes colour exactly at the waterline. Set the flooded look with floodClassName and the padding with rowClassName. The content is rendered twice, so let the row be the link and keep other links, buttons and ids out of it. Rows should touch, without gaps. Plain at rest and on touch.",
+      "description": "A list row that fills with colour from the edge the cursor crossed and drains through the edge it leaves by. The text changes colour exactly at the waterline. Set the flooded look with floodClassName and the padding with rowClassName. The content is rendered twice, so let the row be the link and keep other links, buttons and ids out of it. Rows should touch, without gaps. Plain at rest. On touch it fills under a press and drains when the finger lifts.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
