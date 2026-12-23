@@ -139,7 +139,7 @@ first row of tiles shows above the fold on a laptop.
 │   HOVER EFFECTS FOR                                    │  display, clamp to ~96px+
 │   REACT AND TAILWIND.                                  │  "HOVER" runs stagger-text
 │                                                        │
-│   28 of them. One file each. No dependencies.          │
+│   32 of them. One file each. No dependencies.          │
 │                                                        │
 │   $ npx shadcn@latest add hoverui.com/r/…    [copy]    │  magnetic-button
 │                                                        │
@@ -274,7 +274,7 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 ## Copy
 
 > **Hover effects for React and Tailwind.**
-> 28 of them. One file each. No dependencies. (The number is read from `lib/registry.ts`.)
+> 32 of them. One file each. No dependencies. (The number is read from `lib/registry.ts`.)
 > `npx shadcn@latest add hoverui.com/r/magnetic-button.json`
 > Built for landing pages, not dashboards.
 
