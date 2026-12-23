@@ -26,6 +26,7 @@ import TearTicketPreview from "@/registry/hover/tear-ticket/preview";
 import PluckedListPreview from "@/registry/hover/plucked-list/preview";
 import DoorButtonPreview from "@/registry/hover/door-button/preview";
 import SundialCardPreview from "@/registry/hover/sundial-card/preview";
+import CutWordPreview from "@/registry/hover/cut-word/preview";
 import TumblerPricePreview from "@/registry/hover/tumbler-price/preview";
 
 /**
@@ -60,5 +61,6 @@ export const previews: Record<string, ComponentType> = {
   "plucked-list": PluckedListPreview,
   "door-button": DoorButtonPreview,
   "sundial-card": SundialCardPreview,
+  "cut-word": CutWordPreview,
   "tumbler-price": TumblerPricePreview,
 };

@@ -76,6 +76,7 @@ Swap the slug to install any of them.
 | [`blur-swap-link`](registry/hover/blur-swap-link) | A camera rack focus between two labels, not a crossfade. |
 | [`slide-marquee-link`](registry/hover/slide-marquee-link) | One continuous strip moving past a window, pixel-exact. |
 | [`peek-link`](registry/hover/peek-link) | An image rides beside the cursor, leaning with its speed. |
+| [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
 
 #### Lists
 

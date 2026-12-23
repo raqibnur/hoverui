@@ -405,6 +405,17 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "cut-word",
+    title: "Cut Word",
+    group: "text",
+    description:
+      "The word is sliced across the middle and opens just enough to show a line inside.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
     slug: "tumbler-price",
     title: "Tumbler Price",
     group: "number",

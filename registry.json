@@ -474,6 +474,23 @@
       ]
     },
     {
+      "name": "cut-word",
+      "type": "registry:component",
+      "title": "Cut Word",
+      "description": "A word sliced across the middle that opens to show a small line inside. Made for short words in large type. The line is real text, read by screen readers after the word. The halves move out of the line without shifting anything around them, so leave about a fifth of the type size free above and below. Put it inside a link or button and it answers that control's hover, focus and press. On touch it opens under a press, holds long enough to read, and closes. Under reduced motion it opens at once.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/cut-word/cut-word.tsx",
+          "type": "registry:component",
+          "target": "components/hover/cut-word.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
+    },
+    {
       "name": "tumbler-price",
       "type": "registry:component",
       "title": "Tumbler Price",
