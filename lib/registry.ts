@@ -194,6 +194,19 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "fan-stack",
+    title: "Fan Stack",
+    group: "card",
+    description:
+      "A stack of prints opens like a hand of cards, dealt away from the side the cursor came in on.",
+    motion: {
+      // The deal is on the way open only. Closing squares every print up at once.
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
     slug: "stagger-text",
     title: "Stagger Text",
     group: "text",
@@ -281,6 +294,43 @@ export const effects: Effect[] = [
       // release is the trailing edge going home, on the spring for hops up to 160px and on
       // the out-curve past that, where 5% of overshoot would be too much.
       lead: "160ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "row-flood",
+    title: "Row Flood",
+    group: "list",
+    description:
+      "Colour fills a row from the edge the cursor crossed and drains out of the edge it leaves by.",
+    motion: {
+      // Not the spring: an overshoot past empty would have nothing to show.
+      release: "380ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "sibling-recede",
+    title: "Sibling Recede",
+    group: "list",
+    description:
+      "The item you point at stays put while the rest step back, further the further away they are.",
+    motion: {
+      // Per step of distance, and only when the set was at rest.
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "dock-swell",
+    title: "Dock Swell",
+    group: "list",
+    description:
+      "A swell follows the cursor along a row that keeps its width: what the near items gain, the far ones give up.",
+    motion: {
+      track: "120ms",
       release: "420ms",
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },

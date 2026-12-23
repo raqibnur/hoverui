@@ -16,6 +16,10 @@ import GlideHighlightPreview from "@/registry/hover/glide-highlight/preview";
 import PeekLinkPreview from "@/registry/hover/peek-link/preview";
 import RelayArrowButtonPreview from "@/registry/hover/relay-arrow-button/preview";
 import LensCardPreview from "@/registry/hover/lens-card/preview";
+import RowFloodPreview from "@/registry/hover/row-flood/preview";
+import SiblingRecedePreview from "@/registry/hover/sibling-recede/preview";
+import DockSwellPreview from "@/registry/hover/dock-swell/preview";
+import FanStackPreview from "@/registry/hover/fan-stack/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -39,4 +43,8 @@ export const previews: Record<string, ComponentType> = {
   "peek-link": PeekLinkPreview,
   "relay-arrow-button": RelayArrowButtonPreview,
   "lens-card": LensCardPreview,
+  "row-flood": RowFloodPreview,
+  "sibling-recede": SiblingRecedePreview,
+  "dock-swell": DockSwellPreview,
+  "fan-stack": FanStackPreview,
 };

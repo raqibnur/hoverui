@@ -302,6 +302,74 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "row-flood",
+      "type": "registry:component",
+      "title": "Row Flood",
+      "description": "A list row that fills with colour from the edge the cursor crossed and drains through the edge it leaves by. The text changes colour exactly at the waterline. Set the flooded look with floodClassName and the padding with rowClassName. The content is rendered twice, so let the row be the link and keep other links, buttons and ids out of it. Rows should touch, without gaps. Plain at rest and on touch.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/row-flood/row-flood.tsx",
+          "type": "registry:component",
+          "target": "components/hover/row-flood.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
+    },
+    {
+      "name": "sibling-recede",
+      "type": "registry:component",
+      "title": "Sibling Recede",
+      "description": "Wrap a list, row or grid: the item under the cursor or holding focus stays as it is while the others step back by their distance from it. Its direct children are the items, and their transform, opacity and transition are written inline while it runs, so put an item's own effects on an element inside it. farOpacity fades the furthest items; keep it high enough to read. Plain at rest and on touch.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/sibling-recede/sibling-recede.tsx",
+          "type": "registry:component",
+          "target": "components/hover/sibling-recede.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
+    },
+    {
+      "name": "dock-swell",
+      "type": "registry:component",
+      "title": "Dock Swell",
+      "description": "A row of icons or logos that swells under the cursor without changing width: what the near items gain, the far ones give up, so nothing around the row moves. Its direct children are the items, in one line that does not wrap. Their transform is written inline, so put an item's own effects on an element inside it. Swollen items reach above and below the row. An even row at rest and on touch.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/dock-swell/dock-swell.tsx",
+          "type": "registry:component",
+          "target": "components/hover/dock-swell.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
+    },
+    {
+      "name": "fan-stack",
+      "type": "registry:component",
+      "title": "Fan Stack",
+      "description": "A stack of images that opens like a hand of cards, dealt away from the side the cursor came in on. Each child is one print, front first. Give the component the size of one print, and leave room around it, since the open fan is wider. Use as=\"a\" when the stack is the link; otherwise put something focusable inside for keyboard users. Rests half open on touch and under reduced motion.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/fan-stack/fan-stack.tsx",
+          "type": "registry:component",
+          "target": "components/hover/fan-stack.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }
