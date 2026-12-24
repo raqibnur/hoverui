@@ -36,10 +36,11 @@ function Valley({ c, label }: { c: typeof july; label: string }) {
   );
 }
 
-export default function Preview() {
+export default function Preview(settings: { slats?: number }) {
   return (
     <figure className="w-full max-w-[400px]">
       <LouvreImage
+        {...settings}
         as="a"
         href="#louvre-image"
         className="aspect-[8/5] rounded-md focus-visible:ring-[var(--charge)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"

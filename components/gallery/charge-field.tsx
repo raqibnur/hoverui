@@ -37,6 +37,8 @@ export function ChargeField() {
       let x = 0;
       let y = 0;
       const onMove = (e: PointerEvent) => {
+        // An effect page's sliders play the effect with events of their own.
+        if (!e.isTrusted) return;
         x = e.clientX;
         y = e.clientY;
         schedule(() => put(x, y));

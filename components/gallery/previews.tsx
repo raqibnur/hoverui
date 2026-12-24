@@ -2,7 +2,10 @@
 
 import * as React from "react";
 
-type PreviewModule = { default: React.ComponentType };
+/** Props an effect's page is trying out, by name. The gallery passes none. */
+export type Settings = Record<string, number>;
+
+type PreviewModule = { default: React.ComponentType<Settings> };
 
 const RETRIES = 3;
 const RETRY_MS = 4000;
@@ -28,7 +31,7 @@ function lazyPreview(load: () => Promise<PreviewModule>) {
  * slug -> Preview. Each one is its own chunk, fetched when its tile comes near the viewport.
  * Imported straight from registry/hover/*, so the gallery always runs the shipped file.
  */
-const previews: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
+const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Settings>>> = {
   "liquid-fill-button": lazyPreview(() => import("@/registry/hover/liquid-fill-button/preview")),
   "magnetic-button": lazyPreview(() => import("@/registry/hover/magnetic-button/preview")),
   "border-trace-button": lazyPreview(() => import("@/registry/hover/border-trace-button/preview")),
@@ -108,24 +111,30 @@ export function useLoadNear(ref: React.RefObject<Element | null>, slug: string) 
   }, [ref, slug]);
 }
 
-function GatedPreview({ slug }: { slug: string }) {
+function GatedPreview({ slug, settings }: { slug: string; settings?: Settings }) {
   // The server never waits, so every preview is in the static HTML at its real size. In the
   // browser React leaves that HTML in place for as long as the boundary below is suspended:
   // nothing is blank, nothing shifts, and the effect's script is not fetched until needed.
   if (typeof window !== "undefined") React.use(gateFor(slug).promise);
   const Preview = previews[slug];
   return Preview ? (
-    <Preview />
+    <Preview {...settings} />
   ) : (
     <span className="font-mono text-xs text-[var(--mid)]">preview missing</span>
   );
 }
 
 /** Memoised so a re-render above it never disturbs a boundary that has not hydrated yet. */
-export const EffectPreview = React.memo(function EffectPreview({ slug }: { slug: string }) {
+export const EffectPreview = React.memo(function EffectPreview({
+  slug,
+  settings,
+}: {
+  slug: string;
+  settings?: Settings;
+}) {
   return (
     <React.Suspense fallback={null}>
-      <GatedPreview slug={slug} />
+      <GatedPreview slug={slug} settings={settings} />
     </React.Suspense>
   );
 });

@@ -353,7 +353,7 @@ This held for v1 and holds for v2. Do not build these. Every one of them is how 
 - Vertical categories: marketing, ecommerce, SaaS, dashboard, blocks, sections, templates
 - npm package (`npm i hoverui`) — the registry JSON *is* the distribution
 - MDX docs site, sidebar navigation, versioned docs
-- Playground, live code editor, prop controls, theme customiser
+- Playground, live code editor, theme customiser, and prop controls beyond the sliders below
 - Figma file, design tokens export
 - Pro tier, licensing, payments, accounts
 - Framework ports (Vue, Svelte, Astro)
@@ -370,6 +370,11 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
    touch. Client-side over `lib/registry.ts`, with no search service and no dependency.
 3. **A page per effect**: its own link, with the preview, the code and the install command.
    Generated from the registry, never written by hand.
+
+**Sliders on an effect's page**, approved 2026-12-24 as a trial on `tilt-card`, `lens-card` and
+`louvre-image`. A slider sets a number the component already takes as a prop, inside the range
+its Intent allows, and the page gives back the props to copy. No prop is added to an effect to
+give it a slider, and duration and curve are not offered: those are what the motion gate tunes.
 
 ## Definition of done for v1
 

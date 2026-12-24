@@ -82,7 +82,14 @@ export default async function EffectPage({ params }: PageProps<"/effects/[slug]"
   const group = groups.find(({ id }) => id === effect.group)!;
   const { code, css, notes } = await readItem(slug);
   const lines = code.replace(/\n$/, "").split("\n");
-  const usage = `import { ${exportName(slug)} } from "@/components/hover/${slug}";`;
+  // The sliders start at the component's defaults, which are restated in lib/registry.ts.
+  for (const { prop, value } of effect.controls ?? []) {
+    if (!code.includes(`${prop} = ${value},`)) {
+      throw new Error(`${slug}: the ${prop} slider starts at ${value}, but the component does not.`);
+    }
+  }
+  const name = exportName(slug);
+  const usage = `import { ${name} } from "@/components/hover/${slug}";`;
   const index = effects.indexOf(effect);
   const previous = effects[(index - 1 + effects.length) % effects.length];
   const next = effects[(index + 1) % effects.length];
@@ -124,7 +131,7 @@ export default async function EffectPage({ params }: PageProps<"/effects/[slug]"
         </div>
 
         <div className="mt-10 sm:mt-12">
-          <EffectStage slug={slug} />
+          <EffectStage slug={slug} name={name} controls={effect.controls} />
         </div>
 
         <section aria-labelledby="use" className="mt-16 sm:mt-20">
