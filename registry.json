@@ -625,6 +625,23 @@
       "categories": [
         "image"
       ]
+    },
+    {
+      "name": "sag-text",
+      "type": "registry:component",
+      "title": "Sag Text",
+      "description": "A word that hangs like a string held at both ends: it sags where the cursor leans on it and springs back. Pass one short word, on one line, in large type. It moves below its line without shifting anything around it, so leave about half the type size free underneath. depth sets how far, in ems. Letters are set in separate boxes, so do not use it for joined scripts such as Arabic. Put it inside a link or button and it answers that control's hover, focus and press. On touch it sags under a press and follows a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Give the link or button the same touch-action (pan-y pinch-zoom, or auto) so a finger on its padding works too. Under reduced motion the word stays still.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/sag-text/sag-text.tsx",
+          "type": "registry:component",
+          "target": "components/hover/sag-text.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }

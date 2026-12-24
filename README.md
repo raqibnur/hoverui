@@ -81,6 +81,7 @@ Swap the slug to install any of them.
 | [`peek-link`](registry/hover/peek-link) | An image rides beside the cursor, leaning with its speed. |
 | [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
 | [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |
+| [`sag-text`](registry/hover/sag-text) | The word sags like a string where the cursor leans on it. |
 
 #### Lists
 

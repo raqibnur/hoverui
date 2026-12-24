@@ -507,6 +507,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "sag-text",
+    title: "Sag Text",
+    group: "text",
+    description:
+      "The word hangs like a string. It sags where the cursor leans on it and springs back.",
+    motion: {
+      track: "120ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
