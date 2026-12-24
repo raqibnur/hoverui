@@ -1,3 +1,7 @@
+"use client";
+
+import * as React from "react";
+
 import { getEffect } from "@/lib/registry";
 import { HingeCard } from "@/registry/hover/hinge-card/hinge-card";
 import { LensCard } from "@/registry/hover/lens-card/lens-card";
@@ -56,20 +60,24 @@ function Glass({ level }: { level: number }) {
 }
 
 const panel =
-  "size-full rounded-2xl border border-[var(--rule)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]";
+  "size-full rounded-lg sm:rounded-2xl border border-[var(--rule)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]";
 
 /** Read up the edge of the sheet under the cover, on whichever side it opens. */
 function Edge({ right }: { right?: boolean }) {
   return (
     <span
-      className={`font-mono text-[11px] uppercase leading-none tracking-[0.2em] [writing-mode:vertical-rl] ${right ? "" : "rotate-180"}`}
+      className={`hidden font-mono text-[11px] uppercase leading-none sm:block tracking-[0.2em] [writing-mode:vertical-rl] ${right ? "" : "rotate-180"}`}
     >
       Come in
     </span>
   );
 }
 
-const letters: { slug: string; label: string; render: (props: { href: string; "aria-label": string }) => React.ReactNode }[] = [
+const letters: {
+  slug: string;
+  label: string;
+  render: (link: { href: string; "aria-label": string }, small: boolean) => React.ReactNode;
+}[] = [
   {
     slug: "hinge-card",
     label: "H",
@@ -78,7 +86,7 @@ const letters: { slug: string; label: string; render: (props: { href: string; "a
         as="a"
         {...link}
         angle={38}
-        className="size-full rounded-2xl focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
+        className="size-full rounded-lg sm:rounded-2xl focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
         coverClassName="border border-[var(--rule)] bg-[var(--surface)]"
         insideClassName="bg-[var(--brand)] p-3 text-[var(--on-brand)]"
         inside={
@@ -95,17 +103,15 @@ const letters: { slug: string; label: string; render: (props: { href: string; "a
   {
     slug: "lens-card",
     label: "O",
-    render: (link) => (
+    render: (link, small) => (
       <LensCard
         as="a"
         {...link}
-        radius={92}
+        radius={small ? 34 : 92}
         // It waits past the edge, so the O is whole at rest and the page has no colour on it.
         home={{ x: 1.6, y: 0.5 }}
         className={`${panel} bg-[var(--surface)]`}
-        under={
-          <Glyph letter="O" sheet="var(--brand)" ink="var(--on-brand)" />
-        }
+        under={<Glyph letter="O" sheet="var(--brand)" ink="var(--on-brand)" />}
       >
         <Glyph letter="O" sheet="var(--surface)" />
       </LensCard>
@@ -140,11 +146,11 @@ const letters: { slug: string; label: string; render: (props: { href: string; "a
   {
     slug: "peel-button",
     label: "R",
-    render: (link) => (
+    render: (link, small) => (
       <PeelButton
         as="a"
         {...link}
-        size={96}
+        size={small ? 30 : 96}
         faceClassName="bg-[var(--surface)]"
         backClassName="bg-[#cfc9bd]"
         underClassName="bg-[var(--brand)]"
@@ -158,26 +164,39 @@ const letters: { slug: string; label: string; render: (props: { href: string; "a
   },
 ];
 
+const PHONE = "(max-width: 639px)";
+const watchPhone = (changed: () => void) => {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", changed);
+  return () => query.removeEventListener("change", changed);
+};
+
 /**
- * Five letters, five shipped effects, each linking to its own tile. One row from `sm`; on a
- * phone two over three, so every letter is still big enough to put a finger on. The names sit
- * above the panels, because the feet of them are in the grass (components/site/grass.tsx).
+ * Five letters, five shipped effects, each linking to its own tile. Always one row, so it is
+ * always one word. On a phone the panels are about 60px wide: the names go, since they no
+ * longer fit, and the peel and the lens are cut down to match. The names sit above the panels,
+ * because the feet of them are in the grass (components/site/grass.tsx).
  */
 export function HoverLetters() {
+  const small = React.useSyncExternalStore(
+    watchPhone,
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
   return (
-    <ul className="grid grid-cols-6 gap-x-2 gap-y-3 sm:grid-cols-5 sm:gap-x-2.5">
-      {letters.map(({ slug, label, render }, i) => {
+    <ul className="grid grid-cols-5 gap-1 sm:gap-2.5">
+      {letters.map(({ slug, label, render }) => {
         const title = getEffect(slug)?.title ?? slug;
         return (
-          <li key={slug} className={`group/letter relative hover:z-10 ${i < 2 ? "col-span-3" : "col-span-2"} sm:col-span-1`}>
+          <li key={slug} className="group/letter relative min-w-0 hover:z-10">
             <p
               aria-hidden
-              className="mb-2.5 truncate font-mono text-[11px] text-[var(--mid)] [transition:color_200ms_ease] group-focus-within/letter:text-[var(--charge)] pointer-fine:group-hover/letter:text-[var(--charge)]"
+              className="mb-2.5 hidden truncate font-mono text-[11px] text-[var(--mid)] [transition:color_200ms_ease] group-focus-within/letter:text-[var(--charge)] sm:block pointer-fine:group-hover/letter:text-[var(--charge)]"
             >
               {title}
             </p>
             <div className="aspect-[3/4] [container-type:size]">
-              {render({ href: `#${slug}`, "aria-label": `${label}: ${title}` })}
+              {render({ href: `#${slug}`, "aria-label": `${label}: ${title}` }, small)}
             </div>
           </li>
         );

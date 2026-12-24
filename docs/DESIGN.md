@@ -211,6 +211,10 @@ gradient — the rule above is the one that wins, not this paragraph.
 Added 2026-12-24. The last thing on the page is something to play with, so that reaching the end
 is worth it. `components/site/site-footer.tsx` puts the word HOVER in a lawn.
 
+- It is one more gallery tile, as wide as the gallery: the same bezel, recessed stage, focus
+  marks and strip. The strip holds the name, a mono readout and the links
+- HOVER is always one row, down to 320px, so it is always one word. On a phone the effect names
+  above the letters are dropped, and the peel and the lens are sized down to the panels
 - The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O a `lens-card`, V a
   `scrub-image` that fills like a glass, E a `louvre-image`, R a `peel-button`. Each is the
   shipped component, and a link back up to its own tile. They are drawn, not set: one block
