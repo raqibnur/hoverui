@@ -37,10 +37,18 @@ export type EffectMotion = {
   curve: string;
 };
 
+/**
+ * How an effect plays without a cursor (docs/MOTION.md G8): under a press, following a finger,
+ * or once as it scrolls into view. `rest` is the documented exception, an effect that only
+ * shows its resting state on touch. The gallery filters on this.
+ */
+export type EffectTouch = "press" | "slide" | "scroll" | "rest";
+
 export type Effect = {
   slug: string;
   title: string;
   group: EffectGroup;
+  touch: EffectTouch;
   /** One line, written for someone scanning the gallery. No marketing adjectives. */
   description: string;
   motion: EffectMotion;
@@ -56,6 +64,7 @@ export const effects: Effect[] = [
     slug: "liquid-fill-button",
     title: "Liquid Fill Button",
     group: "button",
+    touch: "press",
     description:
       "Colour floods in from the edge the cursor crossed. The fill origin tracks the real entry point.",
     motion: {
@@ -67,6 +76,7 @@ export const effects: Effect[] = [
     slug: "magnetic-button",
     title: "Magnetic Button",
     group: "button",
+    touch: "rest",
     description: "Pulls toward the cursor, springs back on leave.",
     motion: {
       track: "120ms",
@@ -78,6 +88,7 @@ export const effects: Effect[] = [
     slug: "border-trace-button",
     title: "Border Trace Button",
     group: "button",
+    touch: "press",
     description:
       "A point of light completes one lap of the border, then settles into a steady low glow.",
     motion: {
@@ -92,6 +103,7 @@ export const effects: Effect[] = [
     slug: "scramble-button",
     title: "Scramble Button",
     group: "button",
+    touch: "press",
     description:
       "The label decodes left to right over 700ms, like a wavefront sweeping the word into place.",
     motion: {
@@ -110,6 +122,7 @@ export const effects: Effect[] = [
     slug: "relay-arrow-button",
     title: "Relay Arrow Button",
     group: "button",
+    touch: "press",
     description:
       "The arrow leaves through one corner and, a beat later, its twin arrives from the opposite one.",
     motion: {
@@ -124,6 +137,7 @@ export const effects: Effect[] = [
     slug: "spotlight-card",
     title: "Spotlight Card",
     group: "card",
+    touch: "slide",
     description:
       "A soft light trails the cursor beneath the surface, lifting the border as it passes.",
     motion: {
@@ -139,6 +153,7 @@ export const effects: Effect[] = [
     slug: "tilt-card",
     title: "Tilt Card",
     group: "card",
+    touch: "slide",
     description:
       "Turns up to eight degrees toward the cursor, with a sheen that travels against the turn.",
     motion: {
@@ -154,6 +169,7 @@ export const effects: Effect[] = [
     slug: "reveal-card",
     title: "Reveal Card",
     group: "card",
+    touch: "scroll",
     description:
       "The media recedes and desaturates while the caption rises into the space it vacates.",
     motion: {
@@ -168,6 +184,7 @@ export const effects: Effect[] = [
     slug: "chase-border-card",
     title: "Chase Border Card",
     group: "card",
+    touch: "scroll",
     description:
       "A gradient border turns while hovered, seven seconds a revolution, and coasts to a stop on leave.",
     motion: {
@@ -183,6 +200,7 @@ export const effects: Effect[] = [
     slug: "lens-card",
     title: "Lens Card",
     group: "card",
+    touch: "slide",
     description:
       "A soft lens shows a second image through the first, follows the cursor, and drifts home on leave.",
     motion: {
@@ -197,6 +215,7 @@ export const effects: Effect[] = [
     slug: "fan-stack",
     title: "Fan Stack",
     group: "card",
+    touch: "scroll",
     description:
       "A stack of prints opens like a hand of cards, dealt away from the side the cursor came in on.",
     motion: {
@@ -210,6 +229,7 @@ export const effects: Effect[] = [
     slug: "stagger-text",
     title: "Stagger Text",
     group: "text",
+    touch: "scroll",
     description:
       "Letters lift in a 35ms wavefront, so the word reads as a row of keys going down in sequence.",
     motion: {
@@ -226,6 +246,7 @@ export const effects: Effect[] = [
     slug: "draw-underline",
     title: "Draw Underline",
     group: "text",
+    touch: "scroll",
     description:
       "The rule draws from the edge the cursor crossed and retracts toward the edge it left.",
     motion: {
@@ -241,6 +262,7 @@ export const effects: Effect[] = [
     slug: "blur-swap-link",
     title: "Blur Swap Link",
     group: "text",
+    touch: "press",
     description:
       "The label defocuses out as its replacement racks in — the optics lead the opacity, so it is not a crossfade.",
     motion: {
@@ -257,6 +279,7 @@ export const effects: Effect[] = [
     slug: "slide-marquee-link",
     title: "Slide Marquee Link",
     group: "text",
+    touch: "press",
     description:
       "The label slides up and its duplicate arrives from below, as one strip moving past a window.",
     motion: {
@@ -272,6 +295,7 @@ export const effects: Effect[] = [
     slug: "peek-link",
     title: "Peek Link",
     group: "text",
+    touch: "rest",
     description:
       "An image rides just off the cursor, leaning against its speed and swinging upright when the hand stops.",
     motion: {
@@ -286,6 +310,7 @@ export const effects: Effect[] = [
     slug: "glide-highlight",
     title: "Glide Highlight",
     group: "list",
+    touch: "slide",
     description:
       "One highlight travels between the items of a nav or list, stretching as it moves and gathering itself on arrival.",
     motion: {
@@ -302,6 +327,7 @@ export const effects: Effect[] = [
     slug: "row-flood",
     title: "Row Flood",
     group: "list",
+    touch: "press",
     description:
       "Colour fills a row from the edge the cursor crossed and drains out of the edge it leaves by.",
     motion: {
@@ -314,6 +340,7 @@ export const effects: Effect[] = [
     slug: "sibling-recede",
     title: "Sibling Recede",
     group: "list",
+    touch: "slide",
     description:
       "The item you point at stays put while the rest step back, further the further away they are.",
     motion: {
@@ -327,6 +354,7 @@ export const effects: Effect[] = [
     slug: "dock-swell",
     title: "Dock Swell",
     group: "list",
+    touch: "slide",
     description:
       "A swell follows the cursor along a row that keeps its width: what the near items gain, the far ones give up.",
     motion: {
@@ -339,6 +367,7 @@ export const effects: Effect[] = [
     slug: "scrub-image",
     title: "Scrub Image",
     group: "image",
+    touch: "slide",
     description:
       "Crossing the image flips through its frames like a flipbook, then riffles back when you leave.",
     motion: {
@@ -351,6 +380,7 @@ export const effects: Effect[] = [
     slug: "register-print",
     title: "Register Print",
     group: "image",
+    touch: "scroll",
     description:
       "Three ink plates sit slightly out of line, then slide into register and the picture snaps true.",
     motion: {
@@ -363,6 +393,7 @@ export const effects: Effect[] = [
     slug: "tear-ticket",
     title: "Tear Ticket",
     group: "card",
+    touch: "press",
     description:
       "The stub tears along its perforation from the end nearer the cursor, and hangs by the other.",
     motion: {
@@ -374,6 +405,7 @@ export const effects: Effect[] = [
     slug: "plucked-list",
     title: "Plucked List",
     group: "list",
+    touch: "scroll",
     description:
       "The lines between rows are strings: cross one and it bends, slips off the cursor and rings.",
     motion: {
@@ -385,6 +417,7 @@ export const effects: Effect[] = [
     slug: "door-button",
     title: "Door Button",
     group: "button",
+    touch: "press",
     description:
       "The label slides apart like two doors, with a second label standing behind it.",
     motion: {
@@ -396,6 +429,7 @@ export const effects: Effect[] = [
     slug: "sundial-card",
     title: "Sundial Card",
     group: "card",
+    touch: "slide",
     description:
       "The cursor is the sun. Nothing moves but the shadows, each falling away from its own foot.",
     motion: {
@@ -408,6 +442,7 @@ export const effects: Effect[] = [
     slug: "cut-word",
     title: "Cut Word",
     group: "text",
+    touch: "press",
     description:
       "The word is sliced across the middle and opens just enough to show a line inside.",
     motion: {
@@ -419,6 +454,7 @@ export const effects: Effect[] = [
     slug: "tumbler-price",
     title: "Tumbler Price",
     group: "number",
+    touch: "press",
     description:
       "Each digit rolls the shortest way round to the new price, units first.",
     motion: {
@@ -431,6 +467,7 @@ export const effects: Effect[] = [
     slug: "gauge-stat",
     title: "Gauge Stat",
     group: "number",
+    touch: "scroll",
     description:
       "The needle leaves its peg, runs past the value and comes back to it.",
     motion: {
@@ -443,6 +480,7 @@ export const effects: Effect[] = [
     slug: "avatar-part",
     title: "Avatar Part",
     group: "list",
+    touch: "slide",
     description:
       "Overlapping faces step aside so the one you point at shows whole, and it never moves.",
     motion: {
@@ -454,6 +492,7 @@ export const effects: Effect[] = [
     slug: "file-drawer",
     title: "File Drawer",
     group: "list",
+    touch: "press",
     description:
       "The file you point at comes up, and the ones in front tip forward to let you see it.",
     motion: {
@@ -465,6 +504,7 @@ export const effects: Effect[] = [
     slug: "echo-text",
     title: "Echo Text",
     group: "text",
+    touch: "slide",
     description:
       "Outlines of the word trail out behind it, always on the far side from the cursor.",
     motion: {
@@ -477,6 +517,7 @@ export const effects: Effect[] = [
     slug: "peel-button",
     title: "Peel Button",
     group: "button",
+    touch: "press",
     description:
       "The corner nearest the cursor peels back like a sticker, over a colour.",
     motion: {
@@ -488,6 +529,7 @@ export const effects: Effect[] = [
     slug: "hinge-card",
     title: "Hinge Card",
     group: "card",
+    touch: "press",
     description:
       "The cover swings open a little from the side you came in by, and shows a strip of the inside.",
     motion: {
@@ -499,6 +541,7 @@ export const effects: Effect[] = [
     slug: "louvre-image",
     title: "Louvre Image",
     group: "image",
+    touch: "scroll",
     description:
       "The picture is cut into slats that turn over one after another, with a second picture on the back.",
     motion: {
@@ -511,6 +554,7 @@ export const effects: Effect[] = [
     slug: "sag-text",
     title: "Sag Text",
     group: "text",
+    touch: "slide",
     description:
       "The word hangs like a string. It sags where the cursor leans on it and springs back.",
     motion: {
@@ -523,6 +567,7 @@ export const effects: Effect[] = [
     slug: "trade-places-button",
     title: "Trade Places Button",
     group: "button",
+    touch: "press",
     description:
       "The icon and the label swap sides, the icon passing in front.",
     motion: {
@@ -534,6 +579,7 @@ export const effects: Effect[] = [
     slug: "exploded-card",
     title: "Exploded Card",
     group: "card",
+    touch: "scroll",
     description:
       "The parts lift apart along one axis, like an assembly drawing, and click back together.",
     motion: {
@@ -545,6 +591,7 @@ export const effects: Effect[] = [
     slug: "crop-image",
     title: "Crop Image",
     group: "image",
+    touch: "scroll",
     description:
       "The frame closes in on one detail while the picture holds still.",
     motion: {
@@ -556,6 +603,7 @@ export const effects: Effect[] = [
     slug: "bracket-link",
     title: "Bracket Link",
     group: "text",
+    touch: "press",
     description:
       "Brackets open from the middle of the word, colour it as they pass, and clasp its ends.",
     motion: {

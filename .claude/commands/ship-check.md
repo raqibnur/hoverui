@@ -18,7 +18,7 @@ Run the full gate and report a single table. Do not fix anything — report only
    as a conflict rather than as a defect — the repo wins
 9. For every effect, assert the copy button's clipboard payload is byte-identical to the
    file on disk. Compare programmatically, never by eye — the copy path must read the raw
-   source string, never `textContent`, `innerText`, or a split on newlines
+   source string from `/r/<slug>.json`, never `textContent`, `innerText`, or a split on newlines
 10. `npx tsc --noEmit`
 11. Every effect in `SCOPE.md` marked built has a corresponding `public/r/<slug>.json`
 

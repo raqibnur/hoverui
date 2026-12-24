@@ -14,7 +14,7 @@ import { StaggerText } from "@/registry/hover/stagger-text/stagger-text";
  */
 export function Hero() {
   return (
-    <section className="pb-20 pt-14 sm:pb-24 sm:pt-20">
+    <section className="pb-14 pt-14 sm:pb-16 sm:pt-20">
       <p className="inline-flex items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--surface)] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--mid)] sm:text-[11px] sm:tracking-[0.18em]">
         <span aria-hidden className="size-1.5 rounded-full bg-[var(--ink)]" />
         React + Tailwind · shadcn registry

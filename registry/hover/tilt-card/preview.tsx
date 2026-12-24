@@ -46,7 +46,7 @@ export default function Preview() {
         <span className="absolute -right-[10px] top-1/2 size-5 -translate-y-1/2 rounded-full border border-[var(--rule)] bg-[var(--paper)]" />
       </div>
 
-      <div className="flex items-end justify-between gap-4 px-5 pb-5 pt-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 px-5 pb-5 pt-4">
         <dl className="flex gap-6">
           {stub.map(([term, value]) => (
             <div key={term}>

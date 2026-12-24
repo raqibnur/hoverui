@@ -1,7 +1,10 @@
-import type { ComponentType } from "react";
+"use client";
+
+import * as React from "react";
 
 import { CopyButton } from "@/components/gallery/copy-button";
 import { EffectSheet } from "@/components/gallery/effect-sheet";
+import { EffectPreview, useLoadNear } from "@/components/gallery/previews";
 import {
   type Effect,
   type GroupDensity,
@@ -10,7 +13,6 @@ import {
   installCommand,
   motionSummary,
 } from "@/lib/registry";
-import { readEffectCss, readEffectSource } from "@/lib/source";
 
 /**
  * Stage height per density. Buttons and links are small objects; the card previews are
@@ -69,27 +71,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * the readout and the arrow warm to --charge, and nothing else does (docs/DESIGN.md
  * § Thesis). The edge lighting is `.gallery-tile` in app/globals.css.
  */
-export async function GalleryTile({
+export const GalleryTile = React.memo(function GalleryTile({
   effect,
   groupLabel,
   density,
-  Preview,
 }: {
   effect: Effect;
   groupLabel: string;
   density: GroupDensity;
-  Preview?: ComponentType;
 }) {
-  // Read straight off disk so the copied code is byte-for-byte what installs (lib/source.ts).
-  const [code, css] = await Promise.all([
-    readEffectSource(effect.slug).catch(() => ""),
-    readEffectCss(effect.slug).catch(() => null),
-  ]);
-  const preview = Preview ? (
-    <Preview />
-  ) : (
-    <span className="font-mono text-xs text-[var(--mid)]">preview missing</span>
-  );
+  const tile = React.useRef<HTMLElement>(null);
+  useLoadNear(tile, effect.slug);
   // Position in the whole set, not within the group: the numbering runs down the page.
   const index = pad(effects.indexOf(effect) + 1);
 
@@ -100,6 +92,7 @@ export async function GalleryTile({
     // The id gives each tile a real fragment target, so a preview that needs a focusable
     // affordance can link somewhere that exists instead of writing a dead fragment.
     <article
+      ref={tile}
       id={effect.slug}
       // On touch the charge anchors to whichever tile is nearest the viewport centre
       // (docs/DESIGN.md § Touch); components/gallery/charge-field.tsx queries this attribute.
@@ -110,7 +103,7 @@ export async function GalleryTile({
         className={`gallery-stage relative flex flex-1 items-center justify-center rounded-2xl border border-[var(--rule)] bg-[var(--paper)] p-8 shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] ${stageHeight[density]}`}
       >
         <FocusMarks />
-        {preview}
+        <EffectPreview slug={effect.slug} />
       </div>
 
       <div className="relative flex items-center gap-3 rounded-b-2xl py-2 pl-2 pr-3 pt-3">
@@ -134,17 +127,11 @@ export async function GalleryTile({
           label={`install command for ${effect.slug}`}
           className="relative z-10 size-8 rounded-full"
         />
-        <EffectSheet
-          effect={effect}
-          groupLabel={groupLabel}
-          code={code}
-          css={css}
-          preview={preview}
-        />
+        <EffectSheet effect={effect} groupLabel={groupLabel} />
       </div>
     </article>
   );
-}
+});
 
 /**
  * A placeholder for an approved effect that isn't built yet (SCOPE.md). Same bezel so the

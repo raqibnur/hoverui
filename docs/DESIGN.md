@@ -160,7 +160,7 @@ first row of tiles shows above the fold on a laptop.
 └────────────────────────────────────────────────────────┘
 ```
 
-One page. No sidebar, no search, no route beyond `/`.
+No sidebar. Search was ruled out until the gallery reached 40 effects; see § Finding an effect.
 
 ## The hero contains no decorative filler
 
@@ -241,7 +241,7 @@ below `sm` so the readout keeps its room).
 The effect sheet (`components/gallery/effect-sheet.tsx`) is the page an effect would
 otherwise get, kept inside the single page as a native modal `<dialog>`: group badge, title,
 description and install command, then four tabs — **Preview** (a large stage with a
-light/dark stage switch and a reset), **Code** (the file read off disk, with line numbers),
+light/dark stage switch and a reset), **Code** (the file as it installs, with line numbers),
 **Install** (the command per package manager, the target path, the import line, the
 registry item's keyframes when it has any) and **Motion** (every published value plus the
 curve, and why the release is long). The curve lives in the sheet rather than on the tile.
@@ -255,8 +255,9 @@ chrome that slides in and out. Pull the values from `lib/registry.ts`; never han
 them into the page.
 
 The install copy lives in the tile footer and is **persistent** — discoverable without
-hovering, reachable by keyboard, identical on touch. The source is read off disk
-(`lib/source.ts`) so a copied component is byte-for-byte what installs.
+hovering, reachable by keyboard, identical on touch. The code tab
+reads the registry item itself, `/r/<slug>.json`, so a copied component is byte-for-byte what
+installs.
 
 Each section heading carries its count in brackets (`Buttons [04]`), resting in `--mid` and
 warming to `--charge` while the pointer is in the section, plus `built / planned` on the
@@ -264,6 +265,24 @@ right (e.g. `03 / 04 shipped`). Showing both
 communicates a complete, curated, finite set in progress — the positioning.
 Unbuilt slots render as offline channels (dashed, a flat "signal" line, no copy controls),
 so the set is visible without ever faking a working effect.
+
+## Finding an effect
+
+Added 2026-12-24, at 40 effects. One bar sits between the hero and the first group: a search
+field, a chip per group, and a chip per touch type (press, slide, scroll). It is one line on a
+laptop, so the first row of tiles stays in reach of the fold.
+
+- Chips are toggles. Pressing the active one clears it, so there is no "All".
+- An active chip is `--ink` on `--paper` reversed. `--charge` stays under the pointer.
+- Groups with no match disappear. The count and the Clear button show only while filtering.
+- Following a section link while filtered clears the filters first, so the link always lands.
+- Filtering is instant. It is a tool, not a demonstration, so nothing animates.
+
+## Loading
+
+Every preview is in the static HTML, at rest and at its real size. Its script loads when the
+tile comes within a screen of the viewport, so the page never shows a blank stage and never
+shifts. `components/gallery/previews.tsx` explains how.
 
 ## Touch
 
@@ -293,4 +312,4 @@ this is serious.
 - [ ] Keyboard tab through the whole page shows a visible focus state at every stop
 - [ ] `prefers-reduced-motion` disables the charge tracking and all travel
 - [ ] Real phone: no stranded hover states, all tiles legible at rest
-- [ ] Lighthouse performance ≥ 95 with every preview mounted
+- [ ] Lighthouse performance ≥ 95

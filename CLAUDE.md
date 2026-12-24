@@ -50,16 +50,15 @@ from the Intent lines in `SCOPE.md` and the thesis in `docs/DESIGN.md`.
 registry/hover/<slug>/<slug>.tsx     shipped to users, self-contained
 registry/hover/<slug>/preview.tsx    gallery tile only, NEVER in the registry item
 lib/registry.ts                      metadata index the gallery maps over
-lib/source.ts                        server-only fs read for the code tab
-components/gallery/previews.tsx      slug -> Preview component map
+components/gallery/previews.tsx      slug -> lazily loaded Preview component map
 registry.json                        catalog; `shadcn build` -> public/r/*.json
 app/                                 landing + gallery (single page)
 ```
 
 **The gallery imports from `registry/hover/*` directly.** Never paste effect code into a
 page or an MDX block. Preview and shipped code are the same file on disk, or they drift
-and you ship broken snippets by week two. The code tab reads the file with
-`lib/source.ts` — it is never hand-maintained.
+and you ship broken snippets by week two. The code tab reads the
+built registry item, `/r/<slug>.json` — it is never hand-maintained.
 
 ## Docs in this repo
 

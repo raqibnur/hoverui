@@ -165,4 +165,13 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `crop-image`
   - [x] `bracket-link`
 - [ ] Batch 7 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 7 deployed
+- [x] Batch 7 deployed
+
+## Site upgrade
+
+- [x] Allow search and per-effect pages in `SCOPE.md`
+- [x] Load each preview's script only as its tile comes near
+- [x] Search, and filters by group and by touch
+- [ ] A page per effect
+- [ ] Search and lazy loading on a real phone
+- [ ] Site upgrade deployed
