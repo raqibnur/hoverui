@@ -495,6 +495,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "louvre-image",
+    title: "Louvre Image",
+    group: "image",
+    description:
+      "The picture is cut into slats that turn over one after another, with a second picture on the back.",
+    motion: {
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**

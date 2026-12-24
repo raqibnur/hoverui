@@ -608,6 +608,23 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "louvre-image",
+      "type": "registry:component",
+      "title": "Louvre Image",
+      "description": "A picture cut into vertical slats that turn over one after another, starting at the side the cursor came in by, to show a second picture on their backs. front and back each take one img or svg, rendered once for every slat, so give an inline svg no ids. gapClassName colours what shows between the slats as they turn; a dark colour from the picture works best. Give the component a size, such as an aspect ratio. Pictures that line up with each other work best. On touch the slats turn, stay a moment and turn back, once, the first time the picture is on screen. Under reduced motion the second picture fades in instead, and nothing plays by itself.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/louvre-image/louvre-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/louvre-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
     }
   ]
 }

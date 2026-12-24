@@ -34,6 +34,7 @@ import FileDrawerPreview from "@/registry/hover/file-drawer/preview";
 import EchoTextPreview from "@/registry/hover/echo-text/preview";
 import PeelButtonPreview from "@/registry/hover/peel-button/preview";
 import HingeCardPreview from "@/registry/hover/hinge-card/preview";
+import LouvreImagePreview from "@/registry/hover/louvre-image/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -75,4 +76,5 @@ export const previews: Record<string, ComponentType> = {
   "echo-text": EchoTextPreview,
   "peel-button": PeelButtonPreview,
   "hinge-card": HingeCardPreview,
+  "louvre-image": LouvreImagePreview,
 };

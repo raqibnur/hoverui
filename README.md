@@ -68,6 +68,7 @@ Swap the slug to install any of them.
 |---|---|
 | [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
 | [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
+| [`louvre-image`](registry/hover/louvre-image) | Slats turn over one after another to show a second picture. |
 
 #### Text and links
 
