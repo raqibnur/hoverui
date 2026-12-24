@@ -574,6 +574,74 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "peel-button",
+      "type": "registry:component",
+      "title": "Peel Button",
+      "description": "A button whose corner nearest the cursor peels back like a sticker, over a colour. size is how far the corner peels in px, and should be less than the button's height. faceClassName colours the button, backClassName the folded corner and underClassName what is beneath; all three need solid backgrounds. Put padding, text size and radius in className: any radius works, but a pill needs a larger size for the fold to clear its curve. On touch a press peels the corner nearest the finger and lets it back down. Under reduced motion the colour beneath shows faintly through instead.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/peel-button/peel-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/peel-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "hinge-card",
+      "type": "registry:component",
+      "title": "Hinge Card",
+      "description": "A card whose cover swings open a little from the side the cursor came in by, hinged on the other. inside is what is under the cover: a strip about a quarter of the card's width shows down one side or the other, so put something at both. Do not put links or buttons in it. If the card is not itself a link, put something focusable on the cover for keyboard users, and keep it out of the outer third on either side. The cover opens towards the viewer, so leave room of about a tenth of the card's width above and below, and do not clip it. Give the card a width and height in className, and its colours and padding in coverClassName and insideClassName. On touch a press opens the side nearer the finger and closes it again. Under reduced motion the same strip is uncovered at once and the cover does not turn.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/hinge-card/hinge-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/hinge-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "louvre-image",
+      "type": "registry:component",
+      "title": "Louvre Image",
+      "description": "A picture cut into vertical slats that turn over one after another, starting at the side the cursor came in by, to show a second picture on their backs. front and back each take one img or svg, rendered once for every slat, so give an inline svg no ids. gapClassName colours what shows between the slats as they turn; a dark colour from the picture works best. Give the component a size, such as an aspect ratio. Pictures that line up with each other work best. On touch the slats turn, stay a moment and turn back, once, the first time the picture is on screen. Under reduced motion the second picture fades in instead, and nothing plays by itself.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/louvre-image/louvre-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/louvre-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "name": "sag-text",
+      "type": "registry:component",
+      "title": "Sag Text",
+      "description": "A word that hangs like a string held at both ends: it sags where the cursor leans on it and springs back. Pass one short word, on one line, in large type. It moves below its line without shifting anything around it, so leave about half the type size free underneath. depth sets how far, in ems. Letters are set in separate boxes, so do not use it for joined scripts such as Arabic. Put it inside a link or button and it answers that control's hover, focus and press. On touch it sags under a press and follows a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Give the link or button the same touch-action (pan-y pinch-zoom, or auto) so a finger on its padding works too. Under reduced motion the word stays still.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/sag-text/sag-text.tsx",
+          "type": "registry:component",
+          "target": "components/hover/sag-text.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }

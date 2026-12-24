@@ -32,6 +32,10 @@ import GaugeStatPreview from "@/registry/hover/gauge-stat/preview";
 import AvatarPartPreview from "@/registry/hover/avatar-part/preview";
 import FileDrawerPreview from "@/registry/hover/file-drawer/preview";
 import EchoTextPreview from "@/registry/hover/echo-text/preview";
+import PeelButtonPreview from "@/registry/hover/peel-button/preview";
+import HingeCardPreview from "@/registry/hover/hinge-card/preview";
+import LouvreImagePreview from "@/registry/hover/louvre-image/preview";
+import SagTextPreview from "@/registry/hover/sag-text/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -71,4 +75,8 @@ export const previews: Record<string, ComponentType> = {
   "avatar-part": AvatarPartPreview,
   "file-drawer": FileDrawerPreview,
   "echo-text": EchoTextPreview,
+  "peel-button": PeelButtonPreview,
+  "hinge-card": HingeCardPreview,
+  "louvre-image": LouvreImagePreview,
+  "sag-text": SagTextPreview,
 };

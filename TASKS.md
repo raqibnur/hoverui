@@ -149,4 +149,12 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `file-drawer`
   - [x] `echo-text`
 - [ ] Batch 5 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 5 deployed
+- [x] Batch 5 deployed
+- [x] Choose batch 6
+- [x] Build batch 6, one commit each, with touch from the start
+  - [x] `peel-button`
+  - [x] `hinge-card`
+  - [x] `louvre-image`
+  - [x] `sag-text`
+- [ ] Batch 6 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 6 deployed

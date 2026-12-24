@@ -5,7 +5,7 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 to 4 are live and batch 5 is approved.** See [v2](#v2) for all five, and for
+**v2 is under way: batches 1 to 5 are live and batch 6 is approved.** See [v2](#v2) for all six, and for
 what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
@@ -242,7 +242,7 @@ one step on, and the units go first.
 **Not this:** counting up from zero, or every wheel spinning the same way.
 *Technique:* a strip per digit holding only the figures it passes, moved by one transform.
 
-Batch 5, approved 2026-12-23. Read-only until all four are live.
+Batch 5, approved 2026-12-23 and live the next day.
 
 ### 29. `gauge-stat`
 A needle rests on its peg. It swings to the value, runs past it and comes back, the way a real
@@ -268,6 +268,32 @@ near ones covering the far ones, and swing across as it crosses.
 **Not this:** a blurred drop shadow.
 *Technique:* outlined copies filled with the paper colour, each moved a step further.
 
+Batch 6, approved 2026-12-24. Read-only until all four are live.
+
+### 33. `peel-button`
+A sticker somebody has started to pick at. The corner nearest the cursor folds back on itself,
+shows its paler back, and uncovers a colour. The tip of the fold is the button's own corner.
+**Not this:** always the same corner, or a triangle that only changes colour.
+*Technique:* a diagonal cut, and the button's shape mirrored in it.
+
+### 34. `hinge-card`
+The cover of an invitation, lifted just enough to look in. The edge that lifts is on the side
+you came in by, and the hinge is on the other.
+**Not this:** a 180-degree flip.
+*Technique:* one rotation in perspective, with the hinge chosen on the way in.
+
+### 35. `louvre-image`
+A billboard made of slats. They turn over one after another from the side you came in by, and
+the picture on their backs is a second one.
+**Not this:** bars that only fade.
+*Technique:* each slat is a window on both pictures, back to back, turned half way round.
+
+### 36. `sag-text`
+The word is a string held at both ends. It gives where the cursor leans on it, least near the
+ends, each letter leaning with the slope, and it springs back when let go.
+**Not this:** letters jumping at random.
+*Technique:* two quarter sine waves that meet at the cursor, and one transform a letter.
+
 ## Candidates
 
 Ideas, not permission. The names are working titles until approval. The last column is how
@@ -275,16 +301,12 @@ each would play on touch (`docs/MOTION.md` G8).
 
 | Slug | Group | Idea | Not this | Touch |
 |---|---|---|---|---|
-| `peel-button` | Buttons | The corner nearest the cursor peels back over a colour | Always the same corner | Press |
 | `halftone-button` | Buttons | Dots swell from the entry edge until they merge into solid colour | A wipe with a dot texture | Press |
 | `trade-places-button` | Buttons | Icon and label swap sides, one passing behind the other | An icon that slides in | Press |
-| `hinge-card` | Cards | The cover opens a little from the side you entered, showing the inside | A 180° flip | Press |
 | `exploded-card` | Cards | The layers lift apart like an assembly drawing | Tilting the whole card | Scroll |
 | `compass-card` | Cards | A field of small needles turns to point at the cursor | Dots that light up nearby | Slide |
-| `louvre-image` | Images | Slats turn one after another to show a second image | Bars that only fade | Scroll |
 | `depth-image` | Images | Subject and background shift against each other | Zooming the whole photo | Slide |
 | `crop-image` | Images | The frame closes in on a detail while the photo holds still | A scale-up in a fixed frame | Scroll |
-| `sag-text` | Text & links | The word hangs like a string, sags under the cursor and springs back | Letters jumping at random | Slide |
 | `bracket-link` | Text & links | Brackets spread from the centre and clasp the word | Brackets fading in at the ends | Press |
 | `breathe-panels` | Lists | One panel opens as its neighbours narrow, with no picture squashed | Animated widths | Press |
 

@@ -473,6 +473,52 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "peel-button",
+    title: "Peel Button",
+    group: "button",
+    description:
+      "The corner nearest the cursor peels back like a sticker, over a colour.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "hinge-card",
+    title: "Hinge Card",
+    group: "card",
+    description:
+      "The cover swings open a little from the side you came in by, and shows a strip of the inside.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "louvre-image",
+    title: "Louvre Image",
+    group: "image",
+    description:
+      "The picture is cut into slats that turn over one after another, with a second picture on the back.",
+    motion: {
+      stagger: "30ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "sag-text",
+    title: "Sag Text",
+    group: "text",
+    description:
+      "The word hangs like a string. It sags where the cursor leans on it and springs back.",
+    motion: {
+      track: "120ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
