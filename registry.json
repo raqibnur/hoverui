@@ -591,6 +591,23 @@
       "categories": [
         "button"
       ]
+    },
+    {
+      "name": "hinge-card",
+      "type": "registry:component",
+      "title": "Hinge Card",
+      "description": "A card whose cover swings open a little from the side the cursor came in by, hinged on the other. inside is what is under the cover: a strip about a quarter of the card's width shows down one side or the other, so put something at both. Do not put links or buttons in it. If the card is not itself a link, put something focusable on the cover for keyboard users, and keep it out of the outer third on either side. The cover opens towards the viewer, so leave room of about a tenth of the card's width above and below, and do not clip it. Give the card a width and height in className, and its colours and padding in coverClassName and insideClassName. On touch a press opens the side nearer the finger and closes it again. Under reduced motion the same strip is uncovered at once and the cover does not turn.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/hinge-card/hinge-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/hinge-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

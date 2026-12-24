@@ -484,6 +484,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "hinge-card",
+    title: "Hinge Card",
+    group: "card",
+    description:
+      "The cover swings open a little from the side you came in by, and shows a strip of the inside.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**
