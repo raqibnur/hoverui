@@ -9,7 +9,7 @@ import { SiteHeader, SkipLink } from "@/components/site/site-header";
  * order. Each region owns its own markup, its own copy and the reasoning behind its layout:
  *
  *   components/site/site-header.tsx   the pills, the nav, the theme toggle and the skip link
- *   components/hero/hero.tsx          the headline, the install command, the logotype
+ *   components/hero/hero.tsx          the headline, the logotype, the performing pitch
  *   components/gallery/gallery.tsx    a section per group, mapped from lib/registry.ts
  *   components/gallery/effect-sheet.tsx  each effect's preview, code, install and motion
  *   components/site/site-footer.tsx   the two closing lines

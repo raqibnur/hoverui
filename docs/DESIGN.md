@@ -127,8 +127,8 @@ because they are labels on an instrument, not sentences.
 The diagram below is the v1 layout. Since the 2026-09-29 redesign the header is three
 floating pills (logo · section nav with `/r/` · GitHub + theme toggle), and tiles are
 bezels with a footer strip — see § Tile metadata. Since 2026-09-30 the hero is left-aligned
-on the gallery's edge: the headline across the measure, a hairline, then the pitch and the
-install command side by side (stacked below `lg`). It is kept to about one screen so the
+on the gallery's edge: the headline across the measure, a hairline, then the performing pitch
+and the plain facts side by side (stacked below `lg`). It is kept to about one screen so the
 first row of tiles shows above the fold on a laptop.
 
 ```
@@ -139,11 +139,10 @@ first row of tiles shows above the fold on a laptop.
 │   HOVER EFFECTS FOR                                    │  display, clamp to ~96px+
 │   REACT AND TAILWIND.                                  │  "HOVER" runs stagger-text
 │                                                        │
-│   40 of them. One file each. No dependencies.          │
+│   Words that SAG and ROLL. Links that      40 effects, │  the dark words perform
+│   UNDERLINE themselves. Brackets that      one file    │
+│   CLOSE IN on you.                         each…       │
 │                                                        │
-│   $ npx shadcn@latest add hoverui.com/r/…    [copy]    │  magnetic-button
-│                                                        │
-│   Built for landing pages, not dashboards.             │  mono, --mid
 ├────────────────────────────────────────────────────────┤
 │ BUTTONS ──────────────────────────────────── 03 / 04  │  mono eyebrow, hairline, built/planned
 │  ┌──────────────┐                                      │  a tile is a "channel":
@@ -167,11 +166,17 @@ No sidebar. Search was ruled out until the gallery reached 40 effects; see § Fi
 Every element in the hero either is shipped inventory or is the stack the product targets:
 
 - The word "HOVER" in the H1 runs `stagger-text`
-- The install command is wrapped in `magnetic-button`, and clicking copies it
+- The pitch is a sentence whose dark words perform what they name: "sag" runs `sag-text`,
+  "roll" `slide-marquee-link`, "underline" `draw-underline`, "close in" `bracket-link`. Each
+  is a link to its own tile. They rest in `--ink` against `--mid`, so they stand out without
+  colour. Pick effects that stay crisp at about 30px; `echo-text` was tried and turned to mush
 - The word "Tailwind" in the H1 is the Tailwind lockup: the mark is sampled into particles
   the cursor pushes aside, the wordmark beside it stays type
   (`components/hero/tailwind-logotype.tsx`)
-- Nothing else is in the hero
+- Beside it, two lines of plain fact. Nothing else is in the hero
+
+There is no install command here (removed 2026-12-24). A command for one arbitrary effect asks
+for a decision before the visitor has seen any; every tile carries its own.
 
 Visitors trigger the product by accident while reading, before they scroll. That is the
 entire hero strategy — no illustration, no screenshot, no gradient orb.
@@ -293,8 +298,8 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 ## Copy
 
 > **Hover effects for React and Tailwind.**
-> 40 of them. One file each. No dependencies. (The number is read from `lib/registry.ts`.)
-> `npx shadcn@latest add hoverui.com/r/magnetic-button.json`
+> Words that sag and roll. Links that underline themselves. Brackets that close in on you.
+> 40 effects, one file each, no dependencies. (The number is read from `lib/registry.ts`.)
 > Built for landing pages, not dashboards.
 
 Say what it does. No "elevate your UI", no "beautiful, modern components", no adjectives
@@ -305,7 +310,7 @@ this is serious.
 ## Acceptance
 
 - [ ] `--charge` is invisible with the pointer parked off-screen
-- [ ] Hero H1 triggers `stagger-text`; install button is magnetic and copies on click
+- [ ] Hero H1 triggers `stagger-text`; each dark word in the pitch performs and links to its tile
 - [ ] Exactly one pointer listener on the page
 - [ ] No React state updates on pointer movement
 - [ ] Tile motion values are read from `lib/registry.ts`, not hardcoded in JSX
