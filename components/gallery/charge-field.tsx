@@ -64,19 +64,15 @@ export function ChargeField() {
      * § Touch). Same two vars, same single listener, still no React state — a phone gets the
      * page's signature rather than an achromatic page that never explains its own thesis.
      *
-     * Reading twelve rects inside the frame is the cost of not caching offsets that a font
-     * swap, an orientation change, or a wrapped grid would silently invalidate.
+     * The tiles are looked up and measured inside the frame, because the gallery's filters
+     * add and remove them, and a font swap, an orientation change or a wrapped grid would
+     * silently invalidate cached offsets.
      */
-    const anchors = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-charge-anchor]"),
-    );
-    if (!anchors.length) return;
-
     const anchor = () => {
       const mid = window.innerHeight / 2;
       let best: DOMRect | null = null;
       let bestDistance = Infinity;
-      for (const el of anchors) {
+      for (const el of document.querySelectorAll("[data-charge-anchor]")) {
         const rect = el.getBoundingClientRect();
         const distance = Math.abs(rect.top + rect.height / 2 - mid);
         if (distance < bestDistance) {

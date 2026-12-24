@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { CopyButton } from "@/components/gallery/copy-button";
+import { EffectPreview } from "@/components/gallery/previews";
 import {
   type Effect,
   type PackageManager,
@@ -40,6 +41,53 @@ const segment = (active: boolean) =>
 
 const panelCard = "rounded-2xl border border-[var(--rule)] bg-[var(--surface)]";
 
+type CssTree = { [selector: string]: string | CssTree };
+
+const toCss = (tree: CssTree, depth = 0): string =>
+  Object.entries(tree)
+    .map(([key, value]) => {
+      const pad = "  ".repeat(depth);
+      return typeof value === "string"
+        ? `${pad}${key}: ${value};`
+        : `${pad}${key} {\n${toCss(value, depth + 1)}\n${pad}}`;
+    })
+    .join("\n");
+
+type Source =
+  | { state: "loading" }
+  | { state: "error" }
+  /** `css` is null for the effects that need no keyframes, which is most of them. */
+  | { state: "ready"; code: string; css: string | null };
+
+/**
+ * The effect's source and keyframes, fetched from the registry item when the sheet opens. It
+ * is the same JSON the shadcn CLI installs from, so the code tab cannot drift from what ships,
+ * and forty source files stay out of the page's HTML.
+ */
+function useSource(slug: string): Source {
+  const [source, setSource] = React.useState<Source>({ state: "loading" });
+  React.useEffect(() => {
+    const abort = new AbortController();
+    fetch(`/r/${slug}.json`, { signal: abort.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`${response.status}`);
+        return response.json() as Promise<{ files: { content: string }[]; css?: CssTree }>;
+      })
+      .then((item) =>
+        setSource({
+          state: "ready",
+          code: item.files[0].content,
+          css: item.css ? toCss(item.css) : null,
+        }),
+      )
+      .catch(() => {
+        if (!abort.signal.aborted) setSource({ state: "error" });
+      });
+    return () => abort.abort();
+  }, [slug]);
+  return source;
+}
+
 /**
  * The effect in full: preview, source, install and motion spec, in one modal sheet over the
  * gallery. SCOPE.md keeps the site to a single page, so this is the page an effect would
@@ -48,21 +96,15 @@ const panelCard = "rounded-2xl border border-[var(--rule)] bg-[var(--surface)]";
  *
  * A native <dialog> opened with showModal(): the browser supplies the focus trap, the inert
  * page behind it, Esc, and the top layer, so none of that is hand-rolled and nothing is
- * installed (CLAUDE.md rule 2). Its contents mount only while it is open, so twelve closed
- * sheets cost twelve empty elements, not twelve extra copies of every preview.
+ * installed (CLAUDE.md rule 2). Its contents mount only while it is open, so a closed
+ * sheet costs one empty element, not an extra copy of its preview and its source.
  */
 export function EffectSheet({
   effect,
   groupLabel,
-  code,
-  css,
-  preview,
 }: {
   effect: Effect;
   groupLabel: string;
-  code: string;
-  css: string | null;
-  preview: React.ReactNode;
 }) {
   const dialog = React.useRef<HTMLDialogElement>(null);
   const [open, setOpen] = React.useState(false);
@@ -121,9 +163,6 @@ export function EffectSheet({
           <SheetBody
             effect={effect}
             groupLabel={groupLabel}
-            code={code}
-            css={css}
-            preview={preview}
             onClose={() => dialog.current?.close()}
           />
         ) : null}
@@ -135,19 +174,14 @@ export function EffectSheet({
 function SheetBody({
   effect,
   groupLabel,
-  code,
-  css,
-  preview,
   onClose,
 }: {
   effect: Effect;
   groupLabel: string;
-  code: string;
-  css: string | null;
-  preview: React.ReactNode;
   onClose: () => void;
 }) {
   const [tab, setTab] = React.useState<Tab>("preview");
+  const source = useSource(effect.slug);
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const id = (t: Tab) => `sheet-${effect.slug}-${t}`;
 
@@ -261,9 +295,9 @@ function SheetBody({
           tabIndex={-1}
           className="mt-4 focus-visible:outline-none"
         >
-          {tab === "preview" ? <PreviewPanel slug={effect.slug} preview={preview} /> : null}
-          {tab === "code" ? <CodePanel slug={effect.slug} code={code} /> : null}
-          {tab === "install" ? <InstallPanel slug={effect.slug} css={css} /> : null}
+          {tab === "preview" ? <PreviewPanel slug={effect.slug} /> : null}
+          {tab === "code" ? <CodePanel slug={effect.slug} source={source} /> : null}
+          {tab === "install" ? <InstallPanel slug={effect.slug} source={source} /> : null}
           {tab === "motion" ? <MotionPanel effect={effect} /> : null}
         </div>
       </div>
@@ -271,7 +305,7 @@ function SheetBody({
   );
 }
 
-function PreviewPanel({ slug, preview }: { slug: string; preview: React.ReactNode }) {
+function PreviewPanel({ slug }: { slug: string }) {
   // The stage can be flipped independently of the page, so an effect can be judged on the
   // background it will actually ship on. It works by scoping the theme class: `.dark` and
   // `.light` both redefine the HoverUI tokens for everything inside them (app/globals.css).
@@ -327,7 +361,7 @@ function PreviewPanel({ slug, preview }: { slug: string; preview: React.ReactNod
         key={run}
         className={`${stage} flex min-h-[340px] items-center justify-center rounded-xl border border-[var(--rule)] bg-[var(--paper)] p-8 text-[var(--ink)] sm:min-h-[440px]`}
       >
-        {preview}
+        <EffectPreview slug={slug} />
       </div>
       <p className="px-2 pb-1 pt-3 text-xs leading-relaxed text-[var(--mid)]">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden className="mr-2 inline-block size-3.5 -translate-y-px align-middle">
@@ -341,7 +375,9 @@ function PreviewPanel({ slug, preview }: { slug: string; preview: React.ReactNod
   );
 }
 
-function CodePanel({ slug, code }: { slug: string; code: string }) {
+function CodePanel({ slug, source }: { slug: string; source: Source }) {
+  if (source.state !== "ready") return <SourcePending slug={slug} source={source} />;
+  const { code } = source;
   const lines = code.replace(/\n$/, "").split("\n");
   return (
     <div className={`${panelCard} overflow-hidden`}>
@@ -356,7 +392,7 @@ function CodePanel({ slug, code }: { slug: string; code: string }) {
         </CopyButton>
       </div>
       {/*
-       * The file as it installs, read off disk at build time (lib/source.ts) — never pasted,
+       * The file as it installs, read from the registry item itself (useSource) — never pasted,
        * never highlighted by a dependency. The gutter is its own column so selecting the code
        * does not select the line numbers.
        */}
@@ -376,7 +412,26 @@ function CodePanel({ slug, code }: { slug: string; code: string }) {
   );
 }
 
-function InstallPanel({ slug, css }: { slug: string; css: string | null }) {
+function SourcePending({ slug, source }: { slug: string; source: Source }) {
+  return (
+    <p role="status" className={`${panelCard} px-4 py-12 text-center text-sm text-[var(--mid)]`}>
+      {source.state === "error" ? (
+        <>
+          The code could not be loaded. Close this and open it again, or read{" "}
+          <a href={`/r/${slug}.json`} className="font-mono text-[var(--ink)] underline underline-offset-4">
+            /r/{slug}.json
+          </a>
+          .
+        </>
+      ) : (
+        "Loading the code…"
+      )}
+    </p>
+  );
+}
+
+function InstallPanel({ slug, source }: { slug: string; source: Source }) {
+  const css = source.state === "ready" ? source.css : null;
   const [pm, setPm] = React.useState<PackageManager>(() => {
     try {
       const saved = localStorage.getItem(PM_KEY) as PackageManager | null;
@@ -451,7 +506,9 @@ function InstallPanel({ slug, css }: { slug: string; css: string | null }) {
         <dl className={`${panelCard} divide-y divide-[var(--rule)] text-sm`}>
           <Fact term="Dependencies">None — React and Tailwind only</Fact>
           <Fact term="Files">1</Fact>
-          <Fact term="Keyframes">{css ? "Added to your CSS by the CLI" : "None"}</Fact>
+          <Fact term="Keyframes">
+            {source.state !== "ready" ? "–" : css ? "Added to your CSS by the CLI" : "None"}
+          </Fact>
           <Fact term="Registry">
             <a
               href={`/r/${slug}.json`}

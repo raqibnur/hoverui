@@ -119,6 +119,8 @@ function useOpen(inner: React.RefObject<HTMLElement | null>, as: string) {
 /** Half the diagonal of a square with a side of 1, and what is left of its height in this view. */
 const HALF = Math.SQRT1_2;
 const FLAT = Math.cos((55 * Math.PI) / 180);
+/** Browsers round a long fraction of a px, and React then warns that the server's differs. */
+const px = (value: number) => Math.round(value * 100) / 100;
 
 /**
  * Technique (G4, G5, G12).
@@ -191,8 +193,8 @@ export function ExplodedCard({
         aria-hidden="true"
         className="pointer-events-none relative isolate mx-auto block"
         style={{
-          width: size * 2 * HALF,
-          height: size * 2 * HALF * FLAT + (layers.length - 1) * lift + thickness,
+          width: px(size * 2 * HALF),
+          height: px(size * 2 * HALF * FLAT + (layers.length - 1) * lift + thickness),
         }}
       >
         {layers.map(({ face, className: layerClassName = "bg-white", edge = "#a3a3a3" }, i) => (
@@ -217,8 +219,8 @@ export function ExplodedCard({
                   className={`absolute block border-l border-dashed transition-[clip-path] [clip-path:inset(0_-1px_calc(100%*(1-var(--hui-go)))_-1px)] ${timing} ${lineClassName}`}
                   style={{
                     // A little inside the corner, which is rounded.
-                    left: x * (size - 8),
-                    top: y * (size - 8) + thickness,
+                    left: px(x * (size - 8)),
+                    top: px(y * (size - 8) + thickness),
                     height: lift - thickness,
                   }}
                 />

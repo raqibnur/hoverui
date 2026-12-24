@@ -1,90 +1,131 @@
-import type { ComponentType } from "react";
+"use client";
 
-import LiquidFillButtonPreview from "@/registry/hover/liquid-fill-button/preview";
-import MagneticButtonPreview from "@/registry/hover/magnetic-button/preview";
-import BorderTraceButtonPreview from "@/registry/hover/border-trace-button/preview";
-import ScrambleButtonPreview from "@/registry/hover/scramble-button/preview";
-import SpotlightCardPreview from "@/registry/hover/spotlight-card/preview";
-import TiltCardPreview from "@/registry/hover/tilt-card/preview";
-import RevealCardPreview from "@/registry/hover/reveal-card/preview";
-import ChaseBorderCardPreview from "@/registry/hover/chase-border-card/preview";
-import StaggerTextPreview from "@/registry/hover/stagger-text/preview";
-import DrawUnderlinePreview from "@/registry/hover/draw-underline/preview";
-import BlurSwapLinkPreview from "@/registry/hover/blur-swap-link/preview";
-import SlideMarqueeLinkPreview from "@/registry/hover/slide-marquee-link/preview";
-import GlideHighlightPreview from "@/registry/hover/glide-highlight/preview";
-import PeekLinkPreview from "@/registry/hover/peek-link/preview";
-import RelayArrowButtonPreview from "@/registry/hover/relay-arrow-button/preview";
-import LensCardPreview from "@/registry/hover/lens-card/preview";
-import RowFloodPreview from "@/registry/hover/row-flood/preview";
-import SiblingRecedePreview from "@/registry/hover/sibling-recede/preview";
-import DockSwellPreview from "@/registry/hover/dock-swell/preview";
-import FanStackPreview from "@/registry/hover/fan-stack/preview";
-import ScrubImagePreview from "@/registry/hover/scrub-image/preview";
-import RegisterPrintPreview from "@/registry/hover/register-print/preview";
-import TearTicketPreview from "@/registry/hover/tear-ticket/preview";
-import PluckedListPreview from "@/registry/hover/plucked-list/preview";
-import DoorButtonPreview from "@/registry/hover/door-button/preview";
-import SundialCardPreview from "@/registry/hover/sundial-card/preview";
-import CutWordPreview from "@/registry/hover/cut-word/preview";
-import TumblerPricePreview from "@/registry/hover/tumbler-price/preview";
-import GaugeStatPreview from "@/registry/hover/gauge-stat/preview";
-import AvatarPartPreview from "@/registry/hover/avatar-part/preview";
-import FileDrawerPreview from "@/registry/hover/file-drawer/preview";
-import EchoTextPreview from "@/registry/hover/echo-text/preview";
-import PeelButtonPreview from "@/registry/hover/peel-button/preview";
-import HingeCardPreview from "@/registry/hover/hinge-card/preview";
-import LouvreImagePreview from "@/registry/hover/louvre-image/preview";
-import SagTextPreview from "@/registry/hover/sag-text/preview";
-import TradePlacesButtonPreview from "@/registry/hover/trade-places-button/preview";
-import ExplodedCardPreview from "@/registry/hover/exploded-card/preview";
-import CropImagePreview from "@/registry/hover/crop-image/preview";
-import BracketLinkPreview from "@/registry/hover/bracket-link/preview";
+import * as React from "react";
+
+type PreviewModule = { default: React.ComponentType };
+
+const RETRIES = 3;
+const RETRY_MS = 4000;
 
 /**
- * slug -> preview component. Add one line per effect.
- * Imported statically so previews are in the initial bundle; the gallery is the product,
- * so it must not wait on a lazy chunk before the first effect is hoverable.
+ * React.lazy, except that a failed download never throws. A rejected import would take the
+ * whole gallery down with it, so this retries, then stays pending: the boundary remains
+ * suspended and the visitor keeps the preview's static HTML.
  */
-export const previews: Record<string, ComponentType> = {
-  "liquid-fill-button": LiquidFillButtonPreview,
-  "magnetic-button": MagneticButtonPreview,
-  "border-trace-button": BorderTraceButtonPreview,
-  "scramble-button": ScrambleButtonPreview,
-  "spotlight-card": SpotlightCardPreview,
-  "tilt-card": TiltCardPreview,
-  "reveal-card": RevealCardPreview,
-  "chase-border-card": ChaseBorderCardPreview,
-  "stagger-text": StaggerTextPreview,
-  "draw-underline": DrawUnderlinePreview,
-  "blur-swap-link": BlurSwapLinkPreview,
-  "slide-marquee-link": SlideMarqueeLinkPreview,
-  "glide-highlight": GlideHighlightPreview,
-  "peek-link": PeekLinkPreview,
-  "relay-arrow-button": RelayArrowButtonPreview,
-  "lens-card": LensCardPreview,
-  "row-flood": RowFloodPreview,
-  "sibling-recede": SiblingRecedePreview,
-  "dock-swell": DockSwellPreview,
-  "fan-stack": FanStackPreview,
-  "scrub-image": ScrubImagePreview,
-  "register-print": RegisterPrintPreview,
-  "tear-ticket": TearTicketPreview,
-  "plucked-list": PluckedListPreview,
-  "door-button": DoorButtonPreview,
-  "sundial-card": SundialCardPreview,
-  "cut-word": CutWordPreview,
-  "tumbler-price": TumblerPricePreview,
-  "gauge-stat": GaugeStatPreview,
-  "avatar-part": AvatarPartPreview,
-  "file-drawer": FileDrawerPreview,
-  "echo-text": EchoTextPreview,
-  "peel-button": PeelButtonPreview,
-  "hinge-card": HingeCardPreview,
-  "louvre-image": LouvreImagePreview,
-  "sag-text": SagTextPreview,
-  "trade-places-button": TradePlacesButtonPreview,
-  "exploded-card": ExplodedCardPreview,
-  "crop-image": CropImagePreview,
-  "bracket-link": BracketLinkPreview,
+function lazyPreview(load: () => Promise<PreviewModule>) {
+  const attempt = (left: number): Promise<PreviewModule> =>
+    load().catch(
+      () =>
+        new Promise<PreviewModule>((resolve) => {
+          if (left > 0) window.setTimeout(() => resolve(attempt(left - 1)), RETRY_MS);
+        }),
+    );
+  // On the server a missing preview should fail the build, not hang it.
+  return React.lazy(() => (typeof window === "undefined" ? load() : attempt(RETRIES)));
+}
+
+/**
+ * slug -> Preview. Each one is its own chunk, fetched when its tile comes near the viewport.
+ * Imported straight from registry/hover/*, so the gallery always runs the shipped file.
+ */
+const previews: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
+  "liquid-fill-button": lazyPreview(() => import("@/registry/hover/liquid-fill-button/preview")),
+  "magnetic-button": lazyPreview(() => import("@/registry/hover/magnetic-button/preview")),
+  "border-trace-button": lazyPreview(() => import("@/registry/hover/border-trace-button/preview")),
+  "scramble-button": lazyPreview(() => import("@/registry/hover/scramble-button/preview")),
+  "spotlight-card": lazyPreview(() => import("@/registry/hover/spotlight-card/preview")),
+  "tilt-card": lazyPreview(() => import("@/registry/hover/tilt-card/preview")),
+  "reveal-card": lazyPreview(() => import("@/registry/hover/reveal-card/preview")),
+  "chase-border-card": lazyPreview(() => import("@/registry/hover/chase-border-card/preview")),
+  "stagger-text": lazyPreview(() => import("@/registry/hover/stagger-text/preview")),
+  "draw-underline": lazyPreview(() => import("@/registry/hover/draw-underline/preview")),
+  "blur-swap-link": lazyPreview(() => import("@/registry/hover/blur-swap-link/preview")),
+  "slide-marquee-link": lazyPreview(() => import("@/registry/hover/slide-marquee-link/preview")),
+  "glide-highlight": lazyPreview(() => import("@/registry/hover/glide-highlight/preview")),
+  "peek-link": lazyPreview(() => import("@/registry/hover/peek-link/preview")),
+  "relay-arrow-button": lazyPreview(() => import("@/registry/hover/relay-arrow-button/preview")),
+  "lens-card": lazyPreview(() => import("@/registry/hover/lens-card/preview")),
+  "row-flood": lazyPreview(() => import("@/registry/hover/row-flood/preview")),
+  "sibling-recede": lazyPreview(() => import("@/registry/hover/sibling-recede/preview")),
+  "dock-swell": lazyPreview(() => import("@/registry/hover/dock-swell/preview")),
+  "fan-stack": lazyPreview(() => import("@/registry/hover/fan-stack/preview")),
+  "scrub-image": lazyPreview(() => import("@/registry/hover/scrub-image/preview")),
+  "register-print": lazyPreview(() => import("@/registry/hover/register-print/preview")),
+  "tear-ticket": lazyPreview(() => import("@/registry/hover/tear-ticket/preview")),
+  "plucked-list": lazyPreview(() => import("@/registry/hover/plucked-list/preview")),
+  "door-button": lazyPreview(() => import("@/registry/hover/door-button/preview")),
+  "sundial-card": lazyPreview(() => import("@/registry/hover/sundial-card/preview")),
+  "cut-word": lazyPreview(() => import("@/registry/hover/cut-word/preview")),
+  "tumbler-price": lazyPreview(() => import("@/registry/hover/tumbler-price/preview")),
+  "gauge-stat": lazyPreview(() => import("@/registry/hover/gauge-stat/preview")),
+  "avatar-part": lazyPreview(() => import("@/registry/hover/avatar-part/preview")),
+  "file-drawer": lazyPreview(() => import("@/registry/hover/file-drawer/preview")),
+  "echo-text": lazyPreview(() => import("@/registry/hover/echo-text/preview")),
+  "peel-button": lazyPreview(() => import("@/registry/hover/peel-button/preview")),
+  "hinge-card": lazyPreview(() => import("@/registry/hover/hinge-card/preview")),
+  "louvre-image": lazyPreview(() => import("@/registry/hover/louvre-image/preview")),
+  "sag-text": lazyPreview(() => import("@/registry/hover/sag-text/preview")),
+  "trade-places-button": lazyPreview(() => import("@/registry/hover/trade-places-button/preview")),
+  "exploded-card": lazyPreview(() => import("@/registry/hover/exploded-card/preview")),
+  "crop-image": lazyPreview(() => import("@/registry/hover/crop-image/preview")),
+  "bracket-link": lazyPreview(() => import("@/registry/hover/bracket-link/preview")),
 };
+
+/** How far outside the viewport a tile starts loading. About one screen: enough for a fast flick. */
+const LOAD_MARGIN = "800px 0px";
+
+type Gate = { promise: Promise<void>; open: () => void };
+const gates = new Map<string, Gate>();
+
+function gateFor(slug: string): Gate {
+  let gate = gates.get(slug);
+  if (!gate) {
+    let open = () => {};
+    const promise = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    gate = { promise, open };
+    gates.set(slug, gate);
+  }
+  return gate;
+}
+
+/** Opens a preview's gate once `ref` is within LOAD_MARGIN of the viewport. */
+export function useLoadNear(ref: React.RefObject<Element | null>, slug: string) {
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        gateFor(slug).open();
+        observer.disconnect();
+      },
+      { rootMargin: LOAD_MARGIN },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, slug]);
+}
+
+function GatedPreview({ slug }: { slug: string }) {
+  // The server never waits, so every preview is in the static HTML at its real size. In the
+  // browser React leaves that HTML in place for as long as the boundary below is suspended:
+  // nothing is blank, nothing shifts, and the effect's script is not fetched until needed.
+  if (typeof window !== "undefined") React.use(gateFor(slug).promise);
+  const Preview = previews[slug];
+  return Preview ? (
+    <Preview />
+  ) : (
+    <span className="font-mono text-xs text-[var(--mid)]">preview missing</span>
+  );
+}
+
+/** Memoised so a re-render above it never disturbs a boundary that has not hydrated yet. */
+export const EffectPreview = React.memo(function EffectPreview({ slug }: { slug: string }) {
+  return (
+    <React.Suspense fallback={null}>
+      <GatedPreview slug={slug} />
+    </React.Suspense>
+  );
+});

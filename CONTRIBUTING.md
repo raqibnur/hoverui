@@ -62,7 +62,7 @@ and the file layout. Then:
    — CI fails if it is stale.
 
 Never paste effect code into a page. The gallery imports from `registry/hover/*` and the
-code tab reads the file from disk, so the preview and the shipped code cannot drift.
+code tab reads the built registry item, so the preview and the shipped code cannot drift.
 
 ## Verify it like a user would
 

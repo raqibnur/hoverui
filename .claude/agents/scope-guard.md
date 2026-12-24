@@ -13,12 +13,12 @@ with an Intent and a Not this may be built. The candidates table is not approval
 
 ## Verdict on any proposed work
 
-**IN SCOPE** — it is one of the 12 v1 effects, an Approved v2 effect, the single-page
-gallery, the registry plumbing, deployment, or the launch assets in `docs/LAUNCH.md`.
+**IN SCOPE** — it is one of the 12 v1 effects, an Approved v2 effect, the gallery, an item
+listed under **Site upgrade** in `SCOPE.md`, the registry plumbing, deployment, or the launch assets in `docs/LAUNCH.md`.
 
 **OUT OF SCOPE** — anything else. Including, non-exhaustively: an effect that is
 not Approved (listed candidates included), a category `SCOPE.md` has not approved, blocks
-or sections, an npm package, MDX or a docs framework, search, a
+or sections, an npm package, MDX or a docs framework, a
 playground, prop controls, a theme customiser, a Figma file, a pro tier, another
 framework, a runtime dependency, tests beyond a build check, or a refactor that does not
 unblock a listed effect.

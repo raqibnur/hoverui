@@ -127,8 +127,8 @@ because they are labels on an instrument, not sentences.
 The diagram below is the v1 layout. Since the 2026-09-29 redesign the header is three
 floating pills (logo · section nav with `/r/` · GitHub + theme toggle), and tiles are
 bezels with a footer strip — see § Tile metadata. Since 2026-09-30 the hero is left-aligned
-on the gallery's edge: the headline across the measure, a hairline, then the pitch and the
-install command side by side (stacked below `lg`). It is kept to about one screen so the
+on the gallery's edge: the headline across the measure, a hairline, then the performing pitch
+and the plain facts side by side (stacked below `lg`). It is kept to about one screen so the
 first row of tiles shows above the fold on a laptop.
 
 ```
@@ -139,11 +139,10 @@ first row of tiles shows above the fold on a laptop.
 │   HOVER EFFECTS FOR                                    │  display, clamp to ~96px+
 │   REACT AND TAILWIND.                                  │  "HOVER" runs stagger-text
 │                                                        │
-│   40 of them. One file each. No dependencies.          │
+│   Words that SAG and ROLL. Links that      40 effects, │  the dark words perform
+│   UNDERLINE themselves. Brackets that      one file    │
+│   CLOSE IN on you.                         each…       │
 │                                                        │
-│   $ npx shadcn@latest add hoverui.com/r/…    [copy]    │  magnetic-button
-│                                                        │
-│   Built for landing pages, not dashboards.             │  mono, --mid
 ├────────────────────────────────────────────────────────┤
 │ BUTTONS ──────────────────────────────────── 03 / 04  │  mono eyebrow, hairline, built/planned
 │  ┌──────────────┐                                      │  a tile is a "channel":
@@ -160,18 +159,24 @@ first row of tiles shows above the fold on a laptop.
 └────────────────────────────────────────────────────────┘
 ```
 
-One page. No sidebar, no search, no route beyond `/`.
+No sidebar. Search was ruled out until the gallery reached 40 effects; see § Finding an effect.
 
 ## The hero contains no decorative filler
 
 Every element in the hero either is shipped inventory or is the stack the product targets:
 
 - The word "HOVER" in the H1 runs `stagger-text`
-- The install command is wrapped in `magnetic-button`, and clicking copies it
+- The pitch is a sentence whose dark words perform what they name: "sag" runs `sag-text`,
+  "roll" `slide-marquee-link`, "underline" `draw-underline`, "close in" `bracket-link`. Each
+  is a link to its own tile. They rest in `--ink` against `--mid`, so they stand out without
+  colour. Pick effects that stay crisp at about 30px; `echo-text` was tried and turned to mush
 - The word "Tailwind" in the H1 is the Tailwind lockup: the mark is sampled into particles
   the cursor pushes aside, the wordmark beside it stays type
   (`components/hero/tailwind-logotype.tsx`)
-- Nothing else is in the hero
+- Beside it, two lines of plain fact. Nothing else is in the hero
+
+There is no install command here (removed 2026-12-24). A command for one arbitrary effect asks
+for a decision before the visitor has seen any; every tile carries its own.
 
 Visitors trigger the product by accident while reading, before they scroll. That is the
 entire hero strategy — no illustration, no screenshot, no gradient orb.
@@ -200,6 +205,30 @@ everything else gets the mark assembled, static and in `--ink`.
 
 If a later edit makes this the thin end of a wedge — a second illustration, a screenshot, a
 gradient — the rule above is the one that wins, not this paragraph.
+
+## The footer
+
+Added 2026-12-24. The last thing on the page is something to play with, so that reaching the end
+is worth it. It is a place of its own, not one more tile: `components/site/site-footer.tsx` is a
+lawn, edge to edge, with the word HOVER standing in it.
+
+- It stands on the page's own ground in both themes, with no line or change of colour where the
+  gallery ends. It was tried as an always-dark block, and against the pale page that was too much
+- **The grass is exempt from the page's thesis, on purpose:** it is green at rest. It was tried
+  grey, and as a gallery tile; both made the ending look like more gallery. Nothing above it may
+  borrow the exemption
+- The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O a `lens-card`, V a
+  `scrub-image` that fills like a glass, E a `louvre-image`, R a `peel-button`. Each is the
+  shipped component, and a link back up to its own tile. They are drawn, not set: one block
+  alphabet with a shared height and stem, so five different effects still read as one word
+- A letter's sheet is the colour of the ground and has no edge, so at rest there is only the
+  word. `--brand` appears once an effect is played
+- HOVER is always one row, down to 320px. On a phone the peel and the lens are sized down
+- The lawn (`components/site/grass.tsx`) parts around the pointer, and is a brighter green where
+  the pointer has just been. One gust crosses it when it is first seen, which is also how a phone learns
+  that it moves. Under reduced motion there is no gust and no bending, only the colour
+- The lawn is page furniture, not a HoverUI effect: it never enters `registry.json`. It imports
+  nothing but React, and its loop stops when the last blade is upright
 
 ## Signature: the charge
 
@@ -241,7 +270,7 @@ below `sm` so the readout keeps its room).
 The effect sheet (`components/gallery/effect-sheet.tsx`) is the page an effect would
 otherwise get, kept inside the single page as a native modal `<dialog>`: group badge, title,
 description and install command, then four tabs — **Preview** (a large stage with a
-light/dark stage switch and a reset), **Code** (the file read off disk, with line numbers),
+light/dark stage switch and a reset), **Code** (the file as it installs, with line numbers),
 **Install** (the command per package manager, the target path, the import line, the
 registry item's keyframes when it has any) and **Motion** (every published value plus the
 curve, and why the release is long). The curve lives in the sheet rather than on the tile.
@@ -255,8 +284,9 @@ chrome that slides in and out. Pull the values from `lib/registry.ts`; never han
 them into the page.
 
 The install copy lives in the tile footer and is **persistent** — discoverable without
-hovering, reachable by keyboard, identical on touch. The source is read off disk
-(`lib/source.ts`) so a copied component is byte-for-byte what installs.
+hovering, reachable by keyboard, identical on touch. The code tab
+reads the registry item itself, `/r/<slug>.json`, so a copied component is byte-for-byte what
+installs.
 
 Each section heading carries its count in brackets (`Buttons [04]`), resting in `--mid` and
 warming to `--charge` while the pointer is in the section, plus `built / planned` on the
@@ -264,6 +294,24 @@ right (e.g. `03 / 04 shipped`). Showing both
 communicates a complete, curated, finite set in progress — the positioning.
 Unbuilt slots render as offline channels (dashed, a flat "signal" line, no copy controls),
 so the set is visible without ever faking a working effect.
+
+## Finding an effect
+
+Added 2026-12-24, at 40 effects. One bar sits between the hero and the first group: a search
+field, a chip per group, and a chip per touch type (press, slide, scroll). It is one line on a
+laptop, so the first row of tiles stays in reach of the fold.
+
+- Chips are toggles. Pressing the active one clears it, so there is no "All".
+- An active chip is `--ink` on `--paper` reversed. `--charge` stays under the pointer.
+- Groups with no match disappear. The count and the Clear button show only while filtering.
+- Following a section link while filtered clears the filters first, so the link always lands.
+- Filtering is instant. It is a tool, not a demonstration, so nothing animates.
+
+## Loading
+
+Every preview is in the static HTML, at rest and at its real size. Its script loads when the
+tile comes within a screen of the viewport, so the page never shows a blank stage and never
+shifts. `components/gallery/previews.tsx` explains how.
 
 ## Touch
 
@@ -274,8 +322,8 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 ## Copy
 
 > **Hover effects for React and Tailwind.**
-> 40 of them. One file each. No dependencies. (The number is read from `lib/registry.ts`.)
-> `npx shadcn@latest add hoverui.com/r/magnetic-button.json`
+> Words that sag and roll. Links that underline themselves. Brackets that close in on you.
+> 40 effects, one file each, no dependencies. (The number is read from `lib/registry.ts`.)
 > Built for landing pages, not dashboards.
 
 Say what it does. No "elevate your UI", no "beautiful, modern components", no adjectives
@@ -286,11 +334,13 @@ this is serious.
 ## Acceptance
 
 - [ ] `--charge` is invisible with the pointer parked off-screen
-- [ ] Hero H1 triggers `stagger-text`; install button is magnetic and copies on click
-- [ ] Exactly one pointer listener on the page
+- [ ] Hero H1 triggers `stagger-text`; each dark word in the pitch performs and links to its tile
+- [ ] Exactly one page-wide pointer listener. The lawn's are on the footer alone
+- [ ] Each letter of HOVER plays on hover, focus and touch, and links to its tile
+- [ ] The lawn draws no frames once the pointer has left it
 - [ ] No React state updates on pointer movement
 - [ ] Tile motion values are read from `lib/registry.ts`, not hardcoded in JSX
 - [ ] Keyboard tab through the whole page shows a visible focus state at every stop
 - [ ] `prefers-reduced-motion` disables the charge tracking and all travel
 - [ ] Real phone: no stranded hover states, all tiles legible at rest
-- [ ] Lighthouse performance ≥ 95 with every preview mounted
+- [ ] Lighthouse performance ≥ 95

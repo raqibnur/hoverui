@@ -5,7 +5,7 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 to 6 are live and batch 7 is approved.** See [v2](#v2) for all seven, and for
+**v2 is under way: batches 1 to 7 are live, 40 effects in all.** See [v2](#v2) for all seven, and for
 what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
@@ -294,7 +294,7 @@ ends, each letter leaning with the slope, and it springs back when let go.
 **Not this:** letters jumping at random.
 *Technique:* two quarter sine waves that meet at the cursor, and one transform a letter.
 
-Batch 7, approved 2026-12-24. Read-only until all four are live.
+Batch 7, approved and live 2026-12-24.
 
 ### 37. `trade-places-button`
 The icon and the label are on a turntable. Half a turn and each is where the other was, the
@@ -352,13 +352,23 @@ This held for v1 and holds for v2. Do not build these. Every one of them is how 
 
 - Vertical categories: marketing, ecommerce, SaaS, dashboard, blocks, sections, templates
 - npm package (`npm i hoverui`) — the registry JSON *is* the distribution
-- MDX docs site, search, sidebar navigation, versioned docs
+- MDX docs site, sidebar navigation, versioned docs
 - Playground, live code editor, prop controls, theme customiser
 - Figma file, design tokens export
 - Pro tier, licensing, payments, accounts
 - Framework ports (Vue, Svelte, Astro)
 - Any effect requiring a runtime dependency
 - Any component whose value is markup rather than hover behaviour
+
+## Site upgrade
+
+Approved 2026-12-24. At 40 effects the single page was slow to load and hard to find things
+in, so three things that v1 ruled out, or never needed, are now in scope. Nothing else is.
+
+1. **Lighter loading.** Each preview's script loads as its tile comes near the viewport.
+2. **Search and filters** in the gallery: by name, by group, and by how an effect plays on
+   touch. Client-side over `lib/registry.ts`, with no search service and no dependency.
+3. **A page per effect**: its own link, with the preview, the code and the install command.
 
 ## Definition of done for v1
 

@@ -83,10 +83,10 @@ competing experience you are beating.
 
 Two edits:
 
-`lib/registry.ts` — append the metadata entry.
-`components/gallery/previews.tsx` — map the slug to its `Preview`.
+`lib/registry.ts` — append the metadata entry, including `touch`, which the gallery filters on.
+`components/gallery/previews.tsx` — map the slug to a lazy import of its `Preview`.
 
-Nothing else. The code tab reads the source off disk automatically.
+Nothing else. The code tab reads the registry item that `npm run registry:build` writes.
 
 ## 6. Verify from outside
 
