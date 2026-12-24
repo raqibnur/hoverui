@@ -473,6 +473,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "peel-button",
+    title: "Peel Button",
+    group: "button",
+    description:
+      "The corner nearest the cursor peels back like a sticker, over a colour.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**

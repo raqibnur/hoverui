@@ -574,6 +574,23 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "peel-button",
+      "type": "registry:component",
+      "title": "Peel Button",
+      "description": "A button whose corner nearest the cursor peels back like a sticker, over a colour. size is how far the corner peels in px, and should be less than the button's height. faceClassName colours the button, backClassName the folded corner and underClassName what is beneath; all three need solid backgrounds. Put padding, text size and radius in className: any radius works, but a pill needs a larger size for the fold to clear its curve. On touch a press peels the corner nearest the finger and lets it back down. Under reduced motion the colour beneath shows faintly through instead.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/peel-button/peel-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/peel-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
     }
   ]
 }
