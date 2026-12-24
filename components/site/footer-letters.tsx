@@ -158,11 +158,10 @@ const letters: { slug: string; label: string; render: (props: { href: string; "a
   },
 ];
 
-export const letterCount = letters.length;
-
 /**
  * Five letters, five shipped effects, each linking to its own tile. One row from `sm`; on a
- * phone two over three, so every letter is still big enough to put a finger on.
+ * phone two over three, so every letter is still big enough to put a finger on. The names sit
+ * above the panels, because the feet of them are in the grass (components/site/grass.tsx).
  */
 export function HoverLetters() {
   return (
@@ -171,15 +170,15 @@ export function HoverLetters() {
         const title = getEffect(slug)?.title ?? slug;
         return (
           <li key={slug} className={`group/letter relative hover:z-10 ${i < 2 ? "col-span-3" : "col-span-2"} sm:col-span-1`}>
-            <div className="aspect-[3/4] [container-type:size]">
-              {render({ href: `#${slug}`, "aria-label": `${label}: ${title}` })}
-            </div>
             <p
               aria-hidden
-              className="mt-2.5 truncate font-mono text-[11px] text-[var(--mid)] [transition:color_200ms_ease] group-focus-within/letter:text-[var(--charge)] pointer-fine:group-hover/letter:text-[var(--charge)]"
+              className="mb-2.5 truncate font-mono text-[11px] text-[var(--mid)] [transition:color_200ms_ease] group-focus-within/letter:text-[var(--charge)] pointer-fine:group-hover/letter:text-[var(--charge)]"
             >
               {title}
             </p>
+            <div className="aspect-[3/4] [container-type:size]">
+              {render({ href: `#${slug}`, "aria-label": `${label}: ${title}` })}
+            </div>
           </li>
         );
       })}

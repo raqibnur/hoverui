@@ -126,22 +126,22 @@ because they are labels on an instrument, not sentences.
 
 The diagram below is the v1 layout. Since the 2026-09-29 redesign the header is three
 floating pills (logo · section nav with `/r/` · GitHub + theme toggle), and tiles are
-bezels with a footer strip — see § Tile metadata. Since 2026-12-24 the hero is the word HOVER
-across the measure, one letter to a panel, then the headline with the invitation to scroll
-beside it (stacked below `lg`). On a phone the letters sit two over three. From `lg` it is kept
-to about one screen, so the first row of tiles shows above the fold on a laptop.
+bezels with a footer strip — see § Tile metadata. Since 2026-09-30 the hero is left-aligned
+on the gallery's edge: the headline across the measure, a hairline, then the performing pitch
+and the plain facts side by side (stacked below `lg`). It is kept to about one screen so the
+first row of tiles shows above the fold on a laptop.
 
 ```
 ┌────────────────────────────────────────────────────────┐
 │ hoverui                              github    /r/     │  hairline rule below
 ├────────────────────────────────────────────────────────┤
 │                                                        │
-│  ┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐    │  five panels, five shipped
-│  │   H   │ │   O   │ │   V   │ │   E   │ │   R   │    │  effects, each a link to
-│  └───────┘ └───────┘ └───────┘ └───────┘ └───────┘    │  its own tile
+│   HOVER EFFECTS FOR                                    │  display, clamp to ~96px+
+│   REACT AND TAILWIND.                                  │  "HOVER" runs stagger-text
 │                                                        │
-│   Hover effects for               Every letter up      │  the H1, and the reason
-│   React and Tailwind.             there is an effect…  │  to scroll
+│   Words that SAG and ROLL. Links that      40 effects, │  the dark words perform
+│   UNDERLINE themselves. Brackets that      one file    │
+│   CLOSE IN on you.                         each…       │
 │                                                        │
 ├────────────────────────────────────────────────────────┤
 │ BUTTONS ──────────────────────────────────── 03 / 04  │  mono eyebrow, hairline, built/planned
@@ -165,18 +165,15 @@ No sidebar. Search was ruled out until the gallery reached 40 effects; see § Fi
 
 Every element in the hero either is shipped inventory or is the stack the product targets:
 
-- The word HOVER, one letter to a panel (`components/hero/letters.tsx`). H is a `hinge-card`, O
-  a `lens-card`, V a `scrub-image` that fills like a glass, E a `louvre-image`, R a
-  `peel-button`. Each is the shipped component, and a link to its own tile
-- The letters are drawn, not set: one block alphabet with a shared height and stem, so five
-  different effects still read as one word. At rest they are `--ink` on `--surface` and no
-  effect shows; `--brand` appears only once one is played. The lens waits outside its panel
-  for that reason
+- The word "HOVER" in the H1 runs `stagger-text`
+- The pitch is a sentence whose dark words perform what they name: "sag" runs `sag-text`,
+  "roll" `slide-marquee-link`, "underline" `draw-underline`, "close in" `bracket-link`. Each
+  is a link to its own tile. They rest in `--ink` against `--mid`, so they stand out without
+  colour. Pick effects that stay crisp at about 30px; `echo-text` was tried and turned to mush
 - The word "Tailwind" in the H1 is the Tailwind lockup: the mark is sampled into particles
   the cursor pushes aside, the wordmark beside it stays type
   (`components/hero/tailwind-logotype.tsx`)
-- Beside it, how many more effects there are and where, then one line of plain fact. The count
-  is read from `lib/registry.ts`. Nothing else is in the hero
+- Beside it, two lines of plain fact. Nothing else is in the hero
 
 There is no install command here (removed 2026-12-24). A command for one arbitrary effect asks
 for a decision before the visitor has seen any; every tile carries its own.
@@ -208,6 +205,23 @@ everything else gets the mark assembled, static and in `--ink`.
 
 If a later edit makes this the thin end of a wedge — a second illustration, a screenshot, a
 gradient — the rule above is the one that wins, not this paragraph.
+
+## The footer
+
+Added 2026-12-24. The last thing on the page is something to play with, so that reaching the end
+is worth it. `components/site/site-footer.tsx` puts the word HOVER in a lawn.
+
+- The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O a `lens-card`, V a
+  `scrub-image` that fills like a glass, E a `louvre-image`, R a `peel-button`. Each is the
+  shipped component, and a link back up to its own tile. They are drawn, not set: one block
+  alphabet with a shared height and stem, so five different effects still read as one word. The
+  lens waits outside its panel, so that no `--brand` shows at rest
+- The lawn (`components/site/grass.tsx`) parts around the pointer. It is grey at rest and green
+  only where the pointer has just been, which keeps the thesis: colour is a function of the
+  cursor. One gust crosses it when it is first seen, which is also how a phone learns that it
+  moves. Under reduced motion there is no gust and no bending, only the colour
+- The lawn is page furniture, not a HoverUI effect: it never enters `registry.json`. It imports
+  nothing but React, and its loop stops when the last blade is upright
 
 ## Signature: the charge
 
@@ -301,8 +315,8 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 ## Copy
 
 > **Hover effects for React and Tailwind.**
-> Every letter up there is an effect. The other 35 are below. (Read from `lib/registry.ts`.)
-> One file each, no dependencies.
+> Words that sag and roll. Links that underline themselves. Brackets that close in on you.
+> 40 effects, one file each, no dependencies. (The number is read from `lib/registry.ts`.)
 > Built for landing pages, not dashboards.
 
 Say what it does. No "elevate your UI", no "beautiful, modern components", no adjectives
@@ -313,8 +327,10 @@ this is serious.
 ## Acceptance
 
 - [ ] `--charge` is invisible with the pointer parked off-screen
-- [ ] Each letter of HOVER plays its effect on hover, focus and touch, and links to its tile
-- [ ] Exactly one pointer listener on the page
+- [ ] Hero H1 triggers `stagger-text`; each dark word in the pitch performs and links to its tile
+- [ ] Exactly one page-wide pointer listener. The lawn's are on the footer alone
+- [ ] Each letter of HOVER plays on hover, focus and touch, and links to its tile
+- [ ] The lawn is grey, and draws no frames, once the pointer has left it
 - [ ] No React state updates on pointer movement
 - [ ] Tile motion values are read from `lib/registry.ts`, not hardcoded in JSX
 - [ ] Keyboard tab through the whole page shows a visible focus state at every stop
