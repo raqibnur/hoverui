@@ -693,6 +693,23 @@
       "categories": [
         "image"
       ]
+    },
+    {
+      "name": "bracket-link",
+      "type": "registry:component",
+      "title": "Bracket Link",
+      "description": "A word with brackets that open from its middle, colour it as they pass and clasp its ends. Pass one word or short phrase; it stays on one line. activeClassName is the text colour for the brackets and the word between them. The brackets sit outside the word without moving anything, so leave about half the type size free on either side, and a little more for a phrase. Put it inside a link or button and it answers that control's hover, focus and press. At rest it is plain text, so make sure it reads as a link where you use it. On touch a press plays it. Under reduced motion the brackets fade in at the ends.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/bracket-link/bracket-link.tsx",
+          "type": "registry:component",
+          "target": "components/hover/bracket-link.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }

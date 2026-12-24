@@ -85,6 +85,7 @@ Swap the slug to install any of them.
 | [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
 | [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |
 | [`sag-text`](registry/hover/sag-text) | The word sags like a string where the cursor leans on it. |
+| [`bracket-link`](registry/hover/bracket-link) | Brackets open from the middle of the word and clasp its ends. |
 
 #### Lists
 

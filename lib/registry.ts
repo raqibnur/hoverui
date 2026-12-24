@@ -552,6 +552,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "bracket-link",
+    title: "Bracket Link",
+    group: "text",
+    description:
+      "Brackets open from the middle of the word, colour it as they pass, and clasp its ends.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**
