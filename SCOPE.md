@@ -5,7 +5,7 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 to 5 are live and batch 6 is approved.** See [v2](#v2) for all six, and for
+**v2 is under way: batches 1 to 6 are live and batch 7 is approved.** See [v2](#v2) for all seven, and for
 what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
@@ -268,7 +268,7 @@ near ones covering the far ones, and swing across as it crosses.
 **Not this:** a blurred drop shadow.
 *Technique:* outlined copies filled with the paper colour, each moved a step further.
 
-Batch 6, approved 2026-12-24. Read-only until all four are live.
+Batch 6, approved and live on 2026-12-24.
 
 ### 33. `peel-button`
 A sticker somebody has started to pick at. The corner nearest the cursor folds back on itself,
@@ -294,6 +294,32 @@ ends, each letter leaning with the slope, and it springs back when let go.
 **Not this:** letters jumping at random.
 *Technique:* two quarter sine waves that meet at the cursor, and one transform a letter.
 
+Batch 7, approved 2026-12-24. Read-only until all four are live.
+
+### 37. `trade-places-button`
+The icon and the label are on a turntable. Half a turn and each is where the other was, the
+icon round the front and the label behind it.
+**Not this:** an icon that slides in.
+*Technique:* two boxes turned half way about one middle, with what they hold turned back.
+
+### 38. `exploded-card`
+An assembly drawing. The object stays in its one view while its parts lift off each other in
+order, with dashed lines from corner to corner, and then they click back into a block.
+**Not this:** tilting the whole card.
+*Technique:* one translate a layer, outside a fixed axonometric transform.
+
+### 39. `crop-image`
+A picture editor's crop. The edges close in on the one thing worth seeing, the photo does not
+move at all, and the space they leave has something to say.
+**Not this:** a scale-up in a fixed frame.
+*Technique:* one clip, and corner marks moved by the same percentages.
+
+### 40. `bracket-link`
+The brackets start back to back in the middle of the word and are pushed out to its ends. The
+word takes its colour from their passing, and they close on it.
+**Not this:** brackets fading in at the ends.
+*Technique:* a coloured copy clipped to the space between two brackets on the same timing.
+
 ## Candidates
 
 Ideas, not permission. The names are working titles until approval. The last column is how
@@ -302,16 +328,12 @@ each would play on touch (`docs/MOTION.md` G8).
 | Slug | Group | Idea | Not this | Touch |
 |---|---|---|---|---|
 | `halftone-button` | Buttons | Dots swell from the entry edge until they merge into solid colour | A wipe with a dot texture | Press |
-| `trade-places-button` | Buttons | Icon and label swap sides, one passing behind the other | An icon that slides in | Press |
-| `exploded-card` | Cards | The layers lift apart like an assembly drawing | Tilting the whole card | Scroll |
 | `compass-card` | Cards | A field of small needles turns to point at the cursor | Dots that light up nearby | Slide |
 | `depth-image` | Images | Subject and background shift against each other | Zooming the whole photo | Slide |
-| `crop-image` | Images | The frame closes in on a detail while the photo holds still | A scale-up in a fixed frame | Scroll |
-| `bracket-link` | Text & links | Brackets spread from the centre and clasp the word | Brackets fading in at the ends | Press |
 | `breathe-panels` | Lists | One panel opens as its neighbours narrow, with no picture squashed | Animated widths | Press |
 
-`halftone-button`, `compass-card` and `breathe-panels` move many pieces at once, so try those
-last.
+`halftone-button`, `compass-card` and `breathe-panels` move many pieces at once, so they were
+left until last.
 
 ---
 
