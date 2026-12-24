@@ -541,6 +541,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "crop-image",
+    title: "Crop Image",
+    group: "image",
+    description:
+      "The frame closes in on one detail while the picture holds still.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**

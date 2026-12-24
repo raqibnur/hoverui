@@ -676,6 +676,23 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "crop-image",
+      "type": "registry:component",
+      "title": "Crop Image",
+      "description": "A picture whose frame closes in on one detail while the picture itself holds still, with corner marks. picture takes one img or svg, and it is rendered twice, so give an inline svg no ids. detail is the part to keep, as x, y, width and height in percent. children is what shows in the space around the detail once it is uncovered: keep it clear of the detail, and put no links or buttons in it. On touch it shows once for about two seconds, and under reduced motion on touch not at all, so say anything that matters outside the picture too. Give the component a size, such as an aspect ratio. On touch it closes in and opens again once, the first time it is on screen. Under reduced motion the rest of the picture fades instead, and nothing plays by itself.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/crop-image/crop-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/crop-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
     }
   ]
 }
