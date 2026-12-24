@@ -21,6 +21,9 @@ const shapes = {
   R: "M44 44H166C226 44 258 80 258 140C258 182 242 212 212 226L262 356H184L142 238H116V356H44ZM116 110V174H154C176 174 186 162 186 142C186 121 176 110 154 110Z",
 } as const;
 
+/** What of the sheet is shown: trimmed at the sides and top so the letters stand close, as a word. */
+const SHEET = "22 22 256 378";
+
 type Letter = keyof typeof shapes;
 
 function Glyph({
@@ -34,7 +37,7 @@ function Glyph({
   ink?: string;
 }) {
   return (
-    <svg viewBox="0 0 300 400" aria-hidden className="block size-full">
+    <svg viewBox={SHEET} aria-hidden className="block size-full">
       {sheet ? <rect width="300" height="400" fill={sheet} /> : null}
       <path d={shapes[letter]} fill={ink} fillRule="evenodd" />
     </svg>
@@ -47,8 +50,8 @@ const glass = Array.from({ length: 17 }, (_, i) => Math.round((i * 312) / 16));
 /** The V as a glass, filled to a level. The liquid is the letter's shape, cut off at its surface. */
 function Glass({ level }: { level: number }) {
   return (
-    <svg viewBox="0 0 300 400" aria-hidden className="block size-full">
-      <rect width="300" height="400" fill="var(--surface)" />
+    <svg viewBox={SHEET} aria-hidden className="block size-full">
+      <rect width="300" height="400" fill="var(--paper)" />
       <path d={shapes.V} fill="var(--ink)" />
       {level ? (
         <svg y={356 - level} width="300" height={level} viewBox={`0 ${356 - level} 300 ${level}`}>
@@ -59,14 +62,18 @@ function Glass({ level }: { level: number }) {
   );
 }
 
-const panel =
-  "size-full rounded-lg sm:rounded-2xl border border-[var(--rule)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]";
+/**
+ * Every sheet is the colour of the ground it stands on and has no edge, so at rest there is only
+ * the word. What the effect does to the sheet is the first anyone sees of it.
+ */
+const sheet =
+  "size-full rounded-lg focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]";
 
 /** Read up the edge of the sheet under the cover, on whichever side it opens. */
 function Edge({ right }: { right?: boolean }) {
   return (
     <span
-      className={`hidden font-mono text-[11px] uppercase leading-none sm:block tracking-[0.2em] [writing-mode:vertical-rl] ${right ? "" : "rotate-180"}`}
+      className={`hidden font-mono text-[13px] uppercase leading-none sm:block tracking-[0.2em] [writing-mode:vertical-rl] ${right ? "" : "rotate-180"}`}
     >
       Come in
     </span>
@@ -86,8 +93,8 @@ const letters: {
         as="a"
         {...link}
         angle={38}
-        className="size-full rounded-lg sm:rounded-2xl focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
-        coverClassName="border border-[var(--rule)] bg-[var(--surface)]"
+        className={sheet}
+        coverClassName="bg-[var(--paper)]"
         insideClassName="bg-[var(--brand)] p-3 text-[var(--on-brand)]"
         inside={
           <span className="flex h-full items-end justify-between">
@@ -107,13 +114,13 @@ const letters: {
       <LensCard
         as="a"
         {...link}
-        radius={small ? 34 : 92}
-        // It waits past the edge, so the O is whole at rest and the page has no colour on it.
-        home={{ x: 1.6, y: 0.5 }}
-        className={`${panel} bg-[var(--surface)]`}
+        radius={small ? 38 : 130}
+        // It waits well past the edge, so the O is whole at rest.
+        home={{ x: 2.6, y: 0.5 }}
+        className={`${sheet} bg-[var(--paper)]`}
         under={<Glyph letter="O" sheet="var(--brand)" ink="var(--on-brand)" />}
       >
-        <Glyph letter="O" sheet="var(--surface)" />
+        <Glyph letter="O" sheet="var(--paper)" />
       </LensCard>
     ),
   },
@@ -121,7 +128,7 @@ const letters: {
     slug: "scrub-image",
     label: "V",
     render: (link) => (
-      <ScrubImage as="a" {...link} className={panel}>
+      <ScrubImage as="a" {...link} className={sheet}>
         {glass.map((level) => (
           <Glass key={level} level={level} />
         ))}
@@ -136,9 +143,9 @@ const letters: {
         as="a"
         {...link}
         slats={5}
-        gapClassName="bg-[var(--rule)]"
-        className={panel}
-        front={<Glyph letter="E" sheet="var(--surface)" />}
+        gapClassName="bg-black"
+        className={sheet}
+        front={<Glyph letter="E" sheet="var(--paper)" />}
         back={<Glyph letter="E" sheet="var(--brand)" ink="var(--on-brand)" />}
       />
     ),
@@ -150,11 +157,11 @@ const letters: {
       <PeelButton
         as="a"
         {...link}
-        size={small ? 30 : 96}
-        faceClassName="bg-[var(--surface)]"
+        size={small ? 34 : 110}
+        faceClassName="bg-[var(--paper)]"
         backClassName="bg-[#cfc9bd]"
         underClassName="bg-[var(--brand)]"
-        className={panel}
+        className={sheet}
       >
         <span className="block h-[100cqh] w-[100cqw]">
           <Glyph letter="R" />
@@ -173,9 +180,8 @@ const watchPhone = (changed: () => void) => {
 
 /**
  * Five letters, five shipped effects, each linking to its own tile. Always one row, so it is
- * always one word. On a phone the panels are about 60px wide: the names go, since they no
- * longer fit, and the peel and the lens are cut down to match. The names sit above the panels,
- * because the feet of them are in the grass (components/site/grass.tsx).
+ * always one word. The name of the effect comes up over the letter being pointed at. On a phone
+ * the letters are about 70px wide, so the peel and the lens are cut down to match.
  */
 export function HoverLetters() {
   const small = React.useSyncExternalStore(
@@ -184,18 +190,18 @@ export function HoverLetters() {
     () => false,
   );
   return (
-    <ul className="grid grid-cols-5 gap-1 sm:gap-2.5">
+    <ul className="grid grid-cols-5">
       {letters.map(({ slug, label, render }) => {
         const title = getEffect(slug)?.title ?? slug;
         return (
-          <li key={slug} className="group/letter relative min-w-0 hover:z-10">
+          <li key={slug} className="group/letter relative min-w-0 hover:z-10 focus-within:z-10">
             <p
               aria-hidden
-              className="mb-2.5 hidden truncate font-mono text-[11px] text-[var(--mid)] [transition:color_200ms_ease] group-focus-within/letter:text-[var(--charge)] sm:block pointer-fine:group-hover/letter:text-[var(--charge)]"
+              className="pointer-events-none absolute inset-x-0 bottom-full z-10 hidden pb-2 text-center font-mono text-xs text-[var(--charge)] opacity-0 [transition:opacity_200ms_ease] group-focus-within/letter:opacity-100 sm:block pointer-fine:group-hover/letter:opacity-100"
             >
               {title}
             </p>
-            <div className="aspect-[3/4] [container-type:size]">
+            <div className="aspect-[256/378] [container-type:size]">
               {render({ href: `#${slug}`, "aria-label": `${label}: ${title}` }, small)}
             </div>
           </li>

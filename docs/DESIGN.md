@@ -209,21 +209,23 @@ gradient — the rule above is the one that wins, not this paragraph.
 ## The footer
 
 Added 2026-12-24. The last thing on the page is something to play with, so that reaching the end
-is worth it. `components/site/site-footer.tsx` puts the word HOVER in a lawn.
+is worth it. It is a place of its own, not one more tile: `components/site/site-footer.tsx` is a
+lawn at dusk, edge to edge, with the word HOVER standing in it.
 
-- It is one more gallery tile, as wide as the gallery: the same bezel, recessed stage, focus
-  marks and strip. The strip holds the name, a mono readout and the links
-- HOVER is always one row, down to 320px, so it is always one word. On a phone the effect names
-  above the letters are dropped, and the peel and the lens are sized down to the panels
+- **It is exempt from the page's thesis, on purpose.** It is dark in both themes (the `dark`
+  class is on the footer itself), it ignores the gallery's measure, and its grass is green at
+  rest. It was tried grey, and as a gallery tile; both made the ending look like more gallery.
+  Nothing above it may borrow the exemption
 - The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O a `lens-card`, V a
   `scrub-image` that fills like a glass, E a `louvre-image`, R a `peel-button`. Each is the
   shipped component, and a link back up to its own tile. They are drawn, not set: one block
-  alphabet with a shared height and stem, so five different effects still read as one word. The
-  lens waits outside its panel, so that no `--brand` shows at rest
-- The lawn (`components/site/grass.tsx`) parts around the pointer. It is grey at rest and green
-  only where the pointer has just been, which keeps the thesis: colour is a function of the
-  cursor. One gust crosses it when it is first seen, which is also how a phone learns that it
-  moves. Under reduced motion there is no gust and no bending, only the colour
+  alphabet with a shared height and stem, so five different effects still read as one word
+- A letter's sheet is the colour of the ground and has no edge, so at rest there is only the
+  word. `--brand` appears once an effect is played
+- HOVER is always one row, down to 320px. On a phone the peel and the lens are sized down
+- The lawn (`components/site/grass.tsx`) parts around the pointer, and is lit where the pointer
+  has just been. One gust crosses it when it is first seen, which is also how a phone learns
+  that it moves. Under reduced motion there is no gust and no bending, only the light
 - The lawn is page furniture, not a HoverUI effect: it never enters `registry.json`. It imports
   nothing but React, and its loop stops when the last blade is upright
 
@@ -334,7 +336,7 @@ this is serious.
 - [ ] Hero H1 triggers `stagger-text`; each dark word in the pitch performs and links to its tile
 - [ ] Exactly one page-wide pointer listener. The lawn's are on the footer alone
 - [ ] Each letter of HOVER plays on hover, focus and touch, and links to its tile
-- [ ] The lawn is grey, and draws no frames, once the pointer has left it
+- [ ] The lawn draws no frames once the pointer has left it
 - [ ] No React state updates on pointer movement
 - [ ] Tile motion values are read from `lib/registry.ts`, not hardcoded in JSX
 - [ ] Keyboard tab through the whole page shows a visible focus state at every stop

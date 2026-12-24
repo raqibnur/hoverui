@@ -34,7 +34,7 @@ const stageHeight: Record<GroupDensity, string> = {
  * back out on the spring inside the release band. Scale, not inset, so it stays on the
  * compositor (G12); reduced motion keeps the colour and drops the travel (G10).
  */
-export function FocusMarks() {
+function FocusMarks() {
   const corner = "absolute size-3 border-current";
   return (
     <span

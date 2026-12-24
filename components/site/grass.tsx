@@ -3,7 +3,7 @@
 import * as React from "react";
 
 /** How far to either side of the pointer the blades are pushed, in px. */
-const REACH = 150;
+const REACH = 170;
 /** The furthest a blade lies over, in radians. */
 const FLAT = 1.2;
 /** A blade is a spring: slightly under-damped, so it overshoots once on the way back up. */
@@ -14,7 +14,7 @@ const WARM = 14;
 const COOL = 1.5;
 /** One gust crosses the lawn when it is first seen. How long that takes, in seconds. */
 const GUST = 1.7;
-/** Steps between the resting colour and the live one. Blades of a step are drawn as one shape. */
+/** Steps between the resting colour and the lit one. Blades of a step are drawn as one shape. */
 const STEPS = 7;
 
 type Rgb = [number, number, number];
@@ -28,32 +28,11 @@ const ROWS = [
   { height: 0.54, width: 7, gap: 4, give: 0.34 },
 ];
 /** Each row's colours, tip then root. */
-const COLOURS: Record<"light" | "dark", { rest: [Rgb, Rgb][]; live: [Rgb, Rgb][] }> = {
-  light: {
-    rest: [
-      [[199, 204, 193], [160, 166, 153]],
-      [[166, 172, 159], [112, 118, 105]],
-      [[128, 134, 121], [58, 62, 51]],
-    ],
-    live: [
-      [[176, 214, 98], [104, 160, 48]],
-      [[140, 196, 62], [66, 128, 34]],
-      [[108, 176, 48], [34, 84, 24]],
-    ],
-  },
-  dark: {
-    rest: [
-      [[44, 47, 39], [28, 30, 25]],
-      [[60, 64, 54], [32, 35, 29]],
-      [[84, 89, 76], [30, 33, 27]],
-    ],
-    live: [
-      [[96, 140, 50], [40, 72, 26]],
-      [[128, 184, 62], [48, 92, 30]],
-      [[164, 218, 88], [46, 96, 30]],
-    ],
-  },
-};
+const COLOURS: { rest: [Rgb, Rgb]; live: [Rgb, Rgb] }[] = [
+  { rest: [[50, 72, 44], [22, 33, 19]], live: [[150, 202, 78], [48, 88, 28]] },
+  { rest: [[66, 96, 50], [25, 40, 20]], live: [[176, 230, 90], [56, 108, 32]] },
+  { rest: [[88, 124, 56], [20, 34, 15]], live: [[208, 248, 122], [44, 96, 26]] },
+];
 
 type Blade = {
   row: number;
@@ -102,8 +81,8 @@ const mix = (a: Rgb, b: Rgb, t: number) =>
   `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(" ")})`;
 
 /**
- * The lawn at the foot of the page. It parts around the pointer, and is green only where the
- * pointer has just been: grey at rest, like everything else here (docs/DESIGN.md § The footer).
+ * The lawn at the foot of the page. It is dusk there: the grass is a deep green that parts around
+ * the pointer, and is lit where the pointer has just been (docs/DESIGN.md § The footer).
  *
  * It listens to its parent element, so the blades answer while the pointer is on something
  * standing in them, and takes no pointer events itself. Nothing runs while nothing moves: the
@@ -133,14 +112,13 @@ export function Grass({ className = "" }: { className?: string }) {
     let last = 0;
 
     const paint = () => {
-      const dark = document.documentElement.classList.contains("dark");
-      const { rest, live } = COLOURS[dark ? "dark" : "light"];
       paints = ROWS.map((row, r) =>
         Array.from({ length: STEPS }, (_, step) => {
+          const { rest, live } = COLOURS[r];
           const t = step / (STEPS - 1);
           const fill = context.createLinearGradient(0, height * (1 - row.height), 0, height);
-          fill.addColorStop(0, mix(rest[r][0], live[r][0], t));
-          fill.addColorStop(1, mix(rest[r][1], live[r][1], t));
+          fill.addColorStop(0, mix(rest[0], live[0], t));
+          fill.addColorStop(1, mix(rest[1], live[1], t));
           return fill;
         }),
       );
@@ -261,11 +239,6 @@ export function Grass({ className = "" }: { className?: string }) {
 
     const resized = new ResizeObserver(fit);
     resized.observe(canvas);
-    const themed = new MutationObserver(() => {
-      paint();
-      draw();
-    });
-    themed.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -286,7 +259,6 @@ export function Grass({ className = "" }: { className?: string }) {
     return () => {
       cancelAnimationFrame(frame);
       resized.disconnect();
-      themed.disconnect();
       seen.disconnect();
       ground.removeEventListener("pointermove", move);
       ground.removeEventListener("pointerdown", move);
