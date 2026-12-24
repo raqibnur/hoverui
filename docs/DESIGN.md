@@ -298,7 +298,7 @@ which had no address to share or to be found by. In order:
 - The name, the one-line description, and the install command for the visitor's package manager
 - **The stage**, with a reset, and a light/dark switch of its own so an effect can be judged on
   either background. It follows the page until someone flips it
-- On a trial set, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
+- Where they are needed, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
   upgrade), slow motion at a quarter of the speed, and the changed props to copy. Dragging a
   slider plays the effect, since the cursor is busy (`components/effect/demo-pointer.ts`). The
   sliders are `controls` in `lib/registry.ts`, and the build fails if one does not start at the

@@ -371,8 +371,8 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
 3. **A page per effect**: its own link, with the preview, the code and the install command.
    Generated from the registry, never written by hand.
 
-**Sliders on an effect's page**, approved 2026-12-24 as a trial on `tilt-card`, `lens-card` and
-`louvre-image`. A slider sets a number the component already takes as a prop, inside the range
+**Sliders on an effect's page**, approved 2026-12-24. They are optional: an effect gets them when
+it is eligible and needs them. First used on `tilt-card`, `lens-card` and `louvre-image`. A slider sets a number the component already takes as a prop, inside the range
 its Intent allows, and the page gives back the props to copy. No prop is added to an effect to
 give it a slider, and duration and curve are not offered: those are what the motion gate tunes.
 
