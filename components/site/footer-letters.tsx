@@ -202,7 +202,7 @@ export function HoverLetters() {
               {title}
             </p>
             <div className="aspect-[256/378] [container-type:size]">
-              {render({ href: `#${slug}`, "aria-label": `${label}: ${title}` }, small)}
+              {render({ href: `/#${slug}`, "aria-label": `${label}: ${title}` }, small)}
             </div>
           </li>
         );

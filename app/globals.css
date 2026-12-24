@@ -263,45 +263,52 @@
       scroll-behavior: auto;
     }
   }
-  /* The effect sheet is a modal <dialog>; the page behind it must not scroll under it. */
-  html:has(dialog[open]) {
-    overflow: hidden;
-  }
 }
 
 /*
- * The effect sheet (components/gallery/effect-sheet.tsx). Opens on the out-curve inside the
- * enter band; the backdrop fades with it. @starting-style gives the open state a "from"
- * value without a JS frame. Closing is instant on purpose: the visitor has already decided
- * to leave, and a release animation would hold the page they are returning to.
+ * The sliders on an effect's page (components/effect/stage.tsx). A native range input, drawn as
+ * a hairline and a dot: every browser's own is a different size and colour.
  */
-.effect-sheet {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition:
-    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+.effect-slider {
+  appearance: none;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat;
+  color: var(--ink);
+  cursor: grab;
+  outline: none;
+  touch-action: pan-y;
+  transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.effect-sheet::backdrop {
-  background: color-mix(in oklch, var(--paper) 72%, transparent);
-  backdrop-filter: blur(6px);
+.effect-slider:active {
+  cursor: grabbing;
 }
-@starting-style {
-  .effect-sheet[open] {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
-  }
+.effect-slider:hover,
+.effect-slider:active,
+.effect-slider:focus-visible {
+  color: var(--charge);
 }
-@media (prefers-reduced-motion: reduce) {
-  .effect-sheet {
-    transition: opacity 160ms linear;
-    transform: none;
-  }
-  @starting-style {
-    .effect-sheet[open] {
-      transform: none;
-    }
-  }
+.effect-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.effect-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.effect-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--charge);
+}
+.effect-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px var(--charge);
 }
 
 /*

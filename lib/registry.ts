@@ -44,6 +44,21 @@ export type EffectMotion = {
  */
 export type EffectTouch = "press" | "slide" | "scroll" | "rest";
 
+/**
+ * A number the effect already takes as a prop, offered as a slider on its page. The range stays
+ * inside what SCOPE.md allows the effect to be, so no setting on the site breaks its Intent.
+ * `value` is the component's own default; the effect's page fails to build if they differ.
+ */
+export type EffectControl = {
+  prop: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  unit?: string;
+};
+
 export type Effect = {
   slug: string;
   title: string;
@@ -51,6 +66,7 @@ export type Effect = {
   touch: EffectTouch;
   /** One line, written for someone scanning the gallery. No marketing adjectives. */
   description: string;
+  controls?: EffectControl[];
   motion: EffectMotion;
 };
 
@@ -156,6 +172,10 @@ export const effects: Effect[] = [
     touch: "slide",
     description:
       "Turns up to eight degrees toward the cursor, with a sheen that travels against the turn.",
+    controls: [
+      { prop: "maxTilt", label: "Tilt", min: 2, max: 8, step: 0.5, value: 8, unit: "°" },
+      { prop: "perspective", label: "Viewing distance", min: 600, max: 1800, step: 50, value: 900, unit: "px" },
+    ],
     motion: {
       // Both are written by setMotion() onto the panel and the sheen: 120ms while the
       // pointer is tracking, 420ms with the spring on leave. The curve named here is the
@@ -203,6 +223,9 @@ export const effects: Effect[] = [
     touch: "slide",
     description:
       "A soft lens shows a second image through the first, follows the cursor, and drifts home on leave.",
+    controls: [
+      { prop: "radius", label: "Lens size", min: 50, max: 150, step: 2, value: 92, unit: "px" },
+    ],
     motion: {
       // Tracking sits at the top of its band because the lag is what makes it read as glass.
       // The release is the lens closing and going home on the spring.
@@ -544,6 +567,9 @@ export const effects: Effect[] = [
     touch: "scroll",
     description:
       "The picture is cut into slats that turn over one after another, with a second picture on the back.",
+    controls: [
+      { prop: "slats", label: "Slats", min: 3, max: 14, step: 1, value: 7 },
+    ],
     motion: {
       stagger: "30ms",
       release: "420ms",
@@ -669,12 +695,14 @@ export const motionSummary = ({ track, stagger, lead, arrival, release }: Effect
     .filter(Boolean)
     .join(" · ");
 
+export const SITE_URL = "https://hoverui.com";
+
 export const installCommand = (slug: string) =>
-  `npx shadcn@latest add https://hoverui.com/r/${slug}.json`;
+  `npx shadcn@latest add ${registryUrl(slug)}`;
 
-export const registryUrl = (slug: string) => `https://hoverui.com/r/${slug}.json`;
+export const registryUrl = (slug: string) => `${SITE_URL}/r/${slug}.json`;
 
-/** The package managers the install tab offers, in the order shadcn's own docs list them. */
+/** The package managers the effect page offers, in the order shadcn's own docs list them. */
 export const packageManagers = ["pnpm", "npm", "yarn", "bun"] as const;
 export type PackageManager = (typeof packageManagers)[number];
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { SITE_URL } from "@/lib/registry";
 import "./globals.css";
 
 // Body / UI. Falls back to Inter Tight per docs/DESIGN.md if Geist is unavailable.
@@ -31,12 +32,12 @@ export const metadata: Metadata = {
    * it Next emits a relative og:image, which every crawler drops — the card renders blank
    * and the failure is invisible from inside the app, because the page itself looks fine.
    */
-  metadataBase: new URL("https://hoverui.com"),
+  metadataBase: new URL(SITE_URL),
   title: "HoverUI — hover effects for React and Tailwind",
   description: DESCRIPTION,
   openGraph: {
     type: "website",
-    url: "https://hoverui.com",
+    url: SITE_URL,
     siteName: "HoverUI",
     title: "HoverUI — hover effects for React and Tailwind",
     description: DESCRIPTION,

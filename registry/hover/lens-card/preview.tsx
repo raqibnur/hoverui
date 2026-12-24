@@ -39,10 +39,11 @@ function House({ built }: { built?: boolean }) {
   );
 }
 
-export default function Preview() {
+export default function Preview(settings: { radius?: number }) {
   return (
     <figure className="w-full max-w-[400px]">
       <LensCard
+        {...settings}
         as="a"
         href="#lens-card"
         aria-label="Hill House: the elevation drawing, with the finished house under the lens"

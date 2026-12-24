@@ -86,7 +86,7 @@ Two edits:
 `lib/registry.ts` — append the metadata entry, including `touch`, which the gallery filters on.
 `components/gallery/previews.tsx` — map the slug to a lazy import of its `Preview`.
 
-Nothing else. The code tab reads the registry item that `npm run registry:build` writes.
+Nothing else. The code on an effect's page reads the registry item that `npm run registry:build` writes.
 
 ## 6. Verify from outside
 

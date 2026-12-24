@@ -22,11 +22,11 @@ const stub: [string, string][] = [
   ["Gate", "B"],
 ];
 
-export default function Preview() {
+export default function Preview(settings: { maxTilt?: number; perspective?: number }) {
   // TiltCard deliberately does not wrap its children, so the layout classes here apply to
   // them directly — see the note above `children` in tilt-card.tsx.
   return (
-    <TiltCard className="flex w-full max-w-[400px] flex-col rounded-xl border border-[var(--rule)] bg-[var(--surface)]">
+    <TiltCard {...settings} className="flex w-full max-w-[400px] flex-col rounded-xl border border-[var(--rule)] bg-[var(--surface)]">
       <div className="px-5 pb-5 pt-5">
         <div className="flex items-baseline justify-between font-mono text-[10px] uppercase tracking-widest text-[var(--mid)]">
           <span>Admit one</span>
