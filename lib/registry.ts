@@ -530,6 +530,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "exploded-card",
+    title: "Exploded Card",
+    group: "card",
+    description:
+      "The parts lift apart along one axis, like an assembly drawing, and click back together.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

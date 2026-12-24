@@ -659,6 +659,23 @@
       "categories": [
         "button"
       ]
+    },
+    {
+      "name": "exploded-card",
+      "type": "registry:component",
+      "title": "Exploded Card",
+      "description": "A card with a drawing of an object whose parts lift apart, like an assembly drawing. layers takes three to five parts from the top down, each with a square face drawn flat, a className for its solid background and radius, and an edge colour for its sides. size, thickness and lift are in px; the drawing is 1.42 times as wide as size and keeps the room it needs when open, so nothing around it moves. The drawing is hidden from screen readers, so say what matters in the children. On touch it opens and shuts once, the first time it is on screen. Under reduced motion it is open or shut with nothing in between, and nothing plays by itself.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/exploded-card/exploded-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/exploded-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }
