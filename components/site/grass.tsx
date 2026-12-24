@@ -28,11 +28,19 @@ const ROWS = [
   { height: 0.54, width: 7, gap: 4, give: 0.34 },
 ];
 /** Each row's colours, tip then root. */
-const COLOURS: { rest: [Rgb, Rgb]; live: [Rgb, Rgb] }[] = [
-  { rest: [[50, 72, 44], [22, 33, 19]], live: [[150, 202, 78], [48, 88, 28]] },
-  { rest: [[66, 96, 50], [25, 40, 20]], live: [[176, 230, 90], [56, 108, 32]] },
-  { rest: [[88, 124, 56], [20, 34, 15]], live: [[208, 248, 122], [44, 96, 26]] },
-];
+type Row = { rest: [Rgb, Rgb]; live: [Rgb, Rgb] };
+const COLOURS: Record<"light" | "dark", Row[]> = {
+  light: [
+    { rest: [[158, 190, 124], [112, 150, 82]], live: [[196, 236, 112], [126, 188, 62]] },
+    { rest: [[116, 160, 78], [66, 112, 46]], live: [[156, 220, 72], [82, 156, 38]] },
+    { rest: [[84, 134, 52], [36, 78, 28]], live: [[122, 200, 52], [46, 116, 26]] },
+  ],
+  dark: [
+    { rest: [[50, 72, 44], [22, 33, 19]], live: [[150, 202, 78], [48, 88, 28]] },
+    { rest: [[66, 96, 50], [25, 40, 20]], live: [[176, 230, 90], [56, 108, 32]] },
+    { rest: [[88, 124, 56], [20, 34, 15]], live: [[208, 248, 122], [44, 96, 26]] },
+  ],
+};
 
 type Blade = {
   row: number;
@@ -81,8 +89,8 @@ const mix = (a: Rgb, b: Rgb, t: number) =>
   `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(" ")})`;
 
 /**
- * The lawn at the foot of the page. It is dusk there: the grass is a deep green that parts around
- * the pointer, and is lit where the pointer has just been (docs/DESIGN.md § The footer).
+ * The lawn at the foot of the page. The grass parts around the pointer, and is a brighter
+ * green where the pointer has just been (docs/DESIGN.md § The footer).
  *
  * It listens to its parent element, so the blades answer while the pointer is on something
  * standing in them, and takes no pointer events itself. Nothing runs while nothing moves: the
@@ -112,9 +120,10 @@ export function Grass({ className = "" }: { className?: string }) {
     let last = 0;
 
     const paint = () => {
+      const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
       paints = ROWS.map((row, r) =>
         Array.from({ length: STEPS }, (_, step) => {
-          const { rest, live } = COLOURS[r];
+          const { rest, live } = COLOURS[theme][r];
           const t = step / (STEPS - 1);
           const fill = context.createLinearGradient(0, height * (1 - row.height), 0, height);
           fill.addColorStop(0, mix(rest[0], live[0], t));
@@ -239,6 +248,11 @@ export function Grass({ className = "" }: { className?: string }) {
 
     const resized = new ResizeObserver(fit);
     resized.observe(canvas);
+    const themed = new MutationObserver(() => {
+      paint();
+      draw();
+    });
+    themed.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -259,6 +273,7 @@ export function Grass({ className = "" }: { className?: string }) {
     return () => {
       cancelAnimationFrame(frame);
       resized.disconnect();
+      themed.disconnect();
       seen.disconnect();
       ground.removeEventListener("pointermove", move);
       ground.removeEventListener("pointerdown", move);

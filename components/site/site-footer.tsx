@@ -10,11 +10,13 @@ const links = [
 ];
 
 /**
- * The end of the page, and a place of its own: a lawn at dusk, edge to edge, with the word HOVER
- * standing in it (docs/DESIGN.md § The footer). No bezel, no panels and not the gallery's
+ * The end of the page, and a place of its own: a lawn, edge to edge, with the word HOVER standing
+ * in it (docs/DESIGN.md § The footer). No bezel, no panels and not the gallery's
  * measure, so it does not read as one more tile.
  *
- * `dark` is on the footer itself, which gives everything in it the dark tokens in either theme.
+ * It stands on the page's own ground, in either theme. The ground fades in at the top, so the
+ * charge field behind the gallery runs out softly instead of being cut off. It has to be solid
+ * by the time it reaches the letters, because their sheets are the same colour.
  *
  * Every letter is a different shipped effect that links back up to its tile. The grass is
  * positioned against the footer and listens to it, so it answers while the pointer is on a
@@ -22,7 +24,7 @@ const links = [
  */
 export function SiteFooter() {
   return (
-    <footer className="dark relative overflow-hidden border-t border-[var(--rule)] bg-[var(--paper)] text-[var(--ink)] [touch-action:pan-y_pinch-zoom]">
+    <footer className="relative overflow-hidden bg-[linear-gradient(transparent,var(--paper)_9rem)] text-[var(--ink)] [touch-action:pan-y_pinch-zoom]">
       <div className="mx-auto w-full max-w-[1600px] px-4 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-20">
         {/* 1.72% is how far the H stands in from the edge of its sheet, so the text starts with it. */}
         <div className="mb-14 grid gap-8 px-[1.72%] sm:mb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
@@ -54,6 +56,12 @@ export function SiteFooter() {
         <HoverLetters />
       </div>
 
+      {/* A little green in the air over the lawn. In front of the letters, so it tints their
+          sheets and the ground alike. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-44 bg-[linear-gradient(transparent,rgb(132_186_74/0.2))] sm:h-[clamp(14rem,27vw,25rem)] dark:bg-[linear-gradient(transparent,rgb(92_138_58/0.12))]"
+      />
       <Grass className="absolute inset-x-0 bottom-0 z-20 h-28 sm:h-[clamp(9rem,17vw,16rem)]" />
     </footer>
   );

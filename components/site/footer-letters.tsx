@@ -143,7 +143,7 @@ const letters: {
         as="a"
         {...link}
         slats={5}
-        gapClassName="bg-black"
+        gapClassName="bg-[var(--rule)]"
         className={sheet}
         front={<Glyph letter="E" sheet="var(--paper)" />}
         back={<Glyph letter="E" sheet="var(--brand)" ink="var(--on-brand)" />}
