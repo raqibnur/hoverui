@@ -77,6 +77,7 @@ Swap the slug to install any of them.
 | [`slide-marquee-link`](registry/hover/slide-marquee-link) | One continuous strip moving past a window, pixel-exact. |
 | [`peek-link`](registry/hover/peek-link) | An image rides beside the cursor, leaning with its speed. |
 | [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
+| [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |
 
 #### Lists
 
@@ -87,12 +88,15 @@ Swap the slug to install any of them.
 | [`sibling-recede`](registry/hover/sibling-recede) | The item you point at stays put; the rest step back by distance. |
 | [`dock-swell`](registry/hover/dock-swell) | A swell follows the cursor along a row that never changes width. |
 | [`plucked-list`](registry/hover/plucked-list) | The lines between rows are strings: cross one and it bends, slips off and rings. |
+| [`avatar-part`](registry/hover/avatar-part) | Overlapping faces step aside so the one you point at shows whole. |
+| [`file-drawer`](registry/hover/file-drawer) | The file you point at comes up, and those in front tip forward. |
 
 #### Numbers
 
 | Slug | What it does |
 |---|---|
 | [`tumbler-price`](registry/hover/tumbler-price) | Each digit rolls the shortest way round to the new price, units first. |
+| [`gauge-stat`](registry/hover/gauge-stat) | A needle swings from its peg, runs past the value and settles on it. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.
@@ -140,6 +144,7 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | v2 batch 2: four more, three of them lists |
 | ✅ | v2 batch 3: four more, and the Images group |
 | ✅ | v2 batch 4: four more, and the Numbers group |
+| ✅ | v2 batch 5: four more |
 | ⬜ | Choose the next batch from the candidates in [`SCOPE.md`](SCOPE.md#candidates) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 

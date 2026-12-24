@@ -427,6 +427,52 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "gauge-stat",
+    title: "Gauge Stat",
+    group: "number",
+    description:
+      "The needle leaves its peg, runs past the value and comes back to it.",
+    motion: {
+      // The way out is the spring. Going back has none, because the peg stops the needle.
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "avatar-part",
+    title: "Avatar Part",
+    group: "list",
+    description:
+      "Overlapping faces step aside so the one you point at shows whole, and it never moves.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "file-drawer",
+    title: "File Drawer",
+    group: "list",
+    description:
+      "The file you point at comes up, and the ones in front tip forward to let you see it.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "echo-text",
+    title: "Echo Text",
+    group: "text",
+    description:
+      "Outlines of the word trail out behind it, always on the far side from the cursor.",
+    motion: {
+      track: "110-140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

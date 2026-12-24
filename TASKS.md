@@ -141,4 +141,12 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `cut-word`
   - [x] `tumbler-price`
 - [ ] Batch 4 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 4 deployed
+- [x] Batch 4 deployed
+- [x] Choose batch 5
+- [x] Build batch 5, one commit each, with touch from the start
+  - [x] `gauge-stat`
+  - [x] `avatar-part`
+  - [x] `file-drawer`
+  - [x] `echo-text`
+- [ ] Batch 5 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 5 deployed

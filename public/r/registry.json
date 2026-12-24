@@ -506,6 +506,74 @@
       "categories": [
         "number"
       ]
+    },
+    {
+      "name": "gauge-stat",
+      "type": "registry:component",
+      "title": "Gauge Stat",
+      "description": "A dial whose needle swings from its peg to a value, runs a little past it and settles. Pass value, and min and max if the scale is not 0 to 100. The figure goes in children, in words: it sits in the open part of the dial and is all a screen reader gets, so say what is being measured as well. A mark on the scale always shows the value. className sets the width, needleClassName the colour of the needle and the mark, and the scale takes the text colour. Put it inside a link or button and it answers that control's hover and focus. On touch the needle rests at the value and swings there once, the first time it is scrolled to. Under reduced motion it rests at the value and the scale darkens.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/gauge-stat/gauge-stat.tsx",
+          "type": "registry:component",
+          "target": "components/hover/gauge-stat.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
+    },
+    {
+      "name": "avatar-part",
+      "type": "registry:component",
+      "title": "Avatar Part",
+      "description": "A row of overlapping faces that step aside so the one under the cursor shows whole, without moving itself. The direct children are the faces. Overlap them with a negative margin, each covering the one before it, keep them on one row, and leave room at each end for the row to widen by the overlap. Name each face for screen readers, with alt text or an aria-label. A face's transform and transition are written inline while it runs, so put its own effects on an element inside. On touch the faces part under a press and hand over as a finger slides; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the chosen face comes to the front.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/avatar-part/avatar-part.tsx",
+          "type": "registry:component",
+          "target": "components/hover/avatar-part.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
+    },
+    {
+      "name": "file-drawer",
+      "type": "registry:component",
+      "title": "File Drawer",
+      "description": "A stack of files where the one under the cursor comes up and those in front tip forward. The direct children are the files, from the back to the front. Overlap them with a negative margin so each shows a strip at its top, and leave room above the first for it to come up. rise and tip set how far. A file's transform, transition and filter are written inline while it runs, so put its own effects on an element inside. On touch a press brings one up; running a finger down the tabs scrolls the page. Under reduced motion nothing moves and the other files darken.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/file-drawer/file-drawer.tsx",
+          "type": "registry:component",
+          "target": "components/hover/file-drawer.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
+    },
+    {
+      "name": "echo-text",
+      "type": "registry:component",
+      "title": "Echo Text",
+      "description": "A word with outlined copies stacked behind it that trail out on the far side from the cursor. Pass one short word or phrase, on one line, in large type. The outlines are filled with the colour of whatever is behind the word, so set paper to match it: the default is the page's own Canvas colour. They reach out of the line without shifting anything around it, so leave about a third of the type size free on every side. Put it inside a link or button and it answers that control's hover, focus and press. On touch the echoes come out under a press and follow a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Give the link or button the same touch-action (pan-y pinch-zoom, or auto) so a finger on its padding works too. Under reduced motion they fade in without moving.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/echo-text/echo-text.tsx",
+          "type": "registry:component",
+          "target": "components/hover/echo-text.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }
