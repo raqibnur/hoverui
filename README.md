@@ -47,6 +47,7 @@ Swap the slug to install any of them.
 | [`relay-arrow-button`](registry/hover/relay-arrow-button) | The arrow leaves through one corner; a beat later its twin arrives from the opposite one. |
 | [`door-button`](registry/hover/door-button) | The label slides apart like two doors, with a second label standing behind. |
 | [`peel-button`](registry/hover/peel-button) | The corner nearest the cursor peels back like a sticker. |
+| [`trade-places-button`](registry/hover/trade-places-button) | The icon and the label swap sides, the icon passing in front. |
 
 #### Cards
 
@@ -61,6 +62,7 @@ Swap the slug to install any of them.
 | [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
 | [`sundial-card`](registry/hover/sundial-card) | The cursor is the sun: only the shadows move, each from its own foot. |
 | [`hinge-card`](registry/hover/hinge-card) | The cover swings open a little from the side you came in by. |
+| [`exploded-card`](registry/hover/exploded-card) | The parts lift apart like an assembly drawing. |
 
 #### Images
 
@@ -69,6 +71,7 @@ Swap the slug to install any of them.
 | [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
 | [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
 | [`louvre-image`](registry/hover/louvre-image) | Slats turn over one after another to show a second picture. |
+| [`crop-image`](registry/hover/crop-image) | The frame closes in on one detail while the picture holds still. |
 
 #### Text and links
 
@@ -82,6 +85,7 @@ Swap the slug to install any of them.
 | [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
 | [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |
 | [`sag-text`](registry/hover/sag-text) | The word sags like a string where the cursor leans on it. |
+| [`bracket-link`](registry/hover/bracket-link) | Brackets open from the middle of the word and clasp its ends. |
 
 #### Lists
 
@@ -150,6 +154,7 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | v2 batch 4: four more, and the Numbers group |
 | ✅ | v2 batch 5: four more |
 | ✅ | v2 batch 6: four more |
+| ✅ | v2 batch 7: four more |
 | ⬜ | Choose the next batch from the candidates in [`SCOPE.md`](SCOPE.md#candidates) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 

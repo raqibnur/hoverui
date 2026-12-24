@@ -519,6 +519,50 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "trade-places-button",
+    title: "Trade Places Button",
+    group: "button",
+    description:
+      "The icon and the label swap sides, the icon passing in front.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "exploded-card",
+    title: "Exploded Card",
+    group: "card",
+    description:
+      "The parts lift apart along one axis, like an assembly drawing, and click back together.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "crop-image",
+    title: "Crop Image",
+    group: "image",
+    description:
+      "The frame closes in on one detail while the picture holds still.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "bracket-link",
+    title: "Bracket Link",
+    group: "text",
+    description:
+      "Brackets open from the middle of the word, colour it as they pass, and clasp its ends.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**

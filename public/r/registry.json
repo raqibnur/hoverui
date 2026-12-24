@@ -642,6 +642,74 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "trade-places-button",
+      "type": "registry:component",
+      "title": "Trade Places Button",
+      "description": "A button whose icon and label swap sides: the icon comes round the front and the label goes behind it. The button keeps its width. Pass the icon in icon and its disc in iconClassName, which needs a size and a solid background, because the disc covers the label on its way past. The icon grows at the front, by about an eighth with a label of two short words and more with a longer one, so keep the label short and do not clip the button. On touch a press swaps them and lets them back. Under reduced motion nothing moves and the icon dims instead.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/trade-places-button/trade-places-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/trade-places-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "exploded-card",
+      "type": "registry:component",
+      "title": "Exploded Card",
+      "description": "A card with a drawing of an object whose parts lift apart, like an assembly drawing. layers takes three to five parts from the top down, each with a square face drawn flat, a className for its solid background and radius, and an edge colour for its sides. size, thickness and lift are in px; the drawing is 1.42 times as wide as size and keeps the room it needs when open, so nothing around it moves. The drawing is hidden from screen readers, so say what matters in the children. On touch it opens and shuts once, the first time it is on screen. Under reduced motion it is open or shut with nothing in between, and nothing plays by itself.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/exploded-card/exploded-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/exploded-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "crop-image",
+      "type": "registry:component",
+      "title": "Crop Image",
+      "description": "A picture whose frame closes in on one detail while the picture itself holds still, with corner marks. picture takes one img or svg, and it is rendered twice, so give an inline svg no ids. detail is the part to keep, as x, y, width and height in percent. children is what shows in the space around the detail once it is uncovered: keep it clear of the detail, and put no links or buttons in it. On touch it shows once for about two seconds, and under reduced motion on touch not at all, so say anything that matters outside the picture too. Give the component a size, such as an aspect ratio. On touch it closes in and opens again once, the first time it is on screen. Under reduced motion the rest of the picture fades instead, and nothing plays by itself.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/crop-image/crop-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/crop-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "name": "bracket-link",
+      "type": "registry:component",
+      "title": "Bracket Link",
+      "description": "A word with brackets that open from its middle, colour it as they pass and clasp its ends. Pass one word or short phrase; it stays on one line. activeClassName is the text colour for the brackets and the word between them. The brackets sit outside the word without moving anything, so leave about half the type size free on either side, and a little more for a phrase. Put it inside a link or button and it answers that control's hover, focus and press. At rest it is plain text, so make sure it reads as a link where you use it. On touch a press plays it. Under reduced motion the brackets fade in at the ends.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/bracket-link/bracket-link.tsx",
+          "type": "registry:component",
+          "target": "components/hover/bracket-link.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }

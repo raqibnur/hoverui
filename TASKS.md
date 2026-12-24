@@ -157,4 +157,12 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `louvre-image`
   - [x] `sag-text`
 - [ ] Batch 6 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 6 deployed
+- [x] Batch 6 deployed
+- [x] Choose batch 7
+- [x] Build batch 7, one commit each, with touch from the start
+  - [x] `trade-places-button`
+  - [x] `exploded-card`
+  - [x] `crop-image`
+  - [x] `bracket-link`
+- [ ] Batch 7 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 7 deployed

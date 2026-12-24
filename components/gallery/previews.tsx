@@ -36,6 +36,10 @@ import PeelButtonPreview from "@/registry/hover/peel-button/preview";
 import HingeCardPreview from "@/registry/hover/hinge-card/preview";
 import LouvreImagePreview from "@/registry/hover/louvre-image/preview";
 import SagTextPreview from "@/registry/hover/sag-text/preview";
+import TradePlacesButtonPreview from "@/registry/hover/trade-places-button/preview";
+import ExplodedCardPreview from "@/registry/hover/exploded-card/preview";
+import CropImagePreview from "@/registry/hover/crop-image/preview";
+import BracketLinkPreview from "@/registry/hover/bracket-link/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -79,4 +83,8 @@ export const previews: Record<string, ComponentType> = {
   "hinge-card": HingeCardPreview,
   "louvre-image": LouvreImagePreview,
   "sag-text": SagTextPreview,
+  "trade-places-button": TradePlacesButtonPreview,
+  "exploded-card": ExplodedCardPreview,
+  "crop-image": CropImagePreview,
+  "bracket-link": BracketLinkPreview,
 };
