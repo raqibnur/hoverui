@@ -642,6 +642,23 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "trade-places-button",
+      "type": "registry:component",
+      "title": "Trade Places Button",
+      "description": "A button whose icon and label swap sides: the icon comes round the front and the label goes behind it. The button keeps its width. Pass the icon in icon and its disc in iconClassName, which needs a size and a solid background, because the disc covers the label on its way past. The icon grows at the front, by about an eighth with a label of two short words and more with a longer one, so keep the label short and do not clip the button. On touch a press swaps them and lets them back. Under reduced motion nothing moves and the icon dims instead.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/trade-places-button/trade-places-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/trade-places-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
     }
   ]
 }

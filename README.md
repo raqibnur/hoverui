@@ -47,6 +47,7 @@ Swap the slug to install any of them.
 | [`relay-arrow-button`](registry/hover/relay-arrow-button) | The arrow leaves through one corner; a beat later its twin arrives from the opposite one. |
 | [`door-button`](registry/hover/door-button) | The label slides apart like two doors, with a second label standing behind. |
 | [`peel-button`](registry/hover/peel-button) | The corner nearest the cursor peels back like a sticker. |
+| [`trade-places-button`](registry/hover/trade-places-button) | The icon and the label swap sides, the icon passing in front. |
 
 #### Cards
 
@@ -150,6 +151,7 @@ If you find one that misses this, that is a bug and it is the highest-priority k
 | ✅ | v2 batch 4: four more, and the Numbers group |
 | ✅ | v2 batch 5: four more |
 | ✅ | v2 batch 6: four more |
+| ✅ | v2 batch 7: four more |
 | ⬜ | Choose the next batch from the candidates in [`SCOPE.md`](SCOPE.md#candidates) |
 | ⬜ | The 30-second demo video, then launch ([`docs/LAUNCH.md`](docs/LAUNCH.md)) |
 

@@ -36,6 +36,7 @@ import PeelButtonPreview from "@/registry/hover/peel-button/preview";
 import HingeCardPreview from "@/registry/hover/hinge-card/preview";
 import LouvreImagePreview from "@/registry/hover/louvre-image/preview";
 import SagTextPreview from "@/registry/hover/sag-text/preview";
+import TradePlacesButtonPreview from "@/registry/hover/trade-places-button/preview";
 
 /**
  * slug -> preview component. Add one line per effect.
@@ -79,4 +80,5 @@ export const previews: Record<string, ComponentType> = {
   "hinge-card": HingeCardPreview,
   "louvre-image": LouvreImagePreview,
   "sag-text": SagTextPreview,
+  "trade-places-button": TradePlacesButtonPreview,
 };

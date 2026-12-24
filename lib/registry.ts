@@ -519,6 +519,17 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "trade-places-button",
+    title: "Trade Places Button",
+    group: "button",
+    description:
+      "The icon and the label swap sides, the icon passing in front.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
