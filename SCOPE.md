@@ -369,6 +369,7 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
 2. **Search and filters** in the gallery: by name, by group, and by how an effect plays on
    touch. Client-side over `lib/registry.ts`, with no search service and no dependency.
 3. **A page per effect**: its own link, with the preview, the code and the install command.
+   Generated from the registry, never written by hand.
 
 ## Definition of done for v1
 

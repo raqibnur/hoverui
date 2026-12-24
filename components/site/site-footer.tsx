@@ -1,11 +1,10 @@
 import { HoverLetters } from "@/components/site/footer-letters";
 import { Grass } from "@/components/site/grass";
-import { effects } from "@/lib/registry";
 import { DrawUnderline } from "@/registry/hover/draw-underline/draw-underline";
 
 const links = [
   { label: "GitHub", href: "https://github.com/raqibnur/hoverui" },
-  { label: "All effects", href: "#gallery" },
+  { label: "All effects", href: "/#gallery" },
   { label: "Back to top", href: "#top" },
 ];
 
@@ -18,11 +17,11 @@ const links = [
  * charge field behind the gallery runs out softly instead of being cut off. It has to be solid
  * by the time it reaches the letters, because their sheets are the same colour.
  *
- * Every letter is a different shipped effect that links back up to its tile. The grass is
+ * Every letter is a different shipped effect that links to its tile. The grass is
  * positioned against the footer and listens to it, so it answers while the pointer is on a
  * letter as well as between them. `pan-y` leaves vertical swipes to the page.
  */
-export function SiteFooter() {
+export function SiteFooter({ opening }: { opening: string }) {
   return (
     <footer className="relative overflow-hidden bg-[linear-gradient(transparent,var(--paper)_9rem)] text-[var(--ink)] [touch-action:pan-y_pinch-zoom]">
       <div className="mx-auto w-full max-w-[1600px] px-4 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-20">
@@ -30,7 +29,7 @@ export function SiteFooter() {
         <div className="mb-14 grid gap-8 px-[1.72%] sm:mb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <h2 className="font-display text-[clamp(1.5rem,7.9vw,3rem)] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-[clamp(3rem,5vw,4.5rem)]">
-              That was all {effects.length}.
+              {opening}
               <br />
               Now touch some grass.
             </h2>

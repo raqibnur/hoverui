@@ -52,12 +52,13 @@ registry/hover/<slug>/preview.tsx    gallery tile only, NEVER in the registry it
 lib/registry.ts                      metadata index the gallery maps over
 components/gallery/previews.tsx      slug -> lazily loaded Preview component map
 registry.json                        catalog; `shadcn build` -> public/r/*.json
-app/                                 landing + gallery (single page)
+app/page.tsx                         landing + gallery
+app/effects/[slug]/                  a page per effect, generated from the two above
 ```
 
 **The gallery imports from `registry/hover/*` directly.** Never paste effect code into a
 page or an MDX block. Preview and shipped code are the same file on disk, or they drift
-and you ship broken snippets by week two. The code tab reads the
+and you ship broken snippets by week two. The code on an effect's page reads the
 built registry item, `/r/<slug>.json` — it is never hand-maintained.
 
 ## Docs in this repo

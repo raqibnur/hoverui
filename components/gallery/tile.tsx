@@ -3,7 +3,6 @@
 import * as React from "react";
 
 import { CopyButton } from "@/components/gallery/copy-button";
-import { EffectSheet } from "@/components/gallery/effect-sheet";
 import { EffectPreview, useLoadNear } from "@/components/gallery/previews";
 import {
   type Effect,
@@ -65,7 +64,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  *      a stranded hover on touch.
  *   2. Footer — the name, the motion readout (always legible; the gate is the product's
  *      differentiator), the install command copy (persistent, no hover reveal), and the
- *      arrow that opens the full sheet: preview, source, install, motion.
+ *      arrow. The strip is a link to the effect's own page (app/effects/[slug]).
  *
  * Colour stays off at rest. Under the pointer the bezel's nearest edge, the focus marks,
  * the readout and the arrow warm to --charge, and nothing else does (docs/DESIGN.md
@@ -73,11 +72,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export const GalleryTile = React.memo(function GalleryTile({
   effect,
-  groupLabel,
   density,
 }: {
   effect: Effect;
-  groupLabel: string;
   density: GroupDensity;
 }) {
   const tile = React.useRef<HTMLElement>(null);
@@ -116,7 +113,16 @@ export const GalleryTile = React.memo(function GalleryTile({
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-[15px] font-medium tracking-[-0.01em] text-[var(--ink)]">
-            {effect.title}
+            {/*
+             * Stretched over the whole strip with an ::after, so the name, the readout and the
+             * arrow are one target. The copy button sits above the stretch and stays its own.
+             */}
+            <a
+              href={`/effects/${effect.slug}`}
+              className="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:text-[var(--charge)] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--charge)]"
+            >
+              {effect.title}
+            </a>
           </h3>
           <p className="mt-0.5 truncate font-mono text-[11px] tabular-nums text-[var(--mid)] [transition:color_300ms_cubic-bezier(0.23,1,0.32,1)] group-hover/tile:text-[var(--charge)]">
             {motionSummary(effect.motion)}
@@ -127,7 +133,19 @@ export const GalleryTile = React.memo(function GalleryTile({
           label={`install command for ${effect.slug}`}
           className="relative z-10 size-8 rounded-full"
         />
-        <EffectSheet effect={effect} groupLabel={groupLabel} />
+        {/* Its hover transform lifts it above the stretched link, so it must not take the click. */}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+          className="pointer-events-none mx-[7px] size-[18px] shrink-0 text-[var(--mid)] [transition:color_200ms_cubic-bezier(0.23,1,0.32,1),transform_200ms_cubic-bezier(0.23,1,0.32,1)] group-hover/tile:text-[var(--charge)] group-hover/tile:[transform:translate(2px,-2px)] motion-reduce:transform-none!"
+        >
+          <path d="M7 17 17 7M8.5 7H17v8.5" />
+        </svg>
       </div>
     </article>
   );

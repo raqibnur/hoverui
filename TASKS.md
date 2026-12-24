@@ -172,6 +172,7 @@ Candidates and approval rules are in `SCOPE.md`.
 - [x] Allow search and per-effect pages in `SCOPE.md`
 - [x] Load each preview's script only as its tile comes near
 - [x] Search, and filters by group and by touch
-- [ ] A page per effect
+- [x] A page per effect
 - [ ] Search and lazy loading on a real phone
-- [ ] Site upgrade deployed
+- [x] Lighter loading, search, hero and footer deployed (2026-12-24)
+- [ ] Effect pages deployed

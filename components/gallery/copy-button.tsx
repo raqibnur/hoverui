@@ -3,7 +3,7 @@
 import * as React from "react";
 
 /**
- * One copy control, used by the tile footer and every panel of the effect sheet. It confirms
+ * One copy control, used by the tile footer and the effect page. It confirms
  * in place — the glyph becomes a tick and the accessible name says so — rather than raising a
  * toast somewhere else on the screen.
  */

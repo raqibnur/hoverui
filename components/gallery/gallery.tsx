@@ -38,6 +38,19 @@ function matches(effect: Effect, { query, group, touch }: Filters) {
     .every((word) => text.includes(word));
 }
 
+const SAVED = "hoverui-filters";
+
+/** What Back should bring the gallery back to, or null when the visitor arrived any other way. */
+function savedView(): { filters: Filters; y: number } | null {
+  const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (entry?.type !== "back_forward") return null;
+  try {
+    return JSON.parse(sessionStorage.getItem(SAVED) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
 /**
  * One section per group, driven entirely by lib/registry.ts — sections fill in as
  * effects ship and the page never fabricates a tile. The same `groups` array feeds the nav in
@@ -52,12 +65,38 @@ export function Gallery() {
   const filtering = filters.query.trim() !== "" || filters.group !== null || filters.touch !== null;
   const found = effects.filter((effect) => matches(effect, filters));
 
+  // Leaving for an effect's page and pressing Back should land on the same filtered list. The
+  // browser usually keeps the whole page in memory; this covers the times it does not.
+  const restoredY = React.useRef<number | null>(null);
+  React.useEffect(() => {
+    const view = savedView();
+    if (!view) return;
+    restoredY.current = view.y;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the server cannot know this
+    setFilters({ ...noFilters, ...view.filters });
+  }, []);
+  React.useLayoutEffect(() => {
+    // The browser restored its scroll against the unfiltered list, so place it again.
+    if (restoredY.current !== null && filters !== noFilters) {
+      window.scrollTo({ top: restoredY.current, behavior: "instant" });
+      restoredY.current = null;
+    }
+    const save = () => {
+      try {
+        const view = filtering ? { filters, y: window.scrollY } : null;
+        sessionStorage.setItem(SAVED, JSON.stringify(view));
+      } catch {}
+    };
+    window.addEventListener("pagehide", save);
+    return () => window.removeEventListener("pagehide", save);
+  }, [filters, filtering]);
+
   // The header links to sections by fragment, and a filter can have removed the target. Bring
   // everything back before the browser follows the link, so the jump always lands.
   React.useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
-      const id = link?.getAttribute("href")?.slice(1);
+      const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href*="#"]') : null;
+      const id = link?.pathname === location.pathname ? link.hash.slice(1) : null;
       if (id && !document.getElementById(id)) flushSync(() => setFilters(noFilters));
     };
     document.addEventListener("click", onClick, true);
@@ -116,7 +155,6 @@ export function Gallery() {
                   <GalleryTile
                     key={effect.slug}
                     effect={effect}
-                    groupLabel={group.label}
                     density={group.density}
                   />
                 ))}

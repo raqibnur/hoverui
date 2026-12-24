@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { Logo } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { groups } from "@/lib/registry";
@@ -52,18 +50,20 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 bg-[linear-gradient(to_bottom,var(--paper)_55%,transparent)] pb-4 pt-3 sm:pt-5">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-6">
-        <Link
+        {/* A full page load, for the reason given in app/effects/[slug]/page.tsx. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a
           href="/"
           aria-label="HoverUI — home"
           className={`${pill} inline-flex h-10 shrink-0 items-center px-4 sm:h-11 sm:px-5 [transition:color_200ms_cubic-bezier(0.23,1,0.32,1),transform_140ms_cubic-bezier(0.23,1,0.32,1)] hover:text-[var(--brand)] active:[transform:scale(0.96)] ${focusRing}`}
         >
           <Logo className="h-[18px] w-auto sm:h-5" />
-        </Link>
+        </a>
 
         {/*
          * The menu is the page's own structure, mapped from lib/registry.ts — the gallery is
-         * built from the same `groups` array, so the two cannot drift. Anchors, not routes:
-         * SCOPE.md keeps this a single page. Hidden below `lg`: six groups are wider
+         * built from the same `groups` array, so the two cannot drift. They are sections of
+         * the home page, so an effect's own page can use them too. Hidden below `lg`: six groups are wider
          * than a tablet has room for between the logo and the controls.
          */}
         <nav aria-label="Sections" className={`${pill} hidden items-center whitespace-nowrap p-1 lg:flex`}>
@@ -73,7 +73,7 @@ export function SiteHeader() {
                 {i > 0 ? (
                   <span aria-hidden className="mx-0.5 h-3.5 w-px bg-white/10" />
                 ) : null}
-                <a href={`#group-${group.id}`} className={navItem}>
+                <a href={`/#group-${group.id}`} className={navItem}>
                   {group.label}
                 </a>
               </li>
@@ -115,16 +115,16 @@ export function SiteHeader() {
 }
 
 /**
- * Rendered before the bezel so it is the first tab stop on the page. The gallery is the
- * product, so a keyboard user gets one stop to reach it instead of tabbing the hero first.
+ * Rendered before the bezel so it is the first tab stop on the page: one stop to reach the
+ * gallery, or the effect on its own page, instead of tabbing through everything above it.
  */
-export function SkipLink() {
+export function SkipLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a
-      href="#gallery"
+      href={href}
       className="sr-only rounded-full font-mono text-xs uppercase tracking-widest text-[var(--charge)] focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:z-40 focus:border focus:border-[var(--charge)] focus:bg-[var(--surface)] focus:px-4 focus:py-2"
     >
-      Skip to the gallery
+      {children}
     </a>
   );
 }

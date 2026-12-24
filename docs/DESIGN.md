@@ -104,7 +104,7 @@ the pill is dark everywhere, `--brand` is the hover colour on it (5.70 / 5.32:1)
 (`#14150F`, fixed) is the text colour for any `--brand` fill, since `--ink` now inverts.
 
 A `.light` class re-applies the light tokens to a subtree, and `.dark` the dark ones. The
-effect sheet's stage uses this so an effect can be judged on either background regardless
+effect page's stage uses this so an effect can be judged on either background regardless
 of the page theme. Previews must therefore use the tokens, never literal hex — a hardcoded
 `#14150F` label disappears on the dark stage.
 
@@ -245,8 +245,8 @@ grid and tracks those vars.
 
 Each tile is a bezel holding a recessed stage where the effect performs uncovered, with a
 footer strip beneath: the name, a persistent one-line readout of the motion values in mono
-(`track 120ms · release 420ms`), the install-command copy, and an arrow that opens the
-**effect sheet**. Groups lay out two columns wide so every stage has room. Where a
+(`track 120ms · release 420ms`), the install-command copy, and an arrow. The strip
+links to the **effect page**. Groups lay out two columns wide so every stage has room. Where a
 group has an odd number of effects the last tile spans both columns, so no group ends on an
 empty cell.
 
@@ -267,13 +267,7 @@ The tile carries the page thesis in three places, all achromatic at rest:
 The footer leads with the effect's channel number, counted down the page (mono, hidden
 below `sm` so the readout keeps its room).
 
-The effect sheet (`components/gallery/effect-sheet.tsx`) is the page an effect would
-otherwise get, kept inside the single page as a native modal `<dialog>`: group badge, title,
-description and install command, then four tabs — **Preview** (a large stage with a
-light/dark stage switch and a reset), **Code** (the file as it installs, with line numbers),
-**Install** (the command per package manager, the target path, the import line, the
-registry item's keyframes when it has any) and **Motion** (every published value plus the
-curve, and why the release is long). The curve lives in the sheet rather than on the tile.
+The curve lives on the effect's page rather than on the tile.
 
 The readout is **always legible, not hover-gated**. The motion quality gate is the
 project's differentiator, so it is shown, not hidden — nobody else publishes their easing
@@ -284,8 +278,8 @@ chrome that slides in and out. Pull the values from `lib/registry.ts`; never han
 them into the page.
 
 The install copy lives in the tile footer and is **persistent** — discoverable without
-hovering, reachable by keyboard, identical on touch. The code tab
-reads the registry item itself, `/r/<slug>.json`, so a copied component is byte-for-byte what
+hovering, reachable by keyboard, identical on touch. The code on
+an effect's page reads the registry item itself, `/r/<slug>.json`, so a copied component is byte-for-byte what
 installs.
 
 Each section heading carries its count in brackets (`Buttons [04]`), resting in `--mid` and
@@ -294,6 +288,25 @@ right (e.g. `03 / 04 shipped`). Showing both
 communicates a complete, curated, finite set in progress — the positioning.
 Unbuilt slots render as offline channels (dashed, a flat "signal" line, no copy controls),
 so the set is visible without ever faking a working effect.
+
+## The effect page
+
+Added 2026-12-24. Every effect has a page at `/effects/<slug>`, prerendered from
+`lib/registry.ts` and the built registry item. It replaced a modal sheet with the same content,
+which had no address to share or to be found by. In order:
+
+- The name, the one-line description, and the install command for the visitor's package manager
+- **The stage**, with a reset, and a light/dark switch of its own so an effect can be judged on
+  either background. It follows the page until someone flips it
+- **Use it**: the import line, what to know first (the registry item's own description), and the
+  facts, including how it plays on touch
+- **Motion**: every published value plus the curve, read from `lib/registry.ts`
+- **Code**: the file as it installs, and the keyframes when it has any
+- The previous and next effects, then the same footer as the home page
+
+It is a reference page, not a docs site: no sidebar, no prop tables, no playground (`SCOPE.md`).
+Links between pages are full page loads, so that Back returns to the gallery with its scroll
+position and filters. A shared link shows a card drawn by `opengraph-image.tsx` beside the page.
 
 ## Finding an effect
 
@@ -341,6 +354,7 @@ this is serious.
 - [ ] No React state updates on pointer movement
 - [ ] Tile motion values are read from `lib/registry.ts`, not hardcoded in JSX
 - [ ] Keyboard tab through the whole page shows a visible focus state at every stop
+- [ ] A tile's whole strip, arrow included, opens its effect page; Back keeps scroll and filters
 - [ ] `prefers-reduced-motion` disables the charge tracking and all travel
 - [ ] Real phone: no stranded hover states, all tiles legible at rest
 - [ ] Lighthouse performance ≥ 95

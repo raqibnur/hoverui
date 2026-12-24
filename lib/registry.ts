@@ -669,12 +669,14 @@ export const motionSummary = ({ track, stagger, lead, arrival, release }: Effect
     .filter(Boolean)
     .join(" · ");
 
+export const SITE_URL = "https://hoverui.com";
+
 export const installCommand = (slug: string) =>
-  `npx shadcn@latest add https://hoverui.com/r/${slug}.json`;
+  `npx shadcn@latest add ${registryUrl(slug)}`;
 
-export const registryUrl = (slug: string) => `https://hoverui.com/r/${slug}.json`;
+export const registryUrl = (slug: string) => `${SITE_URL}/r/${slug}.json`;
 
-/** The package managers the install tab offers, in the order shadcn's own docs list them. */
+/** The package managers the effect page offers, in the order shadcn's own docs list them. */
 export const packageManagers = ["pnpm", "npm", "yarn", "bun"] as const;
 export type PackageManager = (typeof packageManagers)[number];
 
