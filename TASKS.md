@@ -189,6 +189,8 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] Polish: `tilt-card`, `reveal-card`, `chase-border-card`, `lens-card`, `tear-ticket`, `hinge-card`, `compass-card`
 - [x] Cards for real sections: `chase-border-card` (pricing), `reveal-card` (project), `tilt-card` (membership), `compass-card` (feature), `fan-stack` (collection)
 - [x] Polish: `stagger-text`, `echo-text`, `sag-text`, `bracket-link`
+- [x] More for real sections: `file-drawer` (selected work), `row-flood` (tour dates), `register-print` (event), `exploded-card` (hosting), `sibling-recede` (site menu), `plucked-list` (questions)
+- [x] Replace `chase-border-card` with `electric-border-card`, and `tilt-card` with `cipher-card`
 
 ## Site upgrade
 

@@ -82,3 +82,6 @@ URL installs work perfectly without it.
 - `categories` should be one of `button`, `card`, `text`. Consistency makes the registry
   browsable; inventing a fourth category is scope creep.
 - Never rename a slug after launch. The install URL is a public API.
+- To retire an effect, take it out of `lib/registry.ts` and keep its folder and its entry in
+  `registry.json`, so the URL still installs. Redirect its page in `next.config.ts` and list it
+  in `SCOPE.md` under Retired.

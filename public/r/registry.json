@@ -89,6 +89,23 @@
       ]
     },
     {
+      "name": "cipher-card",
+      "type": "registry:component",
+      "title": "Cipher Card",
+      "description": "The cursor is a scanner. To its left the card is a card, and to its right it is only characters, with a line between them that crumbles into dust. Leave, and the card puts itself together again. Give it one child, the card, with its own background and radius; it fills the box you size with `className`. `color` is the line and its dust, and the code takes the box's text colour, so set one that reads on what is behind the card. Pass `as=\"a\"` when the card is a link, and keyboard focus scans half of it. Put no links or buttons inside, because the part that is code cannot be pressed. Reduced motion fades the card to its code and back. On touch it follows a finger sideways, and a tap scans it for a moment; inside a carousel or anything else that scrolls sideways, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/cipher-card/cipher-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/cipher-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
       "name": "tilt-card",
       "type": "registry:component",
       "title": "Tilt Card",
@@ -116,6 +133,23 @@
           "path": "registry/hover/reveal-card/reveal-card.tsx",
           "type": "registry:component",
           "target": "components/hover/reveal-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "electric-border-card",
+      "type": "registry:component",
+      "title": "Electric Border Card",
+      "description": "Current strikes the edge where the cursor crosses it, runs both ways round until it meets itself, crackles for as long as the cursor stays, and drains out where it leaves. The sparks lean towards a cursor that comes close. Give the card a background and a border radius, the same on every corner, and pass a light `color` on a dark card. `reach` is how far the sparks stray, in px; they can go a little past the card, so leave some room and do not clip it. Keyboard focus inside the card sets it off for a moment and then keeps the line lit, so put something focusable in your content. At rest it is a thin line and nothing runs. Reduced motion brightens the line and adds its glow, with no sparks. On touch and any device without hover it plays once, for about three seconds, the first time the card is on screen.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/electric-border-card/electric-border-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/electric-border-card.tsx"
         }
       ],
       "categories": [

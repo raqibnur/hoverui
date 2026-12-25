@@ -164,23 +164,16 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "tilt-card",
-    title: "Tilt Card",
+    slug: "cipher-card",
+    title: "Cipher Card",
     group: "card",
     touch: "slide",
     description:
-      "Turns up to eight degrees toward the cursor, with a sheen that travels against the turn.",
-    controls: [
-      { prop: "maxTilt", label: "Tilt", min: 2, max: 8, step: 0.5, value: 8, unit: "°" },
-      { prop: "perspective", label: "Viewing distance", min: 600, max: 1800, step: 50, value: 900, unit: "px" },
-    ],
+      "The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave.",
     motion: {
-      // Both are written by setMotion() onto the panel and the sheen: 120ms while the
-      // pointer is tracking, 420ms with the spring on leave. The curve named here is the
-      // release, which is the one a visitor watches resolve.
-      track: "120ms",
+      track: "140ms",
       release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      curve: "exponential ease-out",
     },
   },
   {
@@ -199,17 +192,13 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "chase-border-card",
-    title: "Chase Border Card",
+    slug: "electric-border-card",
+    title: "Electric Border Card",
     group: "card",
     touch: "scroll",
     description:
-      "A gradient border turns while hovered, seven seconds a revolution, and coasts to a stop on leave.",
+      "Current strikes where the cursor crosses the edge, crackles around the card while it stays, and drains out where it leaves.",
     motion: {
-      // The 420ms is the coast — the transition that takes over from the keyframes on
-      // leave and eases the rotation to rest. The curve is the out-curve, not the spring
-      // the release band usually pairs with: a spring on an angle overshoots and runs the
-      // gradient backwards, which reads as a glitch. Both are what the component performs.
       release: "420ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },

@@ -61,11 +61,14 @@ within.
 held over paper, not as a material that responds.
 *Technique:* two CSS vars, no re-render, large radius and low alpha.
 
-### 6. `tilt-card`
-Rotation capped at 8 degrees, with a specular sheen that moves *opposite* the tilt. The
-card should feel like a physical panel behind glass.
-**Not this:** 15-20 degrees of rotation with a flat highlight. Aggressive tilt is the
-single most dated effect on this list and it is dated because it ignores how light works.
+### 6. `cipher-card`
+The cursor is a scanner. To its left the card is a card; to its right it is only characters. The
+line between them crumbles and lets go of a little dust, and on leave the card is put together
+again.
+**Not this:** a scan that runs by itself, or a card that scrambles all at once. The place where
+one becomes the other is the effect, and the visitor holds it.
+*Technique:* the card is cut with `clip-path`; the code, the edge and the dust are on one canvas.
+*Took the place of `tilt-card` on 2026-12-25, see Retired.*
 
 ### 7. `reveal-card`
 The image recedes — scales down slightly and desaturates — while the caption rises into
@@ -74,12 +77,13 @@ effect.
 **Not this:** a caption fading in on top of the image. Nothing moved out of the way, so
 nothing feels caused.
 
-### 8. `chase-border-card`
-A gradient border rotates only while hovered, and eases to a stop on leave rather than
-cutting. Slow enough that it reads as expensive.
-**Not this:** a fast multi-hue spin. Speed and saturation are what separate this from
-every AI-generated landing page of the last two years.
-*Technique:* `css` keyframes on an angle var; pause and ease-out on leave.
+### 8. `electric-border-card`
+A live wire round the card. Current strikes the edge where the cursor crosses it, runs both
+ways until it meets itself, crackles while the cursor stays, and drains out where it leaves.
+**Not this:** a border that sparks all the time with nobody there, or an even wobble. Most of
+the line is quiet, a few stretches flare, and at rest it is a plain thin line.
+*Technique:* jagged lines on a canvas from one-dimensional noise, drawn only while live.
+*Took the place of `chase-border-card` on 2026-12-25, see Retired.*
 
 ---
 
@@ -363,6 +367,16 @@ like progress instead of failure.
 |---|---|---|
 | — | — | — |
 
+## Retired
+
+Out of the gallery, and still installable, because an install URL is a public API
+(`docs/REGISTRY.md`). The page of a retired effect redirects to the one that replaced it.
+
+| Slug | Why | Replaced by |
+|---|---|---|
+| `tilt-card` | A tilting card is everywhere, and this one had little to say on a page | `cipher-card` |
+| `chase-border-card` | The turn was too quiet to notice | `electric-border-card` |
+
 ## Explicitly not in scope
 
 This held for v1 and holds for v2. Do not build these. Every one of them is how a previous attempt died.
@@ -389,7 +403,7 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
    Generated from the registry, never written by hand.
 
 **Sliders on an effect's page**, approved 2026-12-24. They are optional: an effect gets them when
-it is eligible and needs them. First used on `tilt-card`, `lens-card` and `louvre-image`. A slider sets a number the component already takes as a prop, inside the range
+it is eligible and needs them. First used on `lens-card` and `louvre-image`. A slider sets a number the component already takes as a prop, inside the range
 its Intent allows, and the page gives back the props to copy. No prop is added to an effect to
 give it a slider, and duration and curve are not offered: those are what the motion gate tunes.
 

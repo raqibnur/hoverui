@@ -61,7 +61,7 @@ timing reads as a CSS default.
 **G5 — Transitions, not keyframes, for anything cursor-driven.** Keyframes restart from
 frame zero when re-triggered, and a user sweeping across a grid re-triggers constantly.
 Transitions retarget smoothly from wherever they are. Keyframes are only for genuinely
-continuous motion (`chase-border-card`).
+continuous motion that a transition cannot do.
 
 **G6 — Nothing appears from nothing.** Start from `scale(0.96)` and `opacity: 0`, never
 `scale(0)`. Objects in the real world do not pop into existence.
@@ -128,6 +128,10 @@ duration (G3). If the interface doesn't acknowledge the press, it feels dead.
 
 One exception, named: `border-trace-button` animates `stroke-dashoffset`, because only a dash on
 the button's own path runs at an even speed. It is one lap, on an area the size of a button.
+
+Canvas, named: `electric-border-card` redraws a few hundred points a frame, because sparks have no
+shape to transform. `cipher-card` does the same for its characters and dust. Both draw only while
+live, and let go of the canvas at rest.
 
 **G13 — No permanent `will-change`.** It holds a compositor layer forever. Add it on
 pointer enter and remove it on settle, or leave it out. Leaving it out is usually right.

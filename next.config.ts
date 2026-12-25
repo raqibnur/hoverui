@@ -1,7 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Retired effects (SCOPE.md). Their install URLs still work; only the page has moved.
+  redirects: async () => [
+    {
+      source: "/effects/tilt-card",
+      destination: "/effects/cipher-card",
+      permanent: true,
+    },
+    {
+      source: "/effects/chase-border-card",
+      destination: "/effects/electric-border-card",
+      permanent: true,
+    },
+  ],
 };
 
 export default nextConfig;

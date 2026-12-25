@@ -55,9 +55,9 @@ Swap the slug to install any of them.
 | Slug | What it does |
 |---|---|
 | [`spotlight-card`](registry/hover/spotlight-card) | A soft light under the surface trails the cursor, lifting the border as it passes. |
-| [`tilt-card`](registry/hover/tilt-card) | Capped at 8°, with a specular sheen that moves *opposite* the tilt. |
+| [`cipher-card`](registry/hover/cipher-card) | The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave. |
 | [`reveal-card`](registry/hover/reveal-card) | The image recedes so the caption can rise into the space it vacated. |
-| [`chase-border-card`](registry/hover/chase-border-card) | A gradient border that rotates only while hovered and eases to a stop on leave. |
+| [`electric-border-card`](registry/hover/electric-border-card) | Current strikes where the cursor crosses the edge, crackles while it stays, and drains out where it leaves. |
 | [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
 | [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
 | [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
