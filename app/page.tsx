@@ -10,7 +10,7 @@ import { effects } from "@/lib/registry";
  * deliberately only the running order. Each region owns its own markup, its own copy and the reasoning behind its layout:
  *
  *   components/site/site-header.tsx   the pills, the nav, the theme toggle and the skip link
- *   components/hero/hero.tsx          the headline, the logotype, the performing pitch
+ *   components/hero/hero.tsx          the headline, and the board with a key per effect
  *   components/gallery/gallery.tsx    a section per group, mapped from lib/registry.ts
  *   components/site/site-footer.tsx   the last word: HOVER, five live letters in a lawn
  *
@@ -20,7 +20,8 @@ import { effects } from "@/lib/registry";
  */
 export default function Home() {
   return (
-    <div className="relative flex flex-1 flex-col">
+    // Clipped at the window's edge, because the floor under the hero's board runs past `main`.
+    <div className="relative flex flex-1 flex-col overflow-x-clip">
       {/* The signature: the only colour on the page, and only under the pointer. */}
       <ChargeField />
 

@@ -81,10 +81,11 @@ competing experience you are beating.
 
 ## 5. Add to the gallery
 
-Two edits:
+Three edits:
 
 `lib/registry.ts` — append the metadata entry, including `touch`, which the gallery filters on.
 `components/gallery/previews.tsx` — map the slug to a lazy import of its `Preview`.
+`components/hero/key-glyphs.ts` — a 24px line drawing for its key on the homepage board.
 
 Nothing else. The code on an effect's page reads the registry item that `npm run registry:build` writes.
 

@@ -175,4 +175,7 @@ Candidates and approval rules are in `SCOPE.md`.
 - [x] A page per effect
 - [ ] Search and lazy loading on a real phone
 - [x] Lighter loading, search, hero and footer deployed (2026-12-24)
-- [ ] Effect pages deployed
+- [x] Effect pages deployed (2026-12-24)
+- [x] A new hero: the board, a key per effect
+- [ ] The board on a real phone
+- [ ] New hero deployed

@@ -126,22 +126,22 @@ because they are labels on an instrument, not sentences.
 
 The diagram below is the v1 layout. Since the 2026-09-29 redesign the header is three
 floating pills (logo · section nav with `/r/` · GitHub + theme toggle), and tiles are
-bezels with a footer strip — see § Tile metadata. Since 2026-09-30 the hero is left-aligned
-on the gallery's edge: the headline across the measure, a hairline, then the performing pitch
-and the plain facts side by side (stacked below `lg`). It is kept to about one screen so the
-first row of tiles shows above the fold on a laptop.
+bezels with a footer strip — see § Tile metadata. Since 2026-12-25 the hero is two columns:
+the headline, one sentence and one button on the gallery's left edge, and the board on the
+right (stacked below `lg`, text first). It has room above and below; on a laptop the search bar
+shows at the fold, and the first tiles start just under it.
 
 ```
 ┌────────────────────────────────────────────────────────┐
 │ hoverui                              github    /r/     │  hairline rule below
 ├────────────────────────────────────────────────────────┤
 │                                                        │
-│   HOVER EFFECTS FOR                                    │  display, clamp to ~96px+
-│   REACT AND TAILWIND.                                  │  "HOVER" runs stagger-text
-│                                                        │
-│   Words that SAG and ROLL. Links that      40 effects, │  the dark words perform
-│   UNDERLINE themselves. Brackets that      one file    │
-│   CLOSE IN on you.                         each…       │
+│   HOVER EFFECTS            ╱╲                          │  "HOVER" runs stagger-text
+│   FOR REACT AND          ╱ ▱▱ ╲   the board:           │
+│   TAILWIND.            ╱ ▱▱▱▱▱▱ ╲  a key per effect    │  the keys hover
+│                        ╲ ▱▱▱▱▱▱ ╱                      │
+│   Every key is a …       ╲ ▱▱ ╱                        │
+│   ( Browse all 40 → )      ╲╱                          │
 │                                                        │
 ├────────────────────────────────────────────────────────┤
 │ BUTTONS ──────────────────────────────────── 03 / 04  │  mono eyebrow, hairline, built/planned
@@ -161,25 +161,40 @@ first row of tiles shows above the fold on a laptop.
 
 No sidebar. Search was ruled out until the gallery reached 40 effects; see § Finding an effect.
 
-## The hero contains no decorative filler
+## The hero
 
 Every element in the hero either is shipped inventory or is the stack the product targets:
 
-- The word "HOVER" in the H1 runs `stagger-text`
-- The pitch is a sentence whose dark words perform what they name: "sag" runs `sag-text`,
-  "roll" `slide-marquee-link`, "underline" `draw-underline`, "close in" `bracket-link`. Each
-  is a link to its own tile. They rest in `--ink` against `--mid`, so they stand out without
-  colour. Pick effects that stay crisp at about 30px; `echo-text` was tried and turned to mush
+- The word "HOVER" in the H1 runs `stagger-text`, and the button is `relay-arrow-button`
 - The word "Tailwind" in the H1 is the Tailwind lockup: the mark is sampled into particles
   the cursor pushes aside, the wordmark beside it stays type
   (`components/hero/tailwind-logotype.tsx`)
-- Beside it, two lines of plain fact. Nothing else is in the hero
+- **The board** (`components/hero/board.tsx`), an isometric keyboard with one key per effect.
+  It replaced the performing pitch on 2026-12-25
+
+The board is the registry drawn as an object, not an illustration beside it. It is built from
+`lib/registry.ts` in the gallery's order, so a new effect adds a key by itself, and every key is
+a link to that effect's page. Give a new effect a drawing in `components/hero/key-glyphs.ts`;
+without one its key shows initials.
+
+- **The keys hover.** The one under the pointer comes up off the board and its neighbours follow
+  by distance. The screen along the back names it
+- **The thesis holds.** A lit key means a cursor is on it. Before the visitor's arrives there is
+  a drawn one: it laps the board once, in under five seconds, and waits on a key. It gives way to
+  the real pointer at once and comes back when that leaves. It is also how a phone learns that
+  the keys move
+- The links are a still sheet over the drawing, at rest height. If the rising caps were the
+  links, a key could lift out from under the pointer and flicker
+- On touch a sideways slide runs along the keys, a tap opens one, and a vertical swipe scrolls
+- The board is one tab stop, and the arrow keys move between keys. The gallery lists the same
+  links in full
+- Under reduced motion nothing rises and there is no lap. The lit key changes colour
+- The board is page furniture, not a HoverUI effect: it never enters `registry.json`
 
 There is no install command here (removed 2026-12-24). A command for one arbitrary effect asks
-for a decision before the visitor has seen any; every tile carries its own.
+for a decision before the visitor has seen any; every effect's page carries its own.
 
-Visitors trigger the product by accident while reading, before they scroll. That is the
-entire hero strategy — no illustration, no screenshot, no gradient orb.
+No screenshot, no gradient orb, and no object that is not made of the registry.
 
 **The logotype is the one amendment to that rule, and it is a narrow one.** It is not
 decoration dropped into the headline: it occupies the exact position of a word that was
@@ -203,7 +218,7 @@ handling of its own, so repulsion and pointer events are enabled only behind a
 `(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)` gate;
 everything else gets the mark assembled, static and in `--ink`.
 
-If a later edit makes this the thin end of a wedge — a second illustration, a screenshot, a
+If a later edit makes this the thin end of a wedge — an illustration, a screenshot, a
 gradient — the rule above is the one that wins, not this paragraph.
 
 ## The footer
@@ -233,10 +248,11 @@ lawn, edge to edge, with the word HOVER standing in it.
 ## Signature: the charge
 
 A single throttled `pointermove` listener on `document` writes `--px` and `--py` to
-`document.documentElement`. A fixed, very low-alpha radial of `--charge` sits behind the
+the field and to the tiles, the only things that read them. Neither is inherited: written to
+`<html>`, they restyled the whole page on every move. A fixed, very low-alpha radial of `--charge` sits behind the
 grid and tracks those vars.
 
-- One listener for the whole page. Never per-tile.
+- One listener for the whole page. Never one per tile.
 - No React state. `style.setProperty` only.
 - The radial is large and faint — a field, not a spotlight. If it reads as a cursor
   torch, reduce the alpha until it is almost subliminal.
@@ -317,7 +333,7 @@ position and filters. A shared link shows a card drawn by `opengraph-image.tsx` 
 
 Added 2026-12-24, at 40 effects. One bar sits between the hero and the first group: a search
 field, a chip per group, and a chip per touch type (press, slide, scroll). It is one line on a
-laptop, so the first row of tiles stays in reach of the fold.
+laptop, and it shows at the fold there, under the hero.
 
 - Chips are toggles. Pressing the active one clears it, so there is no "All".
 - An active chip is `--ink` on `--paper` reversed. `--charge` stays under the pointer.
@@ -340,19 +356,17 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 ## Copy
 
 > **Hover effects for React and Tailwind.**
-> Words that sag and roll. Links that underline themselves. Brackets that close in on you.
-> 40 effects, one file each, no dependencies. (The number is read from `lib/registry.ts`.)
-> Built for landing pages, not dashboards.
+> Every key is a working effect. Point at one to lift it, open it to try it, and add it to your
+> project as a single file.
+> Browse all 40. (The number is read from `lib/registry.ts`.)
 
 Say what it does. No "elevate your UI", no "beautiful, modern components", no adjectives
-that could describe any library. The last line is load-bearing: stating what the product
-is *not* for is what earns credibility with the design engineers who will decide whether
-this is serious.
+that could describe any library.
 
 ## Acceptance
 
 - [ ] `--charge` is invisible with the pointer parked off-screen
-- [ ] Hero H1 triggers `stagger-text`; each dark word in the pitch performs and links to its tile
+- [ ] Hero H1 triggers `stagger-text`; every key on the board lifts and links to its effect's page
 - [ ] Exactly one page-wide pointer listener. The lawn's are on the footer alone
 - [ ] Each letter of HOVER plays on hover, focus and touch, and links to its tile
 - [ ] The lawn draws no frames once the pointer has left it
