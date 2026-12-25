@@ -120,13 +120,19 @@ to it are listed in `TASKS.md`.
 These are where a preview starts, not a limit on it. When a design needs one more element or detail
 to be itself, it gets it.
 
+- **Start from where it goes.** Before drawing anything, name the section of a landing page it
+  belongs to and the job it does there: the plan to choose, a project in a portfolio, a product in
+  a shop. Then design the finished thing, with real words and one clear action. Someone looking at
+  it should know at once where they would put it. This matters most for cards, which are what
+  people reach for most and find hardest.
 - **A button preview is the button.** Nothing around it: no card, no heading, no picture. It
   carries its own colour and is large, 64px tall with 18px text.
 - **A text link preview is the words.** Large, 34px or more, straight on the stage, and short.
   It takes the page's text colour, or one colour that has 3:1 on both stages.
 - **Everything else is one thing and the effect.** One number, one line or one picture, on a
-  ground of its own. No badges, progress bars, second buttons, eyebrows or footers: each of them
-  takes a look away from the effect. Print that belongs to the object, such as the gate on a
+  ground of its own, and what its section needs around it: a plan has a price, what you get and a
+  button. Nothing beyond that. No badges, progress bars, second buttons, eyebrows or footers: each
+  of them takes a look away from the effect. Print that belongs to the object, such as the gate on a
   boarding pass, may stay, and may be small.
 - **It lives inside the stage.** The tile is already a card, so nothing in it casts a drop shadow
   of its own, or has a tray, ring or hairline round it. A picture that floats, as in `peek-link`,
@@ -134,7 +140,7 @@ to be itself, it gets it.
 - **It has material.** Buttons are lit from above with inset light: a bright top edge and a darker
   lower one.
 - **Its outline is the object's.** Everything that is not a button is a thing with an edge of its
-  own: a stamp's holes, a ticket's bitten corners, a photo's square ones. Cover the words, and it
+  own: a ticket's bitten corners, a bank card's proportions, a print's square edge, a shop's arch. Cover the words, and it
   should still be plain which card is which. A rounded rectangle is what is left when nobody has
   decided what the thing is.
 - **One strong colour each.** No two neighbours share one. Each has to stand out on both the light

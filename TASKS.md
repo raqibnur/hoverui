@@ -187,6 +187,7 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] `glide-highlight`, `row-flood`, `sibling-recede`, `dock-swell`, `plucked-list`
 - [x] `gauge-stat`, `cut-word`: tried, and the earlier previews kept
 - [x] Polish: `tilt-card`, `reveal-card`, `chase-border-card`, `lens-card`, `tear-ticket`, `hinge-card`, `compass-card`
+- [x] Cards for real sections: `chase-border-card` (pricing), `reveal-card` (project), `tilt-card` (membership), `compass-card` (feature), `fan-stack` (collection)
 - [x] Polish: `stagger-text`, `echo-text`, `sag-text`, `bracket-link`
 
 ## Site upgrade

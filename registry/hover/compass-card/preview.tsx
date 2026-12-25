@@ -1,26 +1,26 @@
 import { CompassCard } from "./compass-card";
 
+/** The needles make the point of the heading: move, and all of them face you. */
 export default function Preview() {
   return (
     <CompassCard
       as="a"
       href="#compass-card"
-      activeColor="var(--charge)"
-      needleClassName="text-[var(--mid)]"
-      columns={12}
+      columns={14}
       rows={9}
-      className="flex w-full sm:aspect-[4/3] max-w-[340px] flex-col justify-end rounded-xl pt-32 border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
+      bearing={-40}
+      activeColor="#f0421f"
+      needleClassName="text-[#6d5bd0]"
+      className="flex h-[300px] w-full max-w-[440px] select-none flex-col justify-end rounded-[24px] bg-[#ddd6ff] font-sans text-[#1d1440] focus-visible:ring-[#5b46c9] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
     >
-      <span className="flex items-end justify-between gap-4 border-t border-[var(--rule)] bg-[var(--surface)] p-4 sm:p-5">
-        <span>
-          <span className="block font-display text-[19px] font-medium sm:text-[22px] leading-none tracking-[-0.03em]">
-            Learn to navigate
-          </span>
-          <span className="mt-2 block text-[13px] leading-snug text-[var(--mid)]">
-            Two days on Lake Halden, no phones
-          </span>
+      <span className="block bg-[linear-gradient(to_top,#ddd6ff_78%,transparent)] px-5 pb-5 pt-12 sm:px-7 sm:pb-6">
+        <span className="block text-[25px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[30px]">
+          Get everyone facing the same way
         </span>
-        <span className="shrink-0 font-mono text-[11px] text-[var(--mid)]">14 May</span>
+        <span className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 text-[16px] leading-snug">
+          <span>Shared goals for growing teams.</span>
+          <span className="font-semibold underline decoration-2 underline-offset-4">See how</span>
+        </span>
       </span>
     </CompassCard>
   );
