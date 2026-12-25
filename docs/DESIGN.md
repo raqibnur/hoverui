@@ -141,7 +141,7 @@ shows at the fold, and the first tiles start just under it.
 │   TAILWIND.            ╱ ▱▱▱▱▱▱ ╲  a key per effect    │  the keys hover
 │                        ╲ ▱▱▱▱▱▱ ╱                      │
 │   Every key is a …       ╲ ▱▱ ╱                        │
-│   ( Browse all 40 → )      ╲╱                          │
+│   ( Browse all 44 → )      ╲╱                          │
 │                                                        │
 ├────────────────────────────────────────────────────────┤
 │ BUTTONS ──────────────────────────────────── 03 / 04  │  mono eyebrow, hairline, built/planned
@@ -358,7 +358,7 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 > **Hover effects for React and Tailwind.**
 > Every key is a working effect. Point at one to lift it, open it to try it, and add it to your
 > project as a single file.
-> Browse all 40. (The number is read from `lib/registry.ts`.)
+> Browse all 44. (The number is read from `lib/registry.ts`.)
 
 Say what it does. No "elevate your UI", no "beautiful, modern components", no adjectives
 that could describe any library.

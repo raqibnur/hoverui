@@ -166,6 +166,14 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `bracket-link`
 - [ ] Batch 7 on a real phone, and under reduced motion at the OS level
 - [x] Batch 7 deployed
+- [x] Choose batch 8
+- [x] Build batch 8, one commit each, with touch from the start
+  - [x] `halftone-button`
+  - [x] `compass-card`
+  - [x] `depth-image`
+  - [x] `breathe-panels`
+- [ ] Batch 8 on a real phone, and under reduced motion at the OS level
+- [ ] Batch 8 deployed
 
 ## Site upgrade
 
@@ -178,4 +186,4 @@ Candidates and approval rules are in `SCOPE.md`.
 - [x] Effect pages deployed (2026-12-24)
 - [x] A new hero: the board, a key per effect
 - [ ] The board on a real phone
-- [ ] New hero deployed
+- [x] New hero deployed (2026-12-25)
