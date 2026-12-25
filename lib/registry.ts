@@ -680,6 +680,18 @@ export const effects: Effect[] = [
       { prop: "shift", label: "Travel", min: 6, max: 32, step: 1, value: 18, unit: "px" },
     ],
   },
+  {
+    slug: "breathe-panels",
+    title: "Breathe Panels",
+    group: "list",
+    touch: "press",
+    description:
+      "One panel opens as the others narrow, and no picture is squashed.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

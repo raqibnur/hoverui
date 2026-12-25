@@ -101,6 +101,7 @@ Swap the slug to install any of them.
 | [`plucked-list`](registry/hover/plucked-list) | The lines between rows are strings: cross one and it bends, slips off and rings. |
 | [`avatar-part`](registry/hover/avatar-part) | Overlapping faces step aside so the one you point at shows whole. |
 | [`file-drawer`](registry/hover/file-drawer) | The file you point at comes up, and those in front tip forward. |
+| [`breathe-panels`](registry/hover/breathe-panels) | One panel opens as the others narrow, and no picture is squashed. |
 
 #### Numbers
 

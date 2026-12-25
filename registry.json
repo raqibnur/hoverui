@@ -761,6 +761,23 @@
       "categories": [
         "image"
       ]
+    },
+    {
+      "name": "breathe-panels",
+      "type": "registry:component",
+      "title": "Breathe Panels",
+      "description": "A row of three to five linked pictures where the one under the cursor opens as the others narrow. Nothing changes width: each picture is laid out once and seen through a wider or a narrower window, so none is squashed. Each panel takes an href, a picture, a short label and an optional detail that only shows when open. A narrow panel shows the middle strip of its picture, so put what matters there. open is the share of the row an open panel takes, and gap and radius are in px. Give the row a height, and a parent with a width of its own. On touch a press opens a panel and it shuts a moment after. Under reduced motion the panels keep their places and the others dim, and detail never shows, so do not make it the only copy.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/breathe-panels/breathe-panels.tsx",
+          "type": "registry:component",
+          "target": "components/hover/breathe-panels.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }

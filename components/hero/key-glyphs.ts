@@ -47,4 +47,5 @@ export const keyGlyphs: Record<string, string> = {
   "halftone-button": "M5 5h.01M12 5h.01M19 5h.01M5 12h.01M5 19h.01M12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M19 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
   "compass-card": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M16 8l-2.5 5.5L8 16l2.5-5.5z",
   "depth-image": "M3 9V3h12M6 13V6h12M9 10h12v11H9zM9 18l4-3 3 2 5-4",
+  "breathe-panels": "M3 5h2v14H3zM8 5h8v14H8zM19 5h2v14h-2z",
 };
