@@ -48,6 +48,12 @@ at any duration.
 
 **G3 — Duration sits inside its band.** See the reference table above.
 
+Three effects take longer than these bands from end to end, by name, because each is a passage
+and not a change of state. `border-trace-button` takes its lap in 920ms on
+`cubic-bezier(0.4, 0.1, 0.4, 1)`, close to an even speed. `slide-marquee-link` rolls each letter
+in 420ms on `cubic-bezier(0.32, 0.72, 0, 1)`, the same both ways, 26ms after the one before.
+`blur-swap-link` keeps to the bands for each letter, 24ms apart. All three answer at once.
+
 **G4 — Response is fast, settle is slow.** Asymmetry is deliberate. The user's action gets
 an instant answer; the return to rest is where the effect earns its personality. Symmetric
 timing reads as a CSS default.

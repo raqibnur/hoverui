@@ -6,7 +6,7 @@ export default function Preview() {
     <a
       href="#slide-marquee-link"
       className={[
-        "select-none whitespace-nowrap rounded-md font-sans text-[40px] font-semibold tracking-[-0.045em] text-[#d6457f] sm:text-[54px]",
+        "inline-block select-none whitespace-nowrap rounded-md font-sans text-[40px] font-semibold tracking-[-0.045em] text-[#d6457f] sm:text-[54px]",
         "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
         "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d6457f]",
       ].join(" ")}

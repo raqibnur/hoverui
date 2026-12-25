@@ -11,7 +11,7 @@ export default function Preview() {
           href="#draw-underline"
           thickness={5}
           offset="-0.04em"
-          color="#ff5a36"
+          color="#e0503a"
           className="select-none rounded-md focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#e0503a]"
         >
           {label}

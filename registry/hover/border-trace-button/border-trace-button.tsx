@@ -100,9 +100,12 @@ export function BorderTraceButton({
     /** When this press began to play. 0 while it is still waiting, and once it is over. */
     let playedAt = 0;
 
-    /** Fits the path to the button. Not while the line can be seen, or it would jump. */
+    /** When the cursor came in, until its first move. 0 once that has been dealt with. */
+    let enteredAt = 0;
+
+    const unseen = () => Number(getComputedStyle(svg).opacity) <= 0.02;
+    /** Fits the path to the button. Only while the line cannot be seen, or it would jump. */
     const fit = (from?: Point) => {
-      if (Number(getComputedStyle(svg).opacity) > 0.02) return;
       const box = host.getBoundingClientRect();
       const { offsetWidth, offsetHeight, clientLeft, clientTop } = host;
       // The exact size where nothing is scaling the button. The other one is rounded, and leaves
@@ -125,7 +128,11 @@ export function BorderTraceButton({
         width,
         height,
         radius,
-        from && { x: from.x - box.left, y: from.y - box.top },
+        // Held to the box, so that a point outside it counts as the edge it is beyond.
+        from && {
+          x: Math.min(Math.max(from.x - box.left, 0), width),
+          y: Math.min(Math.max(from.y - box.top, 0), height),
+        },
       );
       svg.querySelectorAll("path").forEach((path) => path.setAttribute("d", d));
     };
@@ -141,10 +148,22 @@ export function BorderTraceButton({
     const enter = (event: PointerEvent) => {
       // G7: this path is for a cursor. A finger has its own below, on any device.
       if (event.pointerType === "touch" || !window.matchMedia(FINE_POINTER).matches) return;
-      // The first event is already inside. A step back along the way it came is where it crossed.
-      fit({ x: event.clientX - event.movementX, y: event.clientY - event.movementY });
+      enteredAt = 0;
+      if (unseen()) {
+        fit({ x: event.clientX, y: event.clientY });
+        enteredAt = performance.now();
+      }
       hovering = true;
       sync();
+    };
+    const move = (event: PointerEvent) => {
+      if (!enteredAt || event.pointerType === "touch") return;
+      // A fast cursor is well inside before it is first seen, and only a move says how far it
+      // came. A step back is where it crossed. The lap is a frame old, so nothing jumps.
+      if (performance.now() - enteredAt < 50) {
+        fit({ x: event.clientX - event.movementX, y: event.clientY - event.movementY });
+      }
+      enteredAt = 0;
     };
     const leave = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
@@ -154,7 +173,7 @@ export function BorderTraceButton({
     const focus = () => {
       // G9: a mouse click focuses too, and must not hold it on.
       if (!host.matches(":focus-visible")) return;
-      fit();
+      if (unseen()) fit();
       focused = true;
       sync();
     };
@@ -170,7 +189,7 @@ export function BorderTraceButton({
       window.clearTimeout(step);
       pressed = true;
       playedAt = 0;
-      fit({ x: event.clientX, y: event.clientY });
+      if (unseen()) fit({ x: event.clientX, y: event.clientY });
       step = window.setTimeout(play, PRESS_WAIT_MS);
     };
     const up = (event: PointerEvent) => {
@@ -189,6 +208,7 @@ export function BorderTraceButton({
     };
 
     host.addEventListener("pointerenter", enter);
+    host.addEventListener("pointermove", move);
     host.addEventListener("pointerleave", leave);
     host.addEventListener("focus", focus);
     host.addEventListener("blur", blur);
@@ -199,6 +219,7 @@ export function BorderTraceButton({
       window.clearTimeout(step);
       host.removeAttribute("data-hui-on");
       host.removeEventListener("pointerenter", enter);
+      host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
       host.removeEventListener("focus", focus);
       host.removeEventListener("blur", blur);

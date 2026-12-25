@@ -13,13 +13,19 @@ type BlurSwapLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "children"
   depth?: string;
 };
 
+/** By what a reader would call a letter, so an accent or an emoji is not taken apart. */
+const letters = (text: string) =>
+  typeof Intl !== "undefined" && "Segmenter" in Intl
+    ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text), (s) => s.segment)
+    : Array.from(text);
+
 /**
  * How long a finger has to stay before the effect answers. Every scroll that starts on it
  * begins as a press, and without this each one would set it off.
  */
 const PRESS_WAIT_MS = 70;
-/** The exchange, and time to read what arrived. */
-const PRESS_HOLD_MS = 1100;
+/** How long a tap keeps the swap: its last letter in, and time to read it. */
+const holdFor = (label: string) => 860 + 24 * (letters(label).length - 1);
 
 /**
  * Technique (G4, G5, G12).
@@ -37,9 +43,13 @@ const PRESS_HOLD_MS = 1100;
  *
  * Both labels share one grid cell, so the box is the wider of the two and nothing moves. The
  * letters are generated content: they cannot be found, selected or read twice, and the one real
- * copy of the label is the `sr-only` one. A letter at rest has no filter at all (G13).
+ * copy of the label is the `sr-only` one. At rest the letters on show have no filter (G13). The
+ * ones waiting to arrive keep theirs, at an opacity of 0.
  *
- * The letters are split by character, so it is not for scripts whose letters join.
+ * It goes back as the same wave. Leave in the middle of it and the later letters wait their turn
+ * as they are, for up to 24ms each, which is the cost of that.
+ *
+ * Set letter by letter, it is not for scripts whose letters join.
  *
  * G8: at rest it is the label, sharp. On touch a press runs the exchange, holds it long enough
  * to read, and goes back. G10: under reduced motion the labels change places at once.
@@ -90,7 +100,7 @@ export function BlurSwapLink({
       pressed = false;
       // A tap can be over before the wait is. It was still a press.
       if (!playedAt) play();
-      step = window.setTimeout(rest, PRESS_HOLD_MS - (performance.now() - playedAt));
+      step = window.setTimeout(rest, holdFor(swap) - (performance.now() - playedAt));
     };
     const cancel = (event: PointerEvent) => {
       if (!event.isPrimary || !pressed) return;
@@ -110,14 +120,14 @@ export function BlurSwapLink({
       control.removeEventListener("pointerup", up);
       control.removeEventListener("pointercancel", cancel);
     };
-  }, []);
+  }, [swap]);
 
   // Optics first while it is leaving, opacity first while it is arriving.
   const leads = "var(--hui-lead) * (1 - var(--hui-swap))";
   const follows = "var(--hui-lead) * var(--hui-swap)";
 
-  const letters = (label: string, optics: string, opacity: string) =>
-    Array.from(label).map((letter, i) => {
+  const set = (label: string, optics: string, opacity: string) =>
+    letters(label).map((letter, i) => {
       const at = `var(--hui-step) * ${i}`;
       return (
         <span
@@ -146,12 +156,12 @@ export function BlurSwapLink({
         // G7: hover with a fine pointer only, on the label or on the link around it. The long
         // form is for the link, because a hover inside an arbitrary variant gets no
         // (hover: hover) from Tailwind.
-        "pointer-fine:hover:[--hui-swap:1] pointer-fine:hover:[--hui-duration:300ms] pointer-fine:hover:[--hui-lead:100ms] pointer-fine:hover:[--hui-out:blur(var(--hui-depth))] pointer-fine:hover:[--hui-in:none]",
-        "[@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-swap:1] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-duration:300ms] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-lead:100ms] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-out:blur(var(--hui-depth))] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-in:none]",
+        "pointer-fine:hover:[--hui-swap:1] pointer-fine:hover:[--hui-duration:260ms] pointer-fine:hover:[--hui-lead:87ms] pointer-fine:hover:[--hui-out:blur(var(--hui-depth))] pointer-fine:hover:[--hui-in:none]",
+        "[@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-swap:1] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-duration:260ms] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-lead:87ms] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-out:blur(var(--hui-depth))] [@media(hover:hover)_and_(pointer:fine)]:[:is(a,button,[role=button],summary):hover_&]:[--hui-in:none]",
         // G8 and G9: a finger, and the keyboard.
-        "data-[hui-press]:[--hui-swap:1] data-[hui-press]:[--hui-duration:300ms] data-[hui-press]:[--hui-lead:100ms] data-[hui-press]:[--hui-out:blur(var(--hui-depth))] data-[hui-press]:[--hui-in:none]",
-        "focus-visible:[--hui-swap:1] focus-visible:[--hui-duration:300ms] focus-visible:[--hui-lead:100ms] focus-visible:[--hui-out:blur(var(--hui-depth))] focus-visible:[--hui-in:none]",
-        "[:is(a,button,[role=button],summary):focus-visible_&]:[--hui-swap:1] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-duration:300ms] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-lead:100ms] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-out:blur(var(--hui-depth))] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-in:none]",
+        "data-[hui-press]:[--hui-swap:1] data-[hui-press]:[--hui-duration:260ms] data-[hui-press]:[--hui-lead:87ms] data-[hui-press]:[--hui-out:blur(var(--hui-depth))] data-[hui-press]:[--hui-in:none]",
+        "focus-visible:[--hui-swap:1] focus-visible:[--hui-duration:260ms] focus-visible:[--hui-lead:87ms] focus-visible:[--hui-out:blur(var(--hui-depth))] focus-visible:[--hui-in:none]",
+        "[:is(a,button,[role=button],summary):focus-visible_&]:[--hui-swap:1] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-duration:260ms] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-lead:87ms] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-out:blur(var(--hui-depth))] [:is(a,button,[role=button],summary):focus-visible_&]:[--hui-in:none]",
         // G10: four times, to outrank the rules for the link around it (G16).
         "motion-reduce:[&&&&]:[--hui-duration:0ms] motion-reduce:[&&&&]:[--hui-lead:0ms] motion-reduce:[&&&&]:[--hui-step:0ms]",
         className,
@@ -160,10 +170,10 @@ export function BlurSwapLink({
         .join(" ")}
     >
       <span ref={inner} aria-hidden="true" className="col-start-1 row-start-1">
-        {letters(children, leads, follows)}
+        {set(children, leads, follows)}
       </span>
       <span aria-hidden="true" className={`col-start-1 row-start-1 ${swapClassName ?? ""}`}>
-        {letters(swap, follows, leads)}
+        {set(swap, follows, leads)}
       </span>
       <span className="sr-only">{children}</span>
     </span>

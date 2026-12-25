@@ -9,16 +9,22 @@ type SlideMarqueeLinkProps = Omit<React.ComponentPropsWithoutRef<"span">, "child
   arriveClassName?: string;
 };
 
+/** By what a reader would call a letter, so an accent or an emoji is not taken apart. */
+const letters = (text: string) =>
+  typeof Intl !== "undefined" && "Segmenter" in Intl
+    ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text), (s) => s.segment)
+    : Array.from(text);
+
 /**
  * How long a finger has to stay before the effect answers. Every scroll that starts on it
  * begins as a press, and without this each one would set it off.
  */
 const PRESS_WAIT_MS = 70;
-/** One whole roll, and a moment to see where it landed. */
-const PRESS_HOLD_MS = 900;
+/** How long a tap keeps it over: the last letter in, and a moment to see where it landed. */
+const holdFor = (label: string) => 690 + 26 * (letters(label).length - 1);
 
 /**
- * Technique (G4, G5, G12).
+ * Technique (G5, G12).
  *
  * Every letter is a strip with two copies of itself, one above the other, and the strip moves up
  * by half its own height. Half of it is exactly one copy at any size or font, so the copies
@@ -28,13 +34,16 @@ const PRESS_HOLD_MS = 900;
  * all at once it is over before the eye has found it, and since it ends on the same word it
  * looks as if nothing happened.
  *
+ * It goes back as the same wave. Leave in the middle of it and the later letters wait their turn
+ * as they are, for up to 26ms each, which is the cost of that.
+ *
  * The window clips with `clip-path` and not `overflow`, which would let find-in-page scroll the
  * second copy into view and would move the label off the baseline of its sentence. It has to be
  * an inner box, or it would clip the focus outline too. Its edges are softened, so letters roll
  * out of sight. The line height is held at 1.35 or the window would cut through descenders.
  *
  * The letters are generated content: they cannot be found, selected or read twice, and the one
- * real copy of the label is the `sr-only` one. They are split by character, so it is not for
+ * real copy of the label is the `sr-only` one. Set letter by letter, it is not for
  * scripts whose letters join.
  *
  * G8: at rest it is the label. On touch a press rolls it over and back. G9: the arrived state can
@@ -86,7 +95,7 @@ export function SlideMarqueeLink({
       pressed = false;
       // A tap can be over before the wait is. It was still a press.
       if (!playedAt) play();
-      step = window.setTimeout(rest, PRESS_HOLD_MS - (performance.now() - playedAt));
+      step = window.setTimeout(rest, holdFor(children) - (performance.now() - playedAt));
     };
     const cancel = (event: PointerEvent) => {
       if (!event.isPrimary || !pressed) return;
@@ -106,7 +115,7 @@ export function SlideMarqueeLink({
       control.removeEventListener("pointerup", up);
       control.removeEventListener("pointercancel", cancel);
     };
-  }, []);
+  }, [children]);
 
   return (
     <span
@@ -134,7 +143,7 @@ export function SlideMarqueeLink({
         aria-hidden="true"
         className="block [clip-path:inset(0)] [mask-image:linear-gradient(transparent,#000_9%,#000_91%,transparent)] [&&]:leading-[1.35]"
       >
-        {Array.from(children).map((letter, i) => (
+        {letters(children).map((letter, i) => (
           <span key={i} className="relative inline-block whitespace-pre align-top">
             {/* In the flow, so that the letter keeps its width and the window its height. */}
             <span data-hui-letter={letter} className="invisible before:[content:attr(data-hui-letter)]" />
