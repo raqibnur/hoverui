@@ -1,61 +1,87 @@
-"use client";
-
+import { useId } from "react";
 import { LensCard } from "./lens-card";
 
-/**
- * An elevation and the finished building. One component draws both from the same geometry,
- * because register is the whole claim: every line in the drawing has to land on the edge it
- * became. The finished colours are literal, standing in for a photograph; the drawing uses
- * the page's tokens, so it follows the light and dark stage.
- */
-function House({ built }: { built?: boolean }) {
-  const paint = (fill: string) =>
-    built
-      ? { fill }
-      : { fill: "var(--surface)", stroke: "var(--mid)", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
+/** The order a square of 16 pixels fills in. A shade of 5 is its first five. */
+const ORDER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const dots = (shade: number) =>
+  ORDER.map((n, i) => (n < shade ? `M${(i % 4) * 2} ${Math.floor(i / 4) * 2}h2v2h-2Z` : "")).join("");
+
+/** An outline, its shade in the print, and its colour in the picture. */
+type Shape = [d: string, shade: number, colour: string];
+
+/** A balloon, `r` across the shoulder, in five stripes. */
+const balloon = (x: number, y: number, r: number, light: string, dark: string): Shape[] => {
+  const gore = (k: number) =>
+    `M${x - 4 * k} ${y + r * 1.35}C${x - r * 0.5 * k} ${y + r * 0.9} ${x - r * k} ${y + r * 0.6} ${x - r * k} ${y}A${r * k} ${r} 0 0 1 ${x + r * k} ${y}C${x + r * k} ${y + r * 0.6} ${x + r * 0.5 * k} ${y + r * 0.9} ${x + 4 * k} ${y + r * 1.35}Z`;
+  return [
+    [gore(1), 11, dark],
+    [gore(0.66), 4, light],
+    [gore(0.28), 11, dark],
+    [`M${x - r * 0.14} ${y + r * 1.5}h${r * 0.28}v${r * 0.2}h${-r * 0.28}Z`, 15, "#5b3416"],
+  ];
+};
+
+const scene: Shape[] = [
+  ["M0 0H360V230H0Z", 1, "#ffd9a8"],
+  ["M0 108H360V230H0Z", 2, "#ffc08a"],
+  ["M0 160C60 132 110 150 170 146S290 124 360 148V230H0Z", 5, "#f0996b"],
+  ["M22 206C30 176 36 158 44 140Q48 134 53 141C60 160 66 180 76 206Z", 8, "#d9764f"],
+  ["M62 210C70 186 75 172 82 158Q86 153 91 159C98 176 104 190 112 210Z", 10, "#c4603f"],
+  ["M292 206C299 184 304 168 311 154Q315 149 320 155C327 172 333 188 342 206Z", 9, "#d9764f"],
+  ["M0 200C70 184 130 198 190 196S300 188 360 198V230H0Z", 12, "#9c4632"],
+  ...balloon(206, 88, 52, "#fff3dc", "#e2382b"),
+  ...balloon(122, 116, 19, "#ffe07a", "#1f8a8a"),
+  ...balloon(306, 62, 14, "#ffd23f", "#3a4fc4"),
+];
+
+/** Bitten corners, and a notch at each end of the line it tears along. */
+const ticket = {
+  mask: ["0 0", "100% 0", "0 100%", "100% 100%"]
+    .map((at) => `radial-gradient(circle 16px at ${at}, transparent 97%, #000) no-repeat`)
+    .concat(["76% 0", "76% 100%"].map((at) => `radial-gradient(circle 7px at ${at}, transparent 94%, #000) no-repeat`))
+    .join(","),
+  maskComposite: "intersect",
+};
+
+/** The print and the picture are the same shapes, so the lens always finds them lined up. */
+function Trip({ printed }: { printed?: boolean }) {
+  const id = useId();
   return (
-    <svg
-      viewBox="0 0 400 250"
-      preserveAspectRatio="xMidYMid slice"
-      className="block size-full"
-      style={{ background: built ? "#22304a" : "var(--surface)" }}
-      aria-hidden
-    >
-      <circle cx="322" cy="50" r="17" {...paint("#f3e6bd")} />
-      <path d="M0 196 C50 150 96 158 140 178 L140 206 H0Z" {...paint("#2c4a4a")} />
-      <path d="M300 206 V168 C330 148 368 150 400 166 V206Z" {...paint("#2c4a4a")} />
-      <rect x="92" y="128" width="216" height="78" {...paint("#c9683f")} />
-      <rect x="150" y="70" width="140" height="58" {...paint("#e9dcc3")} />
-      <path d="M140 70 H302 V62 H140Z" {...paint("#3a2621")} />
-      <path d="M82 128 H318 V120 H82Z" {...paint("#3a2621")} />
-      <rect x="166" y="84" width="46" height="32" {...paint("#ffd27a")} />
-      <rect x="226" y="84" width="46" height="32" {...paint("#ffd27a")} />
-      <rect x="108" y="144" width="86" height="46" {...paint("#ffd27a")} />
-      <path d="M137 144 V190 M165 144 V190" fill="none" stroke={built ? "#3a2621" : "var(--mid)"} strokeWidth={built ? 3 : 1} />
-      <rect x="216" y="144" width="30" height="62" {...paint("#3a2621")} />
-      <rect x="264" y="144" width="28" height="28" {...paint("#ffd27a")} />
-      <rect x="0" y="206" width="400" height="44" {...paint("#18222f")} />
-    </svg>
+    <span className="relative block size-full font-mono text-[#0f3438]" style={ticket}>
+      <svg
+        viewBox="0 0 360 230"
+        preserveAspectRatio="xMidYMid slice"
+        className="block size-full bg-[#9fd4cf]"
+      >
+        {printed &&
+          Array.from({ length: 15 }, (_, i) => (
+            <pattern key={i} id={`${id}-${i + 1}`} width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M0 0h8v8H0Z" fill="#9fd4cf" />
+              <path d={dots(i + 1)} fill="#1d5f66" shapeRendering="crispEdges" />
+            </pattern>
+          ))}
+        {scene.map(([d, shade, colour], i) => (
+          <path key={i} d={d} fill={printed ? `url(#${id}-${shade})` : colour} />
+        ))}
+        <path d="M273.6 14V216" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
+      </svg>
+      <span className="absolute left-5 top-5 text-[15px] sm:text-[22px] leading-none tracking-[-0.04em]">Cappadocia</span>
+      <span className="absolute left-5 top-[38px] text-[12px] sm:top-12 sm:text-[15px] leading-none tracking-[-0.02em]">12 – 19 May</span>
+    </span>
   );
 }
 
 export default function Preview(settings: { radius?: number }) {
   return (
-    <figure className="w-full max-w-[400px]">
-      <LensCard
-        {...settings}
-        as="a"
-        href="#lens-card"
-        aria-label="Hill House: the elevation drawing, with the finished house under the lens"
-        under={<House built />}
-        className="aspect-[8/5] rounded-xl border border-[var(--rule)] focus-visible:ring-[var(--charge)]"
-      >
-        <House />
-      </LensCard>
-      <figcaption className="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-widest text-[var(--mid)]">
-        <span>Hill House</span>
-        <span>Drawn 2024, built 2026</span>
-      </figcaption>
-    </figure>
+    <LensCard
+      {...settings}
+      as="a"
+      href="#lens-card"
+      aria-label="Trip to Cappadocia, 12 to 19 May"
+      under={<Trip />}
+      className="aspect-[36/23] w-full max-w-[380px] select-none focus-visible:ring-[#2f8088]"
+    >
+      <Trip printed />
+    </LensCard>
   );
 }

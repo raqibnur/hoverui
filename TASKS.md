@@ -144,7 +144,7 @@ Candidates and approval rules are in `SCOPE.md`.
 - [x] Batch 4 deployed
 - [x] Choose batch 5
 - [x] Build batch 5, one commit each, with touch from the start
-  - [x] `gauge-stat`
+  - [x] `gauge-stat`, `cut-word`: tried, and the earlier previews kept
   - [x] `avatar-part`
   - [x] `file-drawer`
   - [x] `echo-text`
@@ -185,9 +185,9 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] The other 8 buttons
 - [x] `draw-underline`, `blur-swap-link`, `slide-marquee-link`
 - [x] `glide-highlight`, `row-flood`, `sibling-recede`, `dock-swell`, `plucked-list`
-- [ ] `gauge-stat`
-- [ ] Polish: `tilt-card`, `reveal-card`, `chase-border-card`, `lens-card`, `tear-ticket`, `hinge-card`, `compass-card`
-- [ ] Polish: `stagger-text`, `cut-word`, `echo-text`, `sag-text`, `bracket-link`
+- [x] `gauge-stat`, `cut-word`: tried, and the earlier previews kept
+- [x] Polish: `tilt-card`, `reveal-card`, `chase-border-card`, `lens-card`, `tear-ticket`, `hinge-card`, `compass-card`
+- [x] Polish: `stagger-text`, `echo-text`, `sag-text`, `bracket-link`
 
 ## Site upgrade
 
