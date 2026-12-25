@@ -114,11 +114,13 @@ its own ground uses literal colours throughout, and looks the same on both.
 
 ## Previews
 
-Added 2026-12-25, when the motion had got ahead of the look. The buttons, `spotlight-card`,
-`peek-link`, `avatar-part` and `tumbler-price` follow it; the rest are being brought up to it.
+Added 2026-12-25, when the motion had got ahead of the look. The previews still to be brought up
+to it are listed in `TASKS.md`.
 
 - **A button preview is the button.** Nothing around it: no card, no heading, no picture. It
   carries its own colour and is large, 64px tall with 18px text.
+- **A text link preview is the words.** Large, 34px or more, straight on the stage, and short.
+  It takes the page's text colour, or one colour that has 3:1 on both stages.
 - **Everything else is one thing and the effect.** One number, one line or one picture, on a
   ground of its own. No badges, progress bars, second buttons, eyebrows or footers: each of them
   takes a look away from the effect.

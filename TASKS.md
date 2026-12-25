@@ -183,8 +183,8 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] "Copy this example" on the effect page
 - [x] Cut the first five down to one thing each, with no outer border
 - [x] The other 8 buttons
-- [ ] `draw-underline`, `blur-swap-link`, `slide-marquee-link`
-- [ ] `glide-highlight`, `row-flood`, `sibling-recede`, `dock-swell`, `plucked-list`
+- [x] `draw-underline`, `blur-swap-link`, `slide-marquee-link`
+- [x] `glide-highlight`, `row-flood`, `sibling-recede`, `dock-swell`, `plucked-list`
 - [ ] `gauge-stat`
 - [ ] Polish: `tilt-card`, `reveal-card`, `chase-border-card`, `lens-card`, `tear-ticket`, `hinge-card`, `compass-card`
 - [ ] Polish: `stagger-text`, `cut-word`, `echo-text`, `sag-text`, `bracket-link`

@@ -1,34 +1,26 @@
-"use client";
-
 import { RowFlood } from "./row-flood";
 
-/**
- * A conference timetable: rows that touch, because the effect is one level of colour passing
- * from row to row, and a gap between them would break it. The quieter text uses opacity
- * rather than a colour of its own, so it changes with the flood.
- */
-const sessions = [
-  { time: "09:30", title: "Drawing for print", room: "Hall A" },
-  { time: "10:45", title: "Type on uneven paper", room: "Studio" },
-  { time: "13:00", title: "Ink, slowly", room: "Hall B" },
-  { time: "14:15", title: "Binding by hand", room: "Studio" },
+/** The rows touch, because one level of colour passes from each to the next. */
+const classes = [
+  ["Life drawing", "10:00"],
+  ["Bookbinding", "13:00"],
+  ["Letterpress", "15:30"],
 ];
 
 export default function Preview() {
   return (
-    <ul className="w-full max-w-[400px] border-t border-[var(--rule)] text-sm text-[var(--ink)]">
-      {sessions.map(({ time, title, room }) => (
-        <li key={time} className="border-b border-[var(--rule)]">
+    <ul className="w-full max-w-[360px] rounded-[28px] bg-white py-4 font-sans text-[#141a3a]">
+      {classes.map(([name, time]) => (
+        <li key={name}>
           <RowFlood
             href="#row-flood"
-            rowClassName="px-3 py-3.5"
-            floodClassName="bg-[var(--ink)] text-[var(--paper)]"
-            className="focus-visible:z-10 focus-visible:ring-[var(--charge)]"
+            rowClassName="px-5 py-4 sm:px-7"
+            floodClassName="bg-[#2f55e8] text-white"
+            className="select-none focus-visible:z-10 focus-visible:ring-[#5474e8]"
           >
-            <span className="flex items-baseline gap-4">
-              <span className="font-mono text-xs tabular-nums opacity-75">{time}</span>
-              <span className="font-medium">{title}</span>
-              <span className="ml-auto text-xs opacity-75">{room}</span>
+            <span className="flex items-baseline justify-between gap-3 whitespace-nowrap">
+              <span className="text-[20px] font-semibold sm:text-[22px] tracking-[-0.03em]">{name}</span>
+              <span className="text-[17px] tabular-nums">{time}</span>
             </span>
           </RowFlood>
         </li>
