@@ -42,7 +42,7 @@ Swap the slug to install any of them.
 |---|---|
 | [`magnetic-button`](registry/hover/magnetic-button) | Faintly attracted to the cursor. The overshoot on release is where the personality lives. |
 | [`liquid-fill-button`](registry/hover/liquid-fill-button) | Colour floods in from the exact edge the cursor crossed. |
-| [`border-trace-button`](registry/hover/border-trace-button) | A point of light runs one lap of the border and settles into a low glow. |
+| [`border-trace-button`](registry/hover/border-trace-button) | A light runs one lap of the border, draws it closed and settles into a low glow. |
 | [`scramble-button`](registry/hover/scramble-button) | The label decodes left to right, so the eye can follow a wavefront across the word. |
 | [`relay-arrow-button`](registry/hover/relay-arrow-button) | The arrow leaves through one corner; a beat later its twin arrives from the opposite one. |
 | [`door-button`](registry/hover/door-button) | The label slides apart like two doors, with a second label standing behind. |

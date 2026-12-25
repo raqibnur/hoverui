@@ -36,11 +36,11 @@ of approach.
 *Technique:* radial-gradient position driven by two CSS vars, set once on pointer enter.
 
 ### 3. `border-trace-button`
-A single point of light completes exactly one lap of the border and settles into a steady
-low glow. It should read as a circuit energising, then holding.
+A single point of light completes exactly one lap of the border, from where the cursor came
+in, drawing the line behind it, and settles into a steady low glow. It should read as a circuit energising, then holding.
 **Not this:** a light that loops continuously for as long as you hover — that reads as a
 loading state, and loading states make people wait.
-*Technique:* `conic-gradient` + mask, `css` keyframes for the lap, transition for the settle.
+*Technique:* an SVG path of the button's own edge, drawn with `stroke-dashoffset`, all transitions.
 
 ### 4. `scramble-button`
 The label *decodes* rather than shuffles — characters resolve left to right over roughly
@@ -100,13 +100,13 @@ immediately felt even by people who cannot say why.
 
 ### 11. `blur-swap-link`
 The label defocuses out as the replacement focuses in — a camera rack focus, not a
-crossfade. Both states occupy identical space so no layout shifts.
+crossfade — and the focus is pulled across it letter by letter, so most of it can be read. Both states occupy identical space so no layout shifts.
 **Not this:** an opacity crossfade with a blur filter bolted on. The blur must lead the
 opacity, or it reads as a fade with an artifact.
 
 ### 12. `slide-marquee-link`
-The label slides up and out while its duplicate arrives from below, pixel-exact, so it
-reads as one continuous strip moving past a window.
+The label rolls up and out letter by letter while its duplicate arrives from below,
+pixel-exact, so a wave runs along it past one window.
 **Not this:** two independently animated spans. If the timing or offset is off by even a
 pixel the illusion collapses and it looks broken rather than stylish.
 

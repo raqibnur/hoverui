@@ -4,313 +4,282 @@ import * as React from "react";
 
 type BorderTraceButtonProps = React.ComponentPropsWithoutRef<"button"> & {
   /**
-   * Colour of the travelling light and the low glow it hands off to. Defaults to
-   * currentColor so it works on any background/text colour without a prop.
+   * Colour of the light, the line it draws and the glow it leaves. Defaults to currentColor, so
+   * it works on any button without a prop.
    */
   traceColor?: string;
 };
+
+const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
 /**
  * How long a finger has to stay before the effect answers. Every scroll that starts on it
  * begins as a press, and without this each one would set it off.
  */
 const PRESS_WAIT_MS = 70;
-/** The 600ms lap, and the glow all the way up behind it. */
-const PRESS_HOLD_MS = 740;
+/** The lap, the glow, and a moment lit. */
+const PRESS_HOLD_MS = 1250;
+/** Thickness of the line, in px. */
+const LINE = 2;
 
 /**
- * Technique (SCOPE.md §3, G5, G12):
- * A masked ring sits on the button's own box — padding + mask-composite:"exclude" knocks
- * out the interior, leaving only a border-width annulus (the classic gradient-border
- * trick). Two children live inside that mask, so both are clipped to the ring for free:
- *   - the lap: an oversized conic-gradient square, rotated exactly once by @keyframes
- *     (transform + opacity only — compositor-only, G12).
- *   - the glow: a flat fill of the same colour, held at a low opacity once the lap hands
- *     off (G4: the settle is the point, not the trip around).
- * `@keyframes hui-trace-lap` ships via registry.json's `css` field (AUTHORING.md §4) and
- * this repo's app/globals.css, so nothing here requires a manual stylesheet edit on
- * install (docs/AUTHORING.md §6 gate).
+ * The light: strokes with one leading edge, each shorter than the last. They add up, so it is
+ * brightest at the front and fades out behind with no step in it.
+ */
+const TAIL = [0.26, 0.225, 0.19, 0.155, 0.12, 0.085, 0.05];
+/** How far past the closing point the light runs, so that its tail is drawn in after it. */
+const OVERRUN = TAIL[0] + 0.02;
+
+type Point = { x: number; y: number };
+
+/**
+ * The button's edge as one closed path, clockwise, starting at the place on it nearest `from`.
+ * Without `from` it starts at the middle of the top.
+ */
+function edgePath(width: number, height: number, radius: number, from?: Point) {
+  // Half a pixel over the edge. The browser rounds a button to whole pixels and not a path, and
+  // a sliver of the button would show outside the line.
+  const i = LINE / 2 - 0.5;
+  const [l, t, r, b] = [i, i, width - i, height - i];
+  const c = Math.max(0, Math.min(radius - i, (r - l) / 2, (b - t) / 2));
+  const x = Math.min(Math.max(from?.x ?? width / 2, l + c), r - c);
+  const y = Math.min(Math.max(from?.y ?? 0, t + c), b - c);
+  // Top, right, bottom, left: where to start on that side, and the corner that ends it.
+  const sides = [
+    { away: Math.abs((from?.y ?? 0) - t), start: [x, t], corner: [r - c, t, r, t + c] },
+    { away: Math.abs((from?.x ?? 0) - r), start: [r, y], corner: [r, b - c, r - c, b] },
+    { away: Math.abs((from?.y ?? 0) - b), start: [x, b], corner: [l + c, b, l, b - c] },
+    { away: Math.abs((from?.x ?? 0) - l), start: [l, y], corner: [l, t + c, l + c, t] },
+  ];
+  const first = from ? sides.reduce((best, s, n) => (s.away < sides[best].away ? n : best), 0) : 0;
+  const turns = sides.map((_, n) => {
+    const [x1, y1, x2, y2] = sides[(first + n) % 4].corner;
+    return `L${x1} ${y1}A${c} ${c} 0 0 1 ${x2} ${y2}`;
+  });
+  return `M${sides[first].start.join(" ")}${turns.join("")}Z`;
+}
+
+/**
+ * Technique (G4, G5, G12).
  *
- * G5's exception is named for this effect specifically: keyframes are correct here
- * because the lap is genuinely continuous, one-shot motion, not something a cursor
- * retargets — transitions only take over for the settle and the leave.
+ * The light runs along the button's real edge: an SVG path of the same shape, measured as it
+ * starts. Its length is called 1, so a dash is a fraction of the lap and moving the dash moves
+ * the light. That is what keeps its speed even round the ends and along the sides, which a
+ * gradient turning behind a mask cannot do.
  *
- * Touch (G8): without hover, a press runs the same lap and settle, and a tap gets all of it.
+ * The lap starts where the cursor crossed the edge. The light draws the line behind it, the line
+ * closes where it began, and the glow comes up inside as it does. Then it holds. It never loops.
  *
- * Named group (G15/G16): `group/trace` — not a bare `group`. Tailwind's `group-hover:`
- * matches ANY ancestor carrying the `group` class, and components/gallery/tile.tsx puts
- * a bare `group` on the tile `<article>`. An unnamed group here would fire the lap the
- * moment the cursor enters the tile, ~100px before it reaches the button — in the one
- * place the effect is demonstrated, the lap would finish before the user arrives. The
- * `/trace` namespace scopes matching to this button specifically.
+ * `stroke-dashoffset` is a paint, and G12 makes an exception for it here: one lap, on an area the
+ * size of a button. Everything else is opacity.
+ *
+ * It is all transitions, so leaving halfway fades what has been drawn, and coming back during
+ * the fade carries on from there. The line is only wound back once it cannot be seen.
+ *
+ * G8: at rest it is an ordinary button. On touch a press runs the lap from the edge nearest the
+ * finger. G9: so does keyboard focus, from the middle of the top. G10: under reduced motion the
+ * finished line and the glow fade in, and nothing travels.
  */
 export function BorderTraceButton({
   traceColor = "currentColor",
   className,
+  style,
   children,
   ...props
 }: BorderTraceButtonProps) {
-  /**
-   * G8: a finger has no hover, so on touch a press sets `data-hui-press` and the classes
-   * below treat it as arrival. A quick tap still gets all of it, a scroll cancels it, and it
-   * always clears itself. The host is found through its child, so a ref passed to this
-   * component is left alone.
-   */
-  const inner = React.useRef<HTMLSpanElement>(null);
+  const drawing = React.useRef<SVGSVGElement>(null);
+
   React.useEffect(() => {
-    const host = inner.current?.parentElement;
-    if (!host) return;
-    const control: HTMLElement = host;
+    const svg = drawing.current;
+    const host = svg?.parentElement;
+    if (!svg || !host) return;
     let step: number | undefined;
+    let hovering = false;
+    let focused = false;
     let pressed = false;
-    /** When this press began to play. 0 while it is still waiting. */
+    /** When this press began to play. 0 while it is still waiting, and once it is over. */
     let playedAt = 0;
 
+    /** Fits the path to the button. Not while the line can be seen, or it would jump. */
+    const fit = (from?: Point) => {
+      if (Number(getComputedStyle(svg).opacity) > 0.02) return;
+      const box = host.getBoundingClientRect();
+      const { offsetWidth, offsetHeight, clientLeft, clientTop } = host;
+      // The exact size where nothing is scaling the button. The other one is rounded, and leaves
+      // a hairline between the line and the edge.
+      const exact = Math.abs(box.width - offsetWidth) < 1;
+      const width = exact ? box.width : offsetWidth;
+      const height = exact ? box.height : offsetHeight;
+      // Over the button's own border, if it has one, rather than inside it.
+      Object.assign(svg.style, {
+        left: `${-clientLeft}px`,
+        top: `${-clientTop}px`,
+        width: `${width}px`,
+        height: `${height}px`,
+      });
+      const corner = getComputedStyle(host).borderTopLeftRadius;
+      const radius = corner.includes("%")
+        ? (parseFloat(corner) / 100) * Math.min(width, height)
+        : parseFloat(corner) || 0;
+      const d = edgePath(
+        width,
+        height,
+        radius,
+        from && { x: from.x - box.left, y: from.y - box.top },
+      );
+      svg.querySelectorAll("path").forEach((path) => path.setAttribute("d", d));
+    };
+    const sync = () => host.toggleAttribute("data-hui-on", hovering || focused || playedAt > 0);
     const play = () => {
       playedAt = performance.now();
-      host.dataset.huiPress = "";
+      sync();
     };
     const rest = () => {
-      delete host.dataset.huiPress;
+      playedAt = 0;
+      sync();
+    };
+    const enter = (event: PointerEvent) => {
+      // G7: this path is for a cursor. A finger has its own below, on any device.
+      if (event.pointerType === "touch" || !window.matchMedia(FINE_POINTER).matches) return;
+      // The first event is already inside. A step back along the way it came is where it crossed.
+      fit({ x: event.clientX - event.movementX, y: event.clientY - event.movementY });
+      hovering = true;
+      sync();
+    };
+    const leave = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      hovering = false;
+      sync();
+    };
+    const focus = () => {
+      // G9: a mouse click focuses too, and must not hold it on.
+      if (!host.matches(":focus-visible")) return;
+      fit();
+      focused = true;
+      sync();
+    };
+    const blur = () => {
+      focused = false;
+      sync();
     };
     const down = (event: PointerEvent) => {
+      // Pressing takes over from the keyboard. The browser sends no focus event for it.
+      focused = false;
+      sync();
       if (event.pointerType !== "touch" || !event.isPrimary) return;
       window.clearTimeout(step);
       pressed = true;
       playedAt = 0;
+      fit({ x: event.clientX, y: event.clientY });
       step = window.setTimeout(play, PRESS_WAIT_MS);
     };
     const up = (event: PointerEvent) => {
       if (!event.isPrimary || !pressed) return;
       window.clearTimeout(step);
       pressed = false;
-      // A tap can be over before the wait is. It was still a press.
+      // A tap can be over before the wait is. It was still a press, so it still plays.
       if (!playedAt) play();
-      step = window.setTimeout(rest, PRESS_HOLD_MS - (performance.now() - playedAt));
+      step = window.setTimeout(rest, Math.max(0, PRESS_HOLD_MS - (performance.now() - playedAt)));
     };
     const cancel = (event: PointerEvent) => {
       if (!event.isPrimary || !pressed) return;
       window.clearTimeout(step);
       pressed = false;
-      // Even if this touch never played: a tap just before may have, and be waiting to clear.
       rest();
     };
 
-    control.addEventListener("pointerdown", down);
-    control.addEventListener("pointerup", up);
-    control.addEventListener("pointercancel", cancel);
+    host.addEventListener("pointerenter", enter);
+    host.addEventListener("pointerleave", leave);
+    host.addEventListener("focus", focus);
+    host.addEventListener("blur", blur);
+    host.addEventListener("pointerdown", down);
+    host.addEventListener("pointerup", up);
+    host.addEventListener("pointercancel", cancel);
     return () => {
       window.clearTimeout(step);
-      rest();
-      control.removeEventListener("pointerdown", down);
-      control.removeEventListener("pointerup", up);
-      control.removeEventListener("pointercancel", cancel);
+      host.removeAttribute("data-hui-on");
+      host.removeEventListener("pointerenter", enter);
+      host.removeEventListener("pointerleave", leave);
+      host.removeEventListener("focus", focus);
+      host.removeEventListener("blur", blur);
+      host.removeEventListener("pointerdown", down);
+      host.removeEventListener("pointerup", up);
+      host.removeEventListener("pointercancel", cancel);
     };
   }, []);
 
+  /**
+   * One dash, `length` long, whose leading edge goes from the start of the path to just past the
+   * end of it. The gap is long enough that a second dash never comes round.
+   */
+  const dash = (length: number) =>
+    ({
+      strokeDasharray: `${length} 3`,
+      "--hui-from": length,
+      "--hui-to": length - 1 - OVERRUN,
+    }) as React.CSSProperties;
+  const runs = [
+    "[stroke-dashoffset:var(--hui-from)] group-data-[hui-on]/trace:[stroke-dashoffset:var(--hui-to)]",
+    // Leaving: hold still for as long as the fade takes, then wind back out of sight.
+    "[transition:stroke-dashoffset_0s_400ms]",
+    "group-data-[hui-on]/trace:[transition:stroke-dashoffset_920ms_cubic-bezier(0.4,0.1,0.4,1)]",
+  ].join(" ");
+
   return (
     <button
-      style={{ "--hui-trace-color": traceColor } as React.CSSProperties}
+      {...props}
+      style={{ "--hui-trace-color": traceColor, ...style } as React.CSSProperties}
       className={[
         "group/trace relative isolate inline-flex items-center justify-center",
-        // Press feedback (G11, G12): compositor-only scale, written as an arbitrary
-        // `transform` property (magnetic-button.tsx's form) rather than the `scale-*`
-        // utility. In Tailwind v4, `scale-[0.97]` emits the standalone `scale` property,
-        // not `transform` — neither transition below names `scale`, so a `scale-*`
-        // utility here would snap on both press and release instead of animating.
-        // Only :active ever sets a `transform` value; the base rule only supplies the
-        // release transition, so when :active stops matching, this 420ms spring picks up
-        // the change back to rest (G3, G4).
-        "[transition:transform_420ms_cubic-bezier(0.34,1.4,0.64,1)]",
-        "active:[transform:scale(0.97)]",
-        "active:[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)]",
-        // G9 — a keyboard user has no cursor, so :focus-visible below drives the exact
-        // same lap-then-glow arrival as :hover. This ring just makes the focus itself
-        // legible on top of it. No ring-offset: its default colour is white and halos on
-        // non-white backgrounds (magnetic-button.tsx documents the same call) — and
-        // there's no flood here for an offset to clear in the first place.
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current",
-        // The lap is the answer to a tap, so the browser's own flash is not needed.
         "[-webkit-tap-highlight-color:transparent]",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current",
+        "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
-      {...props}
     >
-      {/*
-       * The settle: an inner blurry glow in the border's own colour, held while the pointer
-       * or focus stays. This is what the lap hands off to, and it sits OUTSIDE the ring's
-       * mask on purpose — the mask exists to cut everything but the 1.5px band, and a glow
-       * confined to that band is just a brighter border. Bleeding inward from the edge is
-       * what makes the button read as lit rather than outlined.
-       *
-       * The shadow itself never animates — only its opacity does (G12). An inset shadow is
-       * a paint, so transitioning its colour or spread would be exactly the standing cost
-       * that gate rules out; a static shadow on a layer whose opacity moves is compositor
-       * work.
-       *
-       * It waits out the lap so the two do not arrive together, then holds.
-       */}
+      {/* The glow it leaves inside. The shadow never changes, only how much of it shows. */}
       <span
-        ref={inner}
         aria-hidden="true"
         className={[
-          "absolute inset-0 opacity-0",
-          "[transition:opacity_400ms_ease]",
-          "motion-safe:pointer-fine:group-hover/trace:opacity-100",
-          "motion-safe:pointer-fine:group-hover/trace:[transition:opacity_320ms_ease_420ms]",
-          "motion-safe:group-focus-visible/trace:opacity-100",
-          "motion-safe:group-data-[hui-press]/trace:opacity-100",
-          "motion-safe:group-focus-visible/trace:[transition:opacity_320ms_ease_420ms]",
-          "motion-safe:group-data-[hui-press]/trace:[transition:opacity_320ms_ease_420ms]",
-          // G10 — reduced motion keeps the glow and drops the wait, arriving settled.
-          "motion-reduce:pointer-fine:group-hover/trace:opacity-100",
-          "motion-reduce:pointer-fine:group-hover/trace:[transition:opacity_180ms_ease]",
-          "motion-reduce:group-focus-visible/trace:opacity-100",
-          "motion-reduce:group-data-[hui-press]/trace:opacity-100",
-          "motion-reduce:group-focus-visible/trace:[transition:opacity_180ms_ease]",
-          "motion-reduce:group-data-[hui-press]/trace:[transition:opacity_180ms_ease]",
+          "pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 [transition:opacity_400ms_ease]",
+          "shadow-[inset_0_0_16px_color-mix(in_oklch,var(--hui-trace-color)_50%,transparent)]",
+          "group-data-[hui-on]/trace:opacity-100",
+          "motion-safe:group-data-[hui-on]/trace:[transition:opacity_420ms_ease_480ms]",
+          "motion-reduce:group-data-[hui-on]/trace:[transition:opacity_180ms_ease]",
         ].join(" ")}
-        style={
-          {
-            borderRadius: "inherit",
-            zIndex: 0,
-            pointerEvents: "none",
-            boxShadow:
-              "inset 0 0 14px 0 color-mix(in oklch, var(--hui-trace-color) 42%, transparent)",
-          } as React.CSSProperties
-        }
       />
-
-      {/*
-       * Ring mask: static, never animated, so it costs nothing at rest (G12/G13 only
-       * constrain what actually moves). padding controls the visible band's thickness;
-       * the two-layer content-box/border-box mask XORed with "exclude" leaves only that
-       * band opaque. Both the unprefixed `mask*` and `-webkit-mask*` pairs are set
-       * explicitly — without the unprefixed pair, an engine that doesn't alias
-       * `-webkit-mask` renders no mask at all, i.e. a filled rectangle under a colour
-       * wash, not a degraded ring. border-radius: inherit keeps it locked to whatever
-       * shape the consumer's className puts on the button. overflow: hidden confines the
-       * oversized children below to this box before the mask even applies.
-       */}
-      <span
+      <svg
+        ref={drawing}
         aria-hidden="true"
-        style={
-          {
-            position: "absolute",
-            inset: 0,
-            zIndex: 0,
-            overflow: "hidden",
-            borderRadius: "inherit",
-            padding: "1.5px",
-            pointerEvents: "none",
-            mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            maskComposite: "exclude",
-            WebkitMask:
-              "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            WebkitMaskComposite: "xor",
-          } as React.CSSProperties
-        }
+        fill="none"
+        className={[
+          "pointer-events-none absolute left-0 top-0 max-w-none overflow-visible opacity-0",
+          "[stroke:var(--hui-trace-color)] [filter:drop-shadow(0_0_4px_var(--hui-trace-color))]",
+          "[transition:opacity_400ms_ease]",
+          "group-data-[hui-on]/trace:opacity-100 group-data-[hui-on]/trace:[transition:opacity_120ms_ease]",
+        ].join(" ")}
       >
-        {/*
-         * The hold: a flat fill of the ring. Rest: invisible. Armed (hover/focus-visible,
-         * motion allowed): rises to a low opacity, delayed ~450ms so it starts climbing
-         * before the lap's own tail (keyframe 88%-100% of a 600ms lap = 528ms-600ms) has
-         * finished fading — the handoff reads as one gesture, not a cut (G4). At a 600ms
-         * lap + ~450ms delay the hold is reachable within a normal pass over a button, not
-         * only after a full second of held-still hovering (G15: "holding" has to actually
-         * be reachable). Leave: an un-gated, un-delayed opacity transition always sits on
-         * the base rule, so whatever state the glow is in when the pointer/focus leaves,
-         * it eases cleanly back to 0 — no stranded state, mid-lap or fully settled (G3:
-         * 350-450ms release band; plain ease is correct for opacity per G2).
-         *
-         * `pointer-fine:` (built-in variant) gates every hover-triggered rule here,
-         * including the reduced-motion one — `group-hover:` already supplies
-         * `@media (hover: hover)` itself (Tailwind v4's default), so stacking
-         * `pointer-fine:` on top reproduces G7's full
-         * `(hover: hover) and (pointer: fine)` on both the motion-safe AND
-         * motion-reduce branches symmetrically. Focus-visible rules stay ungated — a real
-         * keyboard has no hover capability to check (G9).
-         */}
-        <span
-          aria-hidden="true"
-          className={[
-            "absolute inset-0 opacity-0",
-            "[transition:opacity_400ms_ease]",
-            "motion-safe:pointer-fine:group-hover/trace:opacity-45",
-            "motion-safe:pointer-fine:group-hover/trace:[transition:opacity_200ms_ease]",
-            "motion-safe:group-focus-visible/trace:opacity-45",
-            "motion-safe:group-data-[hui-press]/trace:opacity-45",
-            "motion-safe:group-focus-visible/trace:[transition:opacity_200ms_ease]",
-            "motion-safe:group-data-[hui-press]/trace:[transition:opacity_200ms_ease]",
-            // G10 — reduced motion keeps the information (the glow still appears) and
-            // drops the delay along with the lap: it jumps straight to settled.
-            "motion-reduce:pointer-fine:group-hover/trace:opacity-45",
-            "motion-reduce:pointer-fine:group-hover/trace:[transition:opacity_180ms_ease]",
-            "motion-reduce:group-focus-visible/trace:opacity-45",
-            "motion-reduce:group-data-[hui-press]/trace:opacity-45",
-            "motion-reduce:group-focus-visible/trace:[transition:opacity_180ms_ease]",
-            "motion-reduce:group-data-[hui-press]/trace:[transition:opacity_180ms_ease]",
-          ].join(" ")}
-          style={{ background: "var(--hui-trace-color)" } as React.CSSProperties}
+        {/* The line, drawn out behind the light. */}
+        <path
+          pathLength={1}
+          strokeWidth={LINE}
+          className={`opacity-65 ${runs} motion-reduce:[stroke-dashoffset:var(--hui-to)]! motion-reduce:transition-none!`}
+          style={dash(1 + OVERRUN)}
         />
-
-        {/*
-         * The lap: one point of light, one rotation, then it fades into the glow above.
-         * Oversized (300% of the ring, recentred) so a full rotation clears every corner
-         * of any reasonable aspect ratio.
-         *
-         * The gradient head/tail below is wide on purpose. Rotating one conic-gradient
-         * behind a rectangular mask does not move at a uniform pixel speed: local speed
-         * is proportional to the distance from the rotation centre to the ring at that
-         * point, and on a wide pill that distance is far smaller at the top/bottom-centre
-         * than at the rounded ends — on this preview's ~2.5:1 pill the difference is
-         * roughly an order of magnitude, not "slight". A narrow gradient stop all but
-         * disappears along the slow straight edges. Widening it keeps the core legible
-         * there; the cost is a longer streak through the fast corners, which reads as a
-         * motion-blur trail rather than a glitch. Fully equalising the speed would mean
-         * tracing the actual border path (an SVG stroke-dashoffset redesign) instead of a
-         * rotated conic-gradient — a different technique, out of scope for this fix.
-         *
-         * Base rule carries the leave transition for opacity ONLY — no `transform` in the
-         * list. Leaving mid-rotation removes the `animation` rule, which reverts
-         * `transform` to the base `rotate(0deg)` outright — there is no other value for
-         * it to hold. Putting `transform` in the transition would have driven that revert
-         * through every intermediate angle, i.e. sent the light backwards around the
-         * ring, with spring overshoot on top, and is also engine-dependent (some engines
-         * don't start a transition off a value change caused by an animation being
-         * removed, which would make it a hard cut instead). Dropping it trades a
-         * theoretical one-frame position reset for an honest, always-smooth fade: the
-         * reset is masked by the opacity transition starting on the very same frame, and
-         * the layer is already mostly transparent for anyone who left during the hold
-         * (the common case) or fading fast for anyone who left mid-lap.
-         */}
-        <span
-          aria-hidden="true"
-          className={[
-            "absolute top-1/2 left-1/2 h-[300%] w-[300%] opacity-0",
-            "[transform:translate(-50%,-50%)_rotate(0deg)]",
-            "[transition:opacity_380ms_ease]",
-            // Capable pointer + motion allowed: exactly one lap (G5, G7, G15 — reachable
-            // in well under a second; see the glow comment above for the retiming math).
-            "motion-safe:pointer-fine:group-hover/trace:[animation:hui-trace-lap_600ms_linear_1]",
-            // Keyboard arrival: same single lap, no pointer/touch gate (G9).
-            "motion-safe:group-focus-visible/trace:[animation:hui-trace-lap_600ms_linear_1]",
-            "motion-safe:group-data-[hui-press]/trace:[animation:hui-trace-lap_600ms_linear_1]",
-            // G10 — under reduced motion the lap never runs; only the glow (above) marks
-            // the arrival. Movement is removed, the meaning (something is armed) stays.
-          ].join(" ")}
-          style={
-            {
-              background:
-                "conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 255deg, color-mix(in oklch, var(--hui-trace-color) 45%, transparent) 300deg, var(--hui-trace-color) 344deg, var(--hui-trace-color) 360deg)",
-            } as React.CSSProperties
-          }
-        />
-      </span>
-
-      <span className="relative z-[1]">{children}</span>
+        {TAIL.map((length) => (
+          <path
+            key={length}
+            pathLength={1}
+            strokeWidth={LINE}
+            // A little toward white, as the hot part of a light is.
+            className={`opacity-30 [stroke:color-mix(in_oklch,var(--hui-trace-color)_70%,white)] motion-reduce:hidden ${runs}`}
+            style={dash(length)}
+          />
+        ))}
+      </svg>
+      <span className="relative">{children}</span>
     </button>
   );
 }

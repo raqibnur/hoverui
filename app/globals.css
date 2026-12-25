@@ -372,28 +372,6 @@
 }
 
 /*
- * registry/hover/border-trace-button — the lap. Mirrored here so this repo's own gallery
- * renders the effect live; ships to consumers via registry.json's "css" field
- * (docs/AUTHORING.md §4), so installing the component never requires this manual edit.
- */
-@keyframes hui-trace-lap {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  6% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-/*
  * registry/hover/chase-border-card — the turn. Mirrored here so this repo's own gallery
  * renders the effect live; ships to consumers via registry.json's "css" field
  * (docs/AUTHORING.md §4), so installing the component never requires this manual edit.

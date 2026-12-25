@@ -106,11 +106,9 @@ export const effects: Effect[] = [
     group: "button",
     touch: "press",
     description:
-      "A point of light completes one lap of the border, then settles into a steady low glow.",
+      "A light runs one lap of the border from where you came in, and draws a line that closes and holds.",
     motion: {
-      // The published curve has to be one the effect actually performs. The lap itself
-      // runs on @keyframes (linear, not a transition-band value), so the number here is
-      // the glow's leave transition — the release a user actually sees on the tile.
+      // The lap is 920ms. What is published is the leave, the release a visitor sees.
       release: "400ms",
       curve: "ease",
     },
@@ -287,14 +285,11 @@ export const effects: Effect[] = [
     group: "text",
     touch: "press",
     description:
-      "The label defocuses out as its replacement racks in — the optics lead the opacity, so it is not a crossfade.",
+      "Focus is pulled across the label, and each letter gives way to the one in its place.",
     motion: {
-      // 240ms in, 400ms out. The published release is the leave, and the curve is the
-      // out-curve rather than the spring: overshoot past a zero radius is invalid and
-      // clamps, so a spring would spend its overshoot sitting still. Both are performed.
-      // The lead is 37.5% of whichever duration is running — 90ms on the way in.
-      lead: "150ms",
-      release: "640ms",
+      // For one letter, which starts 24ms after the one before it.
+      lead: "127ms",
+      release: "380ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
@@ -304,14 +299,11 @@ export const effects: Effect[] = [
     group: "text",
     touch: "press",
     description:
-      "The label slides up and its duplicate arrives from below, as one strip moving past a window.",
+      "The label rolls over letter by letter, each sliding out as its copy arrives from below.",
     motion: {
-      // 240ms in, 400ms out, both on the out-curve. Not the spring the release band pairs
-      // with: the leave runs -50% back to 0%, so a spring would overshoot past 0% and drive
-      // the strip down past rest, exposing the blank above the first copy and collapsing
-      // the illusion SCOPE §12 exists to protect.
-      release: "400ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+      // For one letter, which starts 26ms after the one before it.
+      release: "420ms",
+      curve: "cubic-bezier(0.32, 0.72, 0, 1)",
     },
   },
   {
