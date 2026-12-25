@@ -44,4 +44,5 @@ export const keyGlyphs: Record<string, string> = {
   "exploded-card": "m12 3 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4",
   "crop-image": "M7 2v15h15M2 7h15v15",
   "bracket-link": "M8.5 4H4v16h4.500M15.5 4H20v16h-4.500M10 12h4",
+  "halftone-button": "M5 5h.01M12 5h.01M19 5h.01M5 12h.01M5 19h.01M12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M19 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
 };

@@ -637,6 +637,21 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "halftone-button",
+    title: "Halftone Button",
+    group: "button",
+    touch: "press",
+    description:
+      "A print screen of dots swells from the side you came in on until it is solid ink.",
+    motion: {
+      release: "400ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+    controls: [
+      { prop: "columns", label: "Dots across", min: 8, max: 28, step: 1, value: 16 },
+    ],
+  },
 ];
 
 /**

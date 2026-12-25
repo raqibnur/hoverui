@@ -710,6 +710,23 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "halftone-button",
+      "type": "registry:component",
+      "title": "Halftone Button",
+      "description": "A button that fills like a print screen: a grid of dots, always there as fine specks, swells from the side the cursor crossed until it is one solid colour, and shrinks back toward where it left. fillColor is the dots and fillTextColor the label on them, so keep the two readable together. columns is how many dots fit across; fewer makes a coarser screen. The count holds for a button twice as wide as it is tall, or wider; a squarer one shows fewer, larger dots. Pass as=\"a\" for a link. On touch a press floods it from the finger. Under reduced motion the colour fades in whole.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/halftone-button/halftone-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/halftone-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
     }
   ]
 }
