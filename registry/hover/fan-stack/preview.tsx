@@ -13,7 +13,7 @@ const posters = [
 /** A collection in a shop. The stack is the link, and it reaches over the whole card. */
 export default function Preview() {
   return (
-    <div className="relative flex w-full max-w-[310px] flex-col items-center rounded-b-[14px] rounded-t-[155px] bg-[#c9e0cd] pb-5 pt-[34px] font-sans text-[#17342a]">
+    <div className="relative flex w-full max-w-[310px] [container-type:inline-size] flex-col items-center rounded-b-[14px] rounded-t-[155px] bg-[#c9e0cd] pb-5 pt-[34px] font-sans text-[#17342a]">
       <FanStack
         as="a"
         href="#fan-stack"
@@ -21,7 +21,7 @@ export default function Preview() {
         angle={9}
         spread={20}
         cardClassName="rounded-[4px] ring-[#17342a]"
-        className="h-[164px] w-[123px] before:absolute before:-bottom-[92px] before:-top-[34px] before:left-1/2 before:-z-10 before:w-[270px] before:-translate-x-1/2 before:content-['']"
+        className="h-[164px] w-[123px] before:absolute before:-bottom-[98px] before:-top-[34px] before:left-1/2 before:-z-10 before:w-[100cqw] before:-translate-x-1/2 before:rounded-b-[14px] before:rounded-t-[155px] before:content-['']"
       >
         {posters.map(({ paper, ink, shape }) => (
           <svg key={paper} viewBox="0 0 150 200" preserveAspectRatio="xMidYMid slice" aria-hidden>

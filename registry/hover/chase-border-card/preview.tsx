@@ -19,7 +19,7 @@ export default function Preview() {
         <span className="text-[60px] font-semibold leading-[0.9] tracking-[-0.06em] tabular-nums">$24</span>
         <span className="text-[16px]">a month</span>
       </p>
-      <ul className="mt-5 grid gap-2 text-[16px] leading-tight">
+      <ul role="list" className="mt-5 grid gap-2 text-[16px] leading-tight">
         {includes.map((item) => (
           <li key={item} className="flex items-center gap-2.5">
             <svg viewBox="0 0 16 16" aria-hidden className="size-4 shrink-0" fill="none" stroke="#b9f24a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

@@ -11,9 +11,9 @@ export default function Preview() {
       bearing={-40}
       activeColor="#f0421f"
       needleClassName="text-[#6d5bd0]"
-      className="flex h-[300px] w-full max-w-[440px] select-none flex-col justify-end rounded-[24px] bg-[#ddd6ff] font-sans text-[#1d1440] focus-visible:ring-[#5b46c9] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+      className="h-[300px] w-full max-w-[440px] select-none rounded-[24px] bg-[#ddd6ff] font-sans text-[#1d1440] focus-visible:ring-[#5b46c9] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
     >
-      <span className="block bg-[linear-gradient(to_top,#ddd6ff_78%,transparent)] px-5 pb-5 pt-12 sm:px-7 sm:pb-6">
+      <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,#ddd6ff_78%,transparent)] px-5 pb-5 pt-12 sm:px-7 sm:pb-6">
         <span className="block text-[25px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[30px]">
           Get everyone facing the same way
         </span>

@@ -19,11 +19,14 @@ function Can({ x, y, body, ink }: { x: number; y: number; body: string; ink: str
   );
 }
 
-/** One project in a portfolio. The name is in the picture, so nothing waits for a hover. */
+/**
+ * One project in a portfolio. Its name is on the can. With a mouse the kind of work and the link
+ * arrive on hover, and on touch they are already there.
+ */
 export default function Preview() {
   return (
     <RevealCard
-      saturation={0.85}
+      saturation={0.65}
       className="w-full max-w-[340px] bg-[#fffaf5] p-2.5 font-sans text-[#2b0f18]"
       caption={
         <a

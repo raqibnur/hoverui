@@ -9,7 +9,7 @@ const classes = [
 
 export default function Preview() {
   return (
-    <ul className="w-full max-w-[360px] rounded-[28px] bg-white py-4 font-sans text-[#141a3a]">
+    <ul role="list" className="w-full max-w-[360px] rounded-[28px] bg-white py-4 font-sans text-[#141a3a]">
       {classes.map(([name, time]) => (
         <li key={name}>
           <RowFlood

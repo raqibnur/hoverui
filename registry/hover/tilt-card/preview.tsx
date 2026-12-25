@@ -1,6 +1,6 @@
 import { TiltCard } from "./tilt-card";
 
-/** A membership card, the size and shape of the real thing. */
+/** A membership card, in the proportions of a real one. */
 export default function Preview(settings: { maxTilt?: number; perspective?: number }) {
   return (
     <TiltCard
