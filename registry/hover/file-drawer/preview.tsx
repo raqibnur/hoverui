@@ -1,17 +1,14 @@
 import { FileDrawer } from "./file-drawer";
 
 /**
- * Case studies, filed. The name is on the tab and the job just under it, so the drawer reads
- * while it is shut. The last line is further down, where it only shows once a file is up and
- * the ones in front have tipped away. Both go on the side that the next tab leaves clear.
- *
- * The colours are literal, standing in for card stock, so they look the same on both stages.
+ * Case studies, filed. The tabs keep to the right, clear of the titles. The last line only shows
+ * once a file is up, so it is only an extra.
  */
 const files = [
-  { name: "Halden Ferry", job: "Identity", more: "9 boats", stock: "#e0b04a", tab: "left-0", note: "right-3 text-right" },
-  { name: "Museum of Salt", job: "Signage", more: "64 signs", stock: "#d97b5c", tab: "left-[19%]", note: "left-3" },
-  { name: "Night Trains", job: "Campaign", more: "5 cities", stock: "#8db3a2", tab: "left-[38%]", note: "left-3" },
-  { name: "Orchard Radio", job: "Website", more: "1 dial", stock: "#efe2c4", tab: "left-[57%]", note: "left-3" },
+  { name: "Halden Ferry", job: "Identity", more: "Nine boats, one flag", stock: "#ffc93c", tab: "@[370px]:left-[45%]" },
+  { name: "Museum of Salt", job: "Signage", more: "64 signs, no arrows", stock: "#ff7d5c", tab: "@[370px]:left-[56%]" },
+  { name: "Night Trains", job: "Campaign", more: "Five cities by morning", stock: "#8fd6b4", tab: "@[370px]:left-[67%]" },
+  { name: "Orchard Radio", job: "Website", more: "A site with one dial", stock: "#c3b3ff", tab: "@[370px]:left-[78%]" },
 ];
 
 /** The inside curve where a tab meets its file. */
@@ -29,51 +26,55 @@ function Flare({ stock, side }: { stock: string; side: "left" | "right" }) {
 
 export default function Preview() {
   return (
-    <div className="w-full max-w-[320px]">
-      {/* Trims the files where they go down into the drawer, and not where they come up. */}
-      <div className="px-3 pt-6 [clip-path:inset(-2rem_0_0)]">
-        <FileDrawer className="h-[200px]">
-          {files.map(({ name, job, more, stock, tab, note }, i) => (
-            <li key={name} className={i > 0 ? "-mt-[88px]" : undefined}>
-              <a
-                href="#file-drawer"
-                className="group relative block h-[132px] pt-6 text-[#1c1712] [filter:drop-shadow(0_-1px_2px_rgb(0_0_0/0.22))] [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none"
-              >
-                <span
-                  className={`absolute top-0 flex h-6 w-[43%] items-center justify-center whitespace-nowrap rounded-t-lg pt-0.5 text-[12px] font-medium leading-none tracking-[-0.01em] group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-[3px] ${tab}`}
-                  style={{ background: stock }}
+    <div className="@container w-full max-w-[400px]">
+      <div className="w-full font-sans">
+        {/* Trims the files where they go down into the drawer, and not where they come up. */}
+        <div className="px-3 pt-5 [clip-path:inset(-2rem_0_0)] @[370px]:px-4">
+          <FileDrawer aria-labelledby="selected-work" className="h-[214px]">
+            {files.map(({ name, job, more, stock, tab }, i) => (
+              <li key={name} className={i > 0 ? "-mt-[98px]" : undefined}>
+                <a
+                  href="#file-drawer"
+                  className="group relative block h-[146px] select-none pt-[22px] text-[#1b1530] [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none"
                 >
-                  {name}
-                  {i > 0 && <Flare stock={stock} side="left" />}
-                  {i < files.length - 1 && <Flare stock={stock} side="right" />}
-                </span>
-                <span
-                  className={[
-                    "relative block h-full rounded-lg group-focus-visible:ring-2 group-focus-visible:ring-inset group-focus-visible:ring-[#1c1712]",
-                    // Square under a tab that sits at the very edge, so the two are one shape.
-                    i === 0 ? "rounded-tl-none" : "",
-                    i === files.length - 1 ? "rounded-tr-none" : "",
-                  ].join(" ")}
-                  style={{ background: stock }}
-                >
-                  <span className={`absolute top-2.5 font-mono text-[10px] leading-none ${note}`}>
+                  <span
+                    className={`absolute left-[70%] top-0 flex h-[23px] w-[30%] @[370px]:w-[22%] items-center justify-center whitespace-nowrap rounded-t-[7px] pt-0.5 text-[12px] font-medium leading-none @[370px]:text-[14px] ${tab}`}
+                    style={{ background: stock }}
+                  >
                     {job}
+                    <Flare stock={stock} side="left" />
+                    {i < files.length - 1 && (
+                      <span className="@max-[370px]:hidden">
+                        <Flare stock={stock} side="right" />
+                      </span>
+                    )}
                   </span>
-                  <span className={`absolute top-[45px] font-mono text-[10px] leading-none ${note}`}>
-                    {more}
+                  <span
+                    className={[
+                      "relative block h-full rounded-[7px] px-4 pt-[6px] group-focus-visible:ring-2 group-focus-visible:ring-inset group-focus-visible:ring-[#1b1530]",
+                      // Square under a tab that sits at the very edge, so the two are one shape.
+                      i === files.length - 1 ? "rounded-tr-none" : "@max-[370px]:rounded-tr-none",
+                    ].join(" ")}
+                    style={{ background: stock }}
+                  >
+                    <span className="block whitespace-nowrap text-[18px] font-semibold leading-[26px] tracking-[-0.045em] @[290px]:text-[21px] @[370px]:text-[26px]">{name}</span>
+                    <span className="mt-[19px] block text-[15px] leading-none">{more}</span>
                   </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </FileDrawer>
-      </div>
-      {/* The front of the drawer: a label in its holder, and a pull. */}
-      <div className="relative flex h-14 flex-col items-center justify-center gap-1.5 rounded-lg border border-[var(--rule)] bg-[var(--surface)] shadow-[0_-3px_8px_-3px_rgb(0_0_0/0.25)]">
-        <span className="rounded-[3px] border border-[var(--rule)] bg-[var(--paper)] px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-widest text-[var(--mid)]">
-          Selected work
-        </span>
-        <span aria-hidden className="h-1.5 w-12 rounded-full bg-[var(--mid)] opacity-50" />
+                </a>
+              </li>
+            ))}
+          </FileDrawer>
+        </div>
+        {/* The front of the drawer, which is the heading of the section. */}
+        <div className="relative flex h-[62px] items-center justify-between rounded-[10px] bg-[#2b1d6e] px-4 text-white @[370px]:px-5">
+          <h3 id="selected-work" className="whitespace-nowrap text-[18px] font-semibold tracking-[-0.04em] @[370px]:text-[21px]">Selected work</h3>
+          <a
+            href="#file-drawer"
+            className="select-none whitespace-nowrap rounded-[6px] px-2 py-1.5 text-[15px] @[370px]:text-[16px] underline decoration-2 underline-offset-4 [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            See all 24
+          </a>
+        </div>
       </div>
     </div>
   );
