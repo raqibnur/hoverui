@@ -37,7 +37,7 @@ export default function Preview(settings: { maxTilt?: number; perspective?: numb
     >
       <a
         href="#tilt-card"
-        className="m-[14px] flex h-[257px] select-none flex-col p-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+        className="m-[14px] flex h-[257px] select-none flex-col p-2.5 [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
       >
         <svg viewBox="0 0 44 48" aria-hidden shapeRendering="crispEdges" className="block w-full" style={{ background: "#ff9d45" }}>
           <g transform="translate(0 .5)">

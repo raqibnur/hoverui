@@ -64,6 +64,11 @@ export function SlideMarqueeLink({
    * component is left alone.
    */
   const inner = React.useRef<HTMLSpanElement>(null);
+  /** Kept to one side, so a label that changes on tap does not cut its own effect short. */
+  const label = React.useRef(children);
+  React.useEffect(() => {
+    label.current = children;
+  }, [children]);
   React.useEffect(() => {
     const host = inner.current?.parentElement;
     if (!host) return;
@@ -95,7 +100,7 @@ export function SlideMarqueeLink({
       pressed = false;
       // A tap can be over before the wait is. It was still a press.
       if (!playedAt) play();
-      step = window.setTimeout(rest, holdFor(children) - (performance.now() - playedAt));
+      step = window.setTimeout(rest, holdFor(label.current) - (performance.now() - playedAt));
     };
     const cancel = (event: PointerEvent) => {
       if (!event.isPrimary || !pressed) return;
@@ -115,7 +120,7 @@ export function SlideMarqueeLink({
       control.removeEventListener("pointerup", up);
       control.removeEventListener("pointercancel", cancel);
     };
-  }, [children]);
+  }, []);
 
   return (
     <span

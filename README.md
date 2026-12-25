@@ -83,7 +83,7 @@ Swap the slug to install any of them.
 | [`stagger-text`](registry/hover/stagger-text) | Letters lift in a 35ms wavefront, legible at every frame. |
 | [`draw-underline`](registry/hover/draw-underline) | Draws from the side you entered, retracts toward the side you left. |
 | [`blur-swap-link`](registry/hover/blur-swap-link) | A camera rack focus between two labels, not a crossfade. |
-| [`slide-marquee-link`](registry/hover/slide-marquee-link) | One continuous strip moving past a window, pixel-exact. |
+| [`slide-marquee-link`](registry/hover/slide-marquee-link) | The label rolls over letter by letter as its copy arrives from below. |
 | [`peek-link`](registry/hover/peek-link) | An image rides beside the cursor, leaning with its speed. |
 | [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
 | [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |

@@ -25,7 +25,7 @@ export default function Preview() {
       </svg>
       <a
         href="#chase-border-card"
-        className="absolute inset-[7.7%] flex select-none flex-col items-center justify-evenly text-center text-[52px] font-black uppercase leading-none tracking-[-0.02em] text-[#1c1410] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[#b3240f] sm:text-[70px]"
+        className="absolute inset-x-[7.7%] inset-y-[12.7%] flex [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] select-none flex-col items-center justify-evenly text-center text-[52px] font-black uppercase leading-none tracking-[-0.02em] text-[#1c1410] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-[#b3240f] sm:text-[70px]"
       >
         <span>Late</span> <span>Show</span>
       </a>

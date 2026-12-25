@@ -69,6 +69,11 @@ export function BlurSwapLink({
    * component is left alone.
    */
   const inner = React.useRef<HTMLSpanElement>(null);
+  /** Kept to one side, so a label that changes on tap does not cut its own effect short. */
+  const label = React.useRef(swap);
+  React.useEffect(() => {
+    label.current = swap;
+  }, [swap]);
   React.useEffect(() => {
     const host = inner.current?.parentElement;
     if (!host) return;
@@ -100,7 +105,7 @@ export function BlurSwapLink({
       pressed = false;
       // A tap can be over before the wait is. It was still a press.
       if (!playedAt) play();
-      step = window.setTimeout(rest, holdFor(swap) - (performance.now() - playedAt));
+      step = window.setTimeout(rest, holdFor(label.current) - (performance.now() - playedAt));
     };
     const cancel = (event: PointerEvent) => {
       if (!event.isPrimary || !pressed) return;
@@ -120,7 +125,7 @@ export function BlurSwapLink({
       control.removeEventListener("pointerup", up);
       control.removeEventListener("pointercancel", cancel);
     };
-  }, [swap]);
+  }, []);
 
   // Optics first while it is leaving, opacity first while it is arriving.
   const leads = "var(--hui-lead) * (1 - var(--hui-swap))";
