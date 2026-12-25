@@ -22,7 +22,7 @@ const keys = groups.flatMap(({ id, label }) =>
  */
 export function Hero() {
   return (
-    <section className="pb-12 pt-10 sm:pt-12 lg:pb-14 lg:pt-4">
+    <section className="pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-16">
       <div className="grid items-center gap-y-10 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-x-2">
         <div className="relative z-10">
           {/*
@@ -48,21 +48,14 @@ export function Hero() {
             it to your project as a single file.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <RelayArrowButton
-              as="a"
-              href="#gallery"
-              direction="right"
-              className="h-12 rounded-full bg-[var(--ink)] pl-6 pr-5 text-[15px] font-medium text-[var(--paper)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
-            >
-              Browse all {effects.length}
-            </RelayArrowButton>
-            <p className="font-mono text-xs leading-relaxed text-[var(--mid)]">
-              No dependencies.
-              <br />
-              For landing pages, not dashboards.
-            </p>
-          </div>
+          <RelayArrowButton
+            as="a"
+            href="#gallery"
+            direction="right"
+            className="mt-8 h-12 rounded-full bg-[var(--ink)] pl-6 pr-5 text-[15px] font-medium text-[var(--paper)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
+          >
+            Browse all {effects.length}
+          </RelayArrowButton>
         </div>
 
         <div className="-mx-5 sm:mx-0 lg:-mr-10">

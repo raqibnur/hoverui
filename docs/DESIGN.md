@@ -128,8 +128,8 @@ The diagram below is the v1 layout. Since the 2026-09-29 redesign the header is 
 floating pills (logo · section nav with `/r/` · GitHub + theme toggle), and tiles are
 bezels with a footer strip — see § Tile metadata. Since 2026-12-25 the hero is two columns:
 the headline, one sentence and one button on the gallery's left edge, and the board on the
-right (stacked below `lg`, text first). It is kept short enough that the first row of tiles
-starts above the fold on a laptop.
+right (stacked below `lg`, text first). It has room above and below; on a laptop the search bar
+shows at the fold, and the first tiles start just under it.
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -333,7 +333,7 @@ position and filters. A shared link shows a card drawn by `opengraph-image.tsx` 
 
 Added 2026-12-24, at 40 effects. One bar sits between the hero and the first group: a search
 field, a chip per group, and a chip per touch type (press, slide, scroll). It is one line on a
-laptop, so the first row of tiles stays in reach of the fold.
+laptop, and it shows at the fold there, under the hero.
 
 - Chips are toggles. Pressing the active one clears it, so there is no "All".
 - An active chip is `--ink` on `--paper` reversed. `--charge` stays under the pointer.
@@ -359,12 +359,9 @@ content only exists on hover is broken on a phone. See rule 5 in `MOTION.md`.
 > Every key is a working effect. Point at one to lift it, open it to try it, and add it to your
 > project as a single file.
 > Browse all 40. (The number is read from `lib/registry.ts`.)
-> No dependencies. For landing pages, not dashboards.
 
 Say what it does. No "elevate your UI", no "beautiful, modern components", no adjectives
-that could describe any library. The last line is load-bearing: stating what the product
-is *not* for is what earns credibility with the design engineers who will decide whether
-this is serious.
+that could describe any library.
 
 ## Acceptance
 
