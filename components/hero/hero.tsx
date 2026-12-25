@@ -1,102 +1,72 @@
-import * as React from "react";
-
+import { Board } from "@/components/hero/board";
+import { keyGlyphs } from "@/components/hero/key-glyphs";
 import { TailwindLogotype } from "@/components/hero/tailwind-logotype";
-import { effects } from "@/lib/registry";
-import { BracketLink } from "@/registry/hover/bracket-link/bracket-link";
-import { DrawUnderline } from "@/registry/hover/draw-underline/draw-underline";
-import { SagText } from "@/registry/hover/sag-text/sag-text";
-import { SlideMarqueeLink } from "@/registry/hover/slide-marquee-link/slide-marquee-link";
+import { effects, effectsInGroup, groups } from "@/lib/registry";
+import { RelayArrowButton } from "@/registry/hover/relay-arrow-button/relay-arrow-button";
 import { StaggerText } from "@/registry/hover/stagger-text/stagger-text";
 
-const performer = [
-  "rounded-md text-[var(--ink)] [-webkit-tap-highlight-color:transparent]",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]",
-].join(" ");
-
-/** A word in the pitch that does what it says, and links to the tile that ships it. */
-function Performer({ slug, children }: { slug: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={`#${slug}`}
-      className={`${performer} inline-block [touch-action:pan-y_pinch-zoom] [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]`}
-    >
-      {children}
-    </a>
-  );
-}
+/** In the gallery's own order, so neighbours on the board are neighbours on the page. */
+const keys = groups.flatMap(({ id, label }) =>
+  effectsInGroup(id).map(({ slug, title }) => ({
+    slug,
+    title,
+    group: label,
+    glyph: keyGlyphs[slug],
+    initials: title.split(" ").map((word) => word[0]).join("").slice(0, 2),
+  })),
+);
 
 /**
- * The hero. Every element in it is shipped inventory or the stack the product targets — no
- * decorative filler (docs/DESIGN.md § The hero contains no decorative filler).
- *
- * Left-aligned on the same edge as the gallery headings: the headline across the full measure,
- * a hairline, then a pitch whose dark words perform the effects they name. The gallery is the
- * page's real content, so the hero stays short enough for the first tiles to show above the
- * fold on a laptop.
+ * The hero: what this is on the left, all of it on the right. The board is the registry, one
+ * key per effect, and it does the thing the site is named after (docs/DESIGN.md § The hero).
  */
 export function Hero() {
   return (
-    // Clipped at the page's own edge: a performer at the end of a line reaches past its box,
-    // and on a narrow phone that would let the page scroll sideways.
-    <section className="-mx-6 overflow-x-clip px-6 pb-14 pt-10 sm:pb-16 sm:pt-16">
-      {/*
-       * The first word of the H1 IS the shipped stagger-text effect, so a visitor triggers
-       * the product by accident while reading the headline. The word is complete in the
-       * server's HTML; its only script plays the wave once on touch.
-       *
-       * "Tailwind" is the lockup: the particle mark sized in em so it tracks the type, then
-       * the word itself. nowrap keeps the mark from being stranded at the end of a line.
-       */}
-      <h1 className="text-balance font-display text-[clamp(2.75rem,15vw,4rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-[var(--ink)] sm:text-[clamp(4rem,10vw,7.6rem)]">
-        <StaggerText>Hover</StaggerText> effects for React and{" "}
-        <span className="whitespace-nowrap">
-          <span
-            aria-hidden
-            className="mr-[0.1em] inline-block h-[0.7em] w-[1.15em] align-[-0.04em]"
-          >
-            <TailwindLogotype />
-          </span>
-          Tailwind.
-        </span>
-      </h1>
+    <section className="pb-12 pt-10 sm:pt-12 lg:pb-14 lg:pt-4">
+      <div className="grid items-center gap-y-10 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-x-2">
+        <div className="relative z-10">
+          {/*
+           * The first word of the H1 IS the shipped stagger-text effect. "Tailwind" is the
+           * lockup: the particle mark sized in em so it tracks the type, then the word itself.
+           * nowrap keeps the mark from being stranded at the end of a line.
+           */}
+          <h1 className="text-balance font-display text-[clamp(2.75rem,13vw,4rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-[var(--ink)] lg:text-[clamp(3.5rem,5.4vw,4.25rem)]">
+            <StaggerText>Hover</StaggerText> effects for React and{" "}
+            <span className="whitespace-nowrap">
+              <span
+                aria-hidden
+                className="mr-[0.1em] inline-block h-[0.7em] w-[1.15em] align-[-0.04em]"
+              >
+                <TailwindLogotype />
+              </span>
+              Tailwind.
+            </span>
+          </h1>
 
-      <div className="mt-10 grid gap-8 border-t border-[var(--rule)] pt-8 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-14">
-        <p className="font-display text-[1.625rem] font-medium leading-[1.3] tracking-[-0.025em] text-[var(--mid)] sm:text-[1.875rem]">
-          Words that{" "}
-          <Performer slug="sag-text">
-            <SagText>sag</SagText>
-          </Performer>{" "}
-          and{" "}
-          <Performer slug="slide-marquee-link">
-            <SlideMarqueeLink>roll</SlideMarqueeLink>
-          </Performer>
-          . Links that{" "}
-          <DrawUnderline
-            as="a"
-            href="#draw-underline"
-            thickness={2}
-            offset="0.08em"
-            className={performer}
-          >
-            underline
-          </DrawUnderline>{" "}
-          themselves. Brackets that{" "}
-          <Performer slug="bracket-link">
-            <BracketLink activeClassName="text-[var(--charge)]" className="mx-[0.12em]">
-              close in
-            </BracketLink>
-          </Performer>{" "}
-          on you.
-        </p>
+          <p className="mt-6 max-w-[26rem] text-pretty text-lg leading-relaxed text-[var(--mid)]">
+            Every key is a working effect. Point at one to lift it, open it to try it, and add
+            it to your project as a single file.
+          </p>
 
-        <div className="text-pretty text-base leading-relaxed text-[var(--mid)]">
-          <p>
-            {effects.length} effects, one file each, no dependencies. Add any of them with the
-            shadcn CLI, and the code is yours.
-          </p>
-          <p className="mt-4 font-mono text-xs text-[var(--ink)]">
-            Built for landing pages, not dashboards.
-          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <RelayArrowButton
+              as="a"
+              href="#gallery"
+              direction="right"
+              className="h-12 rounded-full bg-[var(--ink)] pl-6 pr-5 text-[15px] font-medium text-[var(--paper)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
+            >
+              Browse all {effects.length}
+            </RelayArrowButton>
+            <p className="font-mono text-xs leading-relaxed text-[var(--mid)]">
+              No dependencies.
+              <br />
+              For landing pages, not dashboards.
+            </p>
+          </div>
+        </div>
+
+        <div className="-mx-5 sm:mx-0 lg:-mr-10">
+          <Board keys={keys} />
         </div>
       </div>
     </section>

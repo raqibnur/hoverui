@@ -16,7 +16,7 @@ const SKY = "#38bdf8";
 
 /**
  * The Tailwind mark, sampled into particles, set inline in the H1 where the word "Tailwind"
- * begins (docs/DESIGN.md § The hero contains no decorative filler). The wordmark beside it
+ * begins (docs/DESIGN.md § The hero). The wordmark beside it
  * stays type, so the headline still reads — and is announced — as a sentence.
  *
  * It sizes to its parent, which the hero sets in `em` so the mark tracks the headline across

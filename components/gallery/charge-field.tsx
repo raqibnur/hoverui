@@ -4,8 +4,8 @@ import * as React from "react";
 
 /**
  * The page signature (docs/DESIGN.md § Signature). A single throttled pointermove listener
- * writes --px/--py to <html>; a fixed, very low-alpha radial of --charge tracks them. This
- * is the only place --charge is ever visible, and only while the pointer is on the page.
+ * writes --px/--py to the two things that read them, this field and the tiles' lit edges, and
+ * a fixed, very low-alpha radial of --charge tracks them. This is the only place --charge is ever visible, and only while the pointer is on the page.
  *
  * Rules this component keeps:
  *  - One listener for the whole page. Never per tile.
@@ -16,10 +16,14 @@ import * as React from "react";
  * fine-pointer device, and scroll position on a touch one (docs/DESIGN.md § Touch).
  */
 export function ChargeField() {
+  const field = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const root = document.documentElement;
+    const root = field.current;
+    if (!root) return;
+    // Live, so it follows the gallery's filters. Tiles are only lit under a fine pointer.
+    const tiles = document.getElementsByClassName("gallery-tile") as HTMLCollectionOf<HTMLElement>;
     let raf = 0;
     const schedule = (write: () => void) => {
       if (raf) return;
@@ -29,8 +33,10 @@ export function ChargeField() {
       });
     };
     const put = (x: number, y: number) => {
-      root.style.setProperty("--px", `${x}px`);
-      root.style.setProperty("--py", `${y}px`);
+      for (const { style } of [root, ...tiles]) {
+        style.setProperty("--px", `${x}px`);
+        style.setProperty("--py", `${y}px`);
+      }
     };
 
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -103,6 +109,7 @@ export function ChargeField() {
 
   return (
     <div
+      ref={field}
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10"
       style={{
