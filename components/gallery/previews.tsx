@@ -72,6 +72,10 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "exploded-card": lazyPreview(() => import("@/registry/hover/exploded-card/preview")),
   "crop-image": lazyPreview(() => import("@/registry/hover/crop-image/preview")),
   "bracket-link": lazyPreview(() => import("@/registry/hover/bracket-link/preview")),
+  "halftone-button": lazyPreview(() => import("@/registry/hover/halftone-button/preview")),
+  "compass-card": lazyPreview(() => import("@/registry/hover/compass-card/preview")),
+  "depth-image": lazyPreview(() => import("@/registry/hover/depth-image/preview")),
+  "breathe-panels": lazyPreview(() => import("@/registry/hover/breathe-panels/preview")),
 };
 
 /** How far outside the viewport a tile starts loading. About one screen: enough for a fast flick. */

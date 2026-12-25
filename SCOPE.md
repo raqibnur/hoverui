@@ -5,7 +5,7 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 to 7 are live, 40 effects in all.** See [v2](#v2) for all seven, and for
+**v2 is under way: batches 1 to 7 are live and batch 8 is approved.** See [v2](#v2) for all eight, and for
 what has to happen before anything else can be built.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
@@ -320,20 +320,36 @@ word takes its colour from their passing, and they close on it.
 **Not this:** brackets fading in at the ends.
 *Technique:* a coloured copy clipped to the space between two brackets on the same timing.
 
+Batch 8, approved 2026-12-25. Read-only until all four are live.
+
+### 41. `halftone-button`
+Ink through a print screen. The specks are there before anyone comes near, and they swell from
+the side the cursor crossed until they run together into solid colour. No dot ever moves.
+**Not this:** a wipe with a dot texture.
+*Technique:* one scale a dot, its delay worked out from its place and the host's direction.
+
+### 42. `compass-card`
+Every needle has weight. The near ones snap to the cursor, the far ones come late and swing past
+it, and when it goes the whole field wobbles back to one bearing.
+**Not this:** dots that light up nearby.
+*Technique:* one damped spring a needle, pulled harder the closer the cursor is.
+
+### 43. `depth-image`
+You take a step to the side in front of a real scene. What you are looking at stays put, the
+distance comes along with you, and the reeds in front go the other way.
+**Not this:** zooming the whole photo.
+*Technique:* one translate a layer, by its distance from the one that holds still.
+
+### 44. `breathe-panels`
+The row breathes in around one panel. The others give up room evenly, the gaps never change, and
+every picture stays the size it was, seen through a narrower window.
+**Not this:** animated widths.
+*Technique:* two nested windows a panel, moved by transforms alone so that no edge slips.
+
 ## Candidates
 
-Ideas, not permission. The names are working titles until approval. The last column is how
-each would play on touch (`docs/MOTION.md` G8).
-
-| Slug | Group | Idea | Not this | Touch |
-|---|---|---|---|---|
-| `halftone-button` | Buttons | Dots swell from the entry edge until they merge into solid colour | A wipe with a dot texture | Press |
-| `compass-card` | Cards | A field of small needles turns to point at the cursor | Dots that light up nearby | Slide |
-| `depth-image` | Images | Subject and background shift against each other | Zooming the whole photo | Slide |
-| `breathe-panels` | Lists | One panel opens as its neighbours narrow, with no picture squashed | Animated widths | Press |
-
-`halftone-button`, `compass-card` and `breathe-panels` move many pieces at once, so they were
-left until last.
+None left. New ideas go here first, as a table of slug, group, idea, not this and touch
+(`docs/MOTION.md` G8). They are ideas, not permission, until they are approved.
 
 ---
 

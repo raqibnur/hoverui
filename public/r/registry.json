@@ -710,6 +710,74 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "halftone-button",
+      "type": "registry:component",
+      "title": "Halftone Button",
+      "description": "A button that fills like a print screen: a grid of dots, always there as fine specks, swells from the side the cursor crossed until it is one solid colour, and shrinks back toward where it left. fillColor is the dots and fillTextColor the label on them, so keep the two readable together. columns is how many dots fit across; fewer makes a coarser screen. The count holds for a button twice as wide as it is tall, or wider; a squarer one shows fewer, larger dots. Pass as=\"a\" for a link. On touch a press floods it from the finger. Under reduced motion the colour fades in whole.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/halftone-button/halftone-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/halftone-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "compass-card",
+      "type": "registry:component",
+      "title": "Compass Card",
+      "description": "A card over a field of small compass needles that turn to the cursor: the near ones snap round, the far ones come late and swing past, and all of them wobble back to one bearing when it leaves. The needles are behind the children, so give your text its own background. columns and rows set the field, which covers the card, so match its shape. bearing is where they rest, in degrees clockwise from up. activeColor is the pointing half while they follow. On touch they follow a finger sideways while the page keeps vertical swipes; inside a sideways scroller, pass touchAction \"auto\" in style. A keyboard turns them to whatever has focus. Under reduced motion no needle turns and only the colour answers.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/compass-card/compass-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/compass-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "depth-image",
+      "type": "registry:component",
+      "title": "Depth Image",
+      "description": "A picture in cut-out layers that moves as a real scene would when you step to one side: one layer holds still, those behind it go with the cursor and those in front go the other way. layers takes one img or svg each, from the back to the front, all of the same frame and transparent where empty; two are enough. pivot is the layer that holds still, counted from 0 at the back; by default the middle one, or the front one of two. shift is the furthest any layer travels, in px, and a layer is enlarged by just that much so no edge shows. Give the component a size, such as an aspect ratio. On touch it follows a finger sideways while the page keeps vertical swipes; inside a sideways scroller, pass touchAction \"auto\" in style. Under reduced motion every layer but the pivot darkens instead.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/depth-image/depth-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/depth-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "name": "breathe-panels",
+      "type": "registry:component",
+      "title": "Breathe Panels",
+      "description": "A row of three to five linked pictures where the one under the cursor opens as the others narrow. Nothing changes width: each picture is laid out once and seen through a wider or a narrower window, so none is squashed. Each panel takes an href, a picture, a short label and an optional detail that only shows when open. A narrow panel shows the middle strip of its picture, so put what matters there. open is the share of the row an open panel takes, and gap and radius are in px. Give the row a height, and a parent with a width of its own. On touch a press opens a panel and it shuts a moment after. Under reduced motion the panels keep their places and the others dim, and detail never shows, so do not make it the only copy.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/breathe-panels/breathe-panels.tsx",
+          "type": "registry:component",
+          "target": "components/hover/breathe-panels.tsx"
+        }
+      ],
+      "categories": [
+        "list"
+      ]
     }
   ]
 }

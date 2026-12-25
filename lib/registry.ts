@@ -637,6 +637,61 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "halftone-button",
+    title: "Halftone Button",
+    group: "button",
+    touch: "press",
+    description:
+      "A print screen of dots swells from the side you came in on until it is solid ink.",
+    motion: {
+      release: "400ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+    controls: [
+      { prop: "columns", label: "Dots across", min: 8, max: 28, step: 1, value: 16 },
+    ],
+  },
+  {
+    slug: "compass-card",
+    title: "Compass Card",
+    group: "card",
+    touch: "slide",
+    description:
+      "A field of needles turns to the cursor, the near ones first, and wobbles back to its bearing.",
+    motion: {
+      release: "600ms",
+      curve: "damped swing",
+    },
+  },
+  {
+    slug: "depth-image",
+    title: "Depth Image",
+    group: "image",
+    touch: "slide",
+    description:
+      "The subject holds still while the scene behind it and in front of it moves around it.",
+    motion: {
+      track: "140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+    controls: [
+      { prop: "shift", label: "Travel", min: 6, max: 32, step: 1, value: 18, unit: "px" },
+    ],
+  },
+  {
+    slug: "breathe-panels",
+    title: "Breathe Panels",
+    group: "list",
+    touch: "press",
+    description:
+      "One panel opens as the others narrow, and no picture is squashed.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**
