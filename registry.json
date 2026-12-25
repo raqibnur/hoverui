@@ -727,6 +727,23 @@
       "categories": [
         "button"
       ]
+    },
+    {
+      "name": "compass-card",
+      "type": "registry:component",
+      "title": "Compass Card",
+      "description": "A card over a field of small compass needles that turn to the cursor: the near ones snap round, the far ones come late and swing past, and all of them wobble back to one bearing when it leaves. The needles are behind the children, so give your text its own background. columns and rows set the field, which covers the card, so match its shape. bearing is where they rest, in degrees clockwise from up. activeColor is the pointing half while they follow. On touch they follow a finger sideways while the page keeps vertical swipes; inside a sideways scroller, pass touchAction \"auto\" in style. A keyboard turns them to whatever has focus. Under reduced motion no needle turns and only the colour answers.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/compass-card/compass-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/compass-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

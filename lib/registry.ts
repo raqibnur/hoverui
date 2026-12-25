@@ -652,6 +652,18 @@ export const effects: Effect[] = [
       { prop: "columns", label: "Dots across", min: 8, max: 28, step: 1, value: 16 },
     ],
   },
+  {
+    slug: "compass-card",
+    title: "Compass Card",
+    group: "card",
+    touch: "slide",
+    description:
+      "A field of needles turns to the cursor, the near ones first, and wobbles back to its bearing.",
+    motion: {
+      release: "600ms",
+      curve: "damped swing",
+    },
+  },
 ];
 
 /**

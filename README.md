@@ -64,6 +64,7 @@ Swap the slug to install any of them.
 | [`sundial-card`](registry/hover/sundial-card) | The cursor is the sun: only the shadows move, each from its own foot. |
 | [`hinge-card`](registry/hover/hinge-card) | The cover swings open a little from the side you came in by. |
 | [`exploded-card`](registry/hover/exploded-card) | The parts lift apart like an assembly drawing. |
+| [`compass-card`](registry/hover/compass-card) | A field of needles turns to the cursor and wobbles back. |
 
 #### Images
 
