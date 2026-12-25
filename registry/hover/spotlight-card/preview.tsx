@@ -1,78 +1,67 @@
-"use client";
-
 import { SpotlightCard } from "./spotlight-card";
 
 /**
- * A pricing tier, because pricing pages are one of the four surfaces HoverUI is for
- * (CLAUDE.md § Audience) and the one where a card most needs to feel like a material rather
- * than a box. The ruled feature list gives the light something to cross: it lifts the edge
- * and the weave as it passes, and the rules read the change at a glance.
- *
- * The stage (components/gallery/tile.tsx) is recessed to --paper inside a --surface bezel
- * whose nearest edge warms under the pointer. This card separates from that on material (a
- * --surface step up from the stage) and behaviour (its edge lifts locally, under the light).
+ * A lamp on a shop's page. The card's light is the lamp's light: `--hui-on` is the card's own
+ * switch, 0 at rest and 1 while it is lit, so the bulb and the beam come up with it.
  */
-const features: [string, string][] = [
-  ["Projects", "Unlimited"],
-  ["Seats", "Up to 12"],
-  ["Support", "Next day"],
-];
-
 export default function Preview() {
+  const lit = "[transition:opacity_var(--hui-fade)_ease]";
+
   return (
     <SpotlightCard
-      glowColor="var(--charge)"
-      className="w-full max-w-[400px] rounded-xl border border-[var(--rule)] bg-[var(--surface)] p-6"
+      glowColor="#ffb45e"
+      size={420}
+      className="w-full max-w-[380px] rounded-[32px] bg-[#17171a] font-sans text-[#f6f1ea] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.14),inset_0_0_0_1px_rgb(255_255_255/0.07)]"
     >
-      <div className="flex items-baseline justify-between gap-4 font-mono text-[10px] uppercase tracking-widest text-[var(--mid)]">
-        <span>Studio</span>
-        <span>Billed yearly</span>
-      </div>
+      <svg viewBox="0 0 380 210" aria-hidden className="block w-full">
+        <defs>
+          <linearGradient id="spotlight-beam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#ffc987" stopOpacity="0.62" />
+            <stop offset="1" stopColor="#ffb45e" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="spotlight-shade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#7a2f1c" />
+            <stop offset="0.35" stopColor="#e2694a" />
+            <stop offset="1" stopColor="#6b2616" />
+          </linearGradient>
+          <radialGradient id="spotlight-bulb">
+            <stop offset="0" stopColor="#fff3dc" stopOpacity="0.95" />
+            <stop offset="0.3" stopColor="#ffcf8f" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#ffb45e" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <g className={lit} style={{ opacity: "calc(0.22 + 0.78 * var(--hui-on))" }}>
+          <path d="M136 102h108l92 108H44Z" fill="url(#spotlight-beam)" />
+        </g>
+        <path d="M190 0v46" stroke="#4b4b52" strokeWidth="3" />
+        <rect x="180" y="40" width="20" height="14" rx="4" fill="#c9a26a" />
+        <ellipse cx="190" cy="102" rx="54" ry="7" fill="#3a1810" />
+        <g className={lit} style={{ opacity: "calc(0.3 + 0.7 * var(--hui-on))" }}>
+          <ellipse cx="190" cy="102" rx="46" ry="5" fill="#ffe2b4" />
+          <circle cx="190" cy="106" r="42" fill="url(#spotlight-bulb)" />
+        </g>
+        <path d="M136 102c0-32 24-50 54-50s54 18 54 50c-12-5-96-5-108 0Z" fill="url(#spotlight-shade)" />
+        <path d="M150 88c3-16 14-26 28-29" fill="none" stroke="#ffd9c8" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
+      </svg>
 
-      <p className="mt-4 flex items-baseline gap-2">
-        <span className="font-display text-[40px] font-medium leading-none tracking-[-0.04em] text-[var(--ink)] tabular-nums">
-          $24
-        </span>
-        <span className="text-xs text-[var(--mid)]">per seat, per month</span>
-      </p>
-
-      <dl className="mt-5 border-t border-[var(--rule)] text-xs">
-        {features.map(([term, value]) => (
-          <div
-            key={term}
-            className="flex items-baseline justify-between border-b border-[var(--rule)] py-2"
+      <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+        <p className="text-2xl font-semibold tracking-[-0.03em]">Ember pendant</p>
+        <p className="mt-1 text-[15px] text-[#b3aca3]">Spun steel, warm at every level</p>
+        <div className="mt-5 flex items-center justify-between gap-4">
+          <span className="text-xl font-semibold tracking-[-0.02em] tabular-nums">$180</span>
+          <a
+            href="#spotlight-card"
+            className={[
+              "whitespace-nowrap rounded-full bg-[linear-gradient(#fffaf2,#e9dfd1)] px-4 min-[360px]:px-5 py-3 text-sm font-semibold text-[#2a1a10]",
+              "shadow-[inset_0_1px_1px_#fff,inset_0_-3px_5px_rgb(120_80_40/0.22),0_8px_16px_-6px_rgb(0_0_0/0.7)]",
+              "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb45e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17171a]",
+            ].join(" ")}
           >
-            <dt className="text-[var(--mid)]">{term}</dt>
-            <dd className="font-mono text-[11px] text-[var(--ink)]">{value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      {/*
-       * G9 — the card is not focusable, and the component's focus()/blur() work by React's
-       * onFocus bubbling from a child, so the keyboard path needs a focusable child to exist
-       * on the gallery page at all.
-       *
-       * Not pinned to the bottom with mt-auto: SpotlightCard wraps its children in its own
-       * z-index:1 div, so a flex column on the card root would lay out that wrapper instead.
-       */}
-      <a
-        href="#spotlight-card"
-        className={[
-          "mt-5 inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-[var(--ink)]",
-          "underline decoration-[var(--rule)] underline-offset-4",
-          // G1/G2/G3 — every property named, project curve, inside the enter band.
-          // G4/G11 — transform sits on the BASE rule, not only under :active, or the
-          // release would have no transform in its property list and would snap.
-          "[transition:color_200ms_cubic-bezier(0.23,1,0.32,1),text-decoration-color_200ms_cubic-bezier(0.23,1,0.32,1),transform_140ms_cubic-bezier(0.23,1,0.32,1)]",
-          "hover:decoration-[var(--ink)]",
-          "active:[transform:scale(0.97)]",
-          "focus-visible:text-[var(--charge)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--charge)]",
-        ].join(" ")}
-      >
-        Choose Studio
-        <span aria-hidden>→</span>
-      </a>
+            Add to basket
+          </a>
+        </div>
+      </div>
     </SpotlightCard>
   );
 }

@@ -97,7 +97,7 @@ export const GalleryTile = React.memo(function GalleryTile({
       className="gallery-tile group/tile relative hover:z-20 focus-within:z-20 md:last:odd:col-span-2 flex scroll-mt-28 flex-col rounded-[22px] p-1.5"
     >
       <div
-        className={`gallery-stage relative flex flex-1 items-center justify-center rounded-2xl border border-[var(--rule)] bg-[var(--paper)] p-8 shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] ${stageHeight[density]}`}
+        className={`gallery-stage relative flex flex-1 items-center justify-center rounded-2xl border border-[var(--rule)] bg-[var(--paper)] p-4 sm:p-8 shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] ${stageHeight[density]}`}
       >
         <FocusMarks />
         <EffectPreview slug={effect.slug} />

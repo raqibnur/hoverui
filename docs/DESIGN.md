@@ -15,6 +15,9 @@ dark-mode-first with a neon or gradient accent; matching them means looking like
 on day one. It is also correct on the merits: for a motion library, a loud palette
 competes with the product. Boldness is spent on motion. Everything else stays quiet.
 
+Amended 2026-12-25: this governs the page, not what stands on its stages. A preview is an
+object with its own colours, as a photograph would be. See § Previews.
+
 ## Tokens
 
 Declared on `:root` in `app/globals.css`, then mapped to `--color-*` in the `@theme inline`
@@ -105,8 +108,27 @@ the pill is dark everywhere, `--brand` is the hover colour on it (5.70 / 5.32:1)
 
 A `.light` class re-applies the light tokens to a subtree, and `.dark` the dark ones. The
 effect page's stage uses this so an effect can be judged on either background regardless
-of the page theme. Previews must therefore use the tokens, never literal hex — a hardcoded
-`#14150F` label disappears on the dark stage.
+of the page theme. Text that sits straight on the stage must therefore use the tokens, never
+literal hex — a hardcoded `#14150F` label disappears on the dark stage. An object that brings
+its own ground uses literal colours throughout, and looks the same on both.
+
+## Previews
+
+Added 2026-12-25, when the motion had got ahead of the look. The first five to follow it are
+`liquid-fill-button`, `spotlight-card`, `peek-link`, `avatar-part` and `tumbler-price`; the rest
+are being brought up to it.
+
+- **A preview is a real thing, not a specimen.** A reading goal, a lamp in a shop, a letter, a
+  balance. The effect sits where someone would really use it, and the object explains it.
+- **It fills the stage.** Most of the width on a phone, 350 to 390px beyond that.
+- **It has material.** A ground of its own, radii of 28px and up, one long soft shadow, and often
+  a paler tray around it. Buttons are lit from above: a light top edge, a darker lower one.
+- **One loud thing.** One large number, name or picture, with grey text at 15px or more under it,
+  and one strong accent. No two neighbours share an accent.
+- **Nothing borrowed.** Everything is drawn in the file. No logos, no real people, no loaded
+  images.
+- **The effect still wins.** Nothing else in the preview moves by itself, and the effect is the
+  largest change on the stage when it plays.
 
 ## Typography
 
@@ -314,6 +336,9 @@ which had no address to share or to be found by. In order:
 - The name, the one-line description, and the install command for the visitor's package manager
 - **The stage**, with a reset, and a light/dark switch of its own so an effect can be judged on
   either background. It follows the page until someone flips it
+- **Copy this example**, where the preview stands on its own: its source with the import pointed
+  at the installed file. It is read from the file the gallery renders (`lib/item.ts`), and left out
+  for a preview that uses this site's tokens or display face, which would arrive plain
 - Where they are needed, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
   upgrade), slow motion at a quarter of the speed, and the changed props to copy. Dragging a
   slider plays the effect, since the cursor is busy (`components/effect/demo-pointer.ts`). The

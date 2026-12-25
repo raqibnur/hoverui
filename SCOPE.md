@@ -5,8 +5,9 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 to 7 are live and batch 8 is approved.** See [v2](#v2) for all eight, and for
-what has to happen before anything else can be built.
+**v2 is under way: batches 1 to 8 are live.** See [v2](#v2) for all eight, and for what
+has to happen before anything else can be built. New effects are paused since 2026-12-25 while the
+existing previews are redesigned (`docs/DESIGN.md` § Previews).
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
 a category, not a design — "liquid fill" describes a thousand different effects, and an
@@ -320,7 +321,7 @@ word takes its colour from their passing, and they close on it.
 **Not this:** brackets fading in at the ends.
 *Technique:* a coloured copy clipped to the space between two brackets on the same timing.
 
-Batch 8, approved 2026-12-25. Read-only until all four are live.
+Batch 8, approved and live 2026-12-25.
 
 ### 41. `halftone-button`
 Ink through a print screen. The specks are there before anyone comes near, and they swell from

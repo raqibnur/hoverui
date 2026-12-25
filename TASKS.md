@@ -173,7 +173,20 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `depth-image`
   - [x] `breathe-panels`
 - [ ] Batch 8 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 8 deployed
+- [x] Batch 8 deployed
+
+## Preview redesign
+
+New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
+
+- [x] First five: `liquid-fill-button`, `spotlight-card`, `peek-link`, `avatar-part`, `tumbler-price`
+- [x] "Copy this example" on the effect page
+- [ ] The other 8 buttons
+- [ ] `draw-underline`, `blur-swap-link`, `slide-marquee-link`
+- [ ] `glide-highlight`, `row-flood`, `sibling-recede`, `dock-swell`, `plucked-list`
+- [ ] `gauge-stat`
+- [ ] Polish: `tilt-card`, `reveal-card`, `chase-border-card`, `lens-card`, `tear-ticket`, `hinge-card`, `compass-card`
+- [ ] Polish: `stagger-text`, `cut-word`, `echo-text`, `sag-text`, `bracket-link`
 
 ## Site upgrade
 

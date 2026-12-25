@@ -42,11 +42,14 @@ export function EffectStage({
   slug,
   name,
   controls,
+  example,
 }: {
   slug: string;
   /** The component's name, for the line that says where the copied props go. */
   name: string;
   controls?: EffectControl[];
+  /** The preview's source, ready to paste, where it can stand on its own (lib/item.ts). */
+  example?: string | null;
 }) {
   const section = React.useRef<HTMLElement>(null);
   useLoadNear(section, slug);
@@ -128,16 +131,25 @@ export function EffectStage({
         onPointerOver={(event) => {
           if (event.nativeEvent.isTrusted) endDemo(false);
         }}
-        className={`${chosen ?? ""} gallery-stage relative flex min-h-[340px] items-center justify-center rounded-2xl border border-[var(--rule)] bg-[var(--paper)] p-8 text-[var(--ink)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] sm:min-h-[460px]`}
+        className={`${chosen ?? ""} gallery-stage relative flex min-h-[340px] items-center justify-center rounded-2xl border border-[var(--rule)] bg-[var(--paper)] p-4 sm:p-8 text-[var(--ink)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] sm:min-h-[460px]`}
       >
         <EffectPreview slug={slug} settings={settings} />
       </div>
       <div className="flex items-center justify-between gap-3 py-2 pl-3 pr-2">
-        <p className={`text-xs text-[var(--mid)] ${controls ? "max-sm:sr-only" : ""}`}>
+        <p className={`text-xs text-[var(--mid)] ${controls || example ? "max-sm:sr-only" : ""}`}>
           <span className="pointer-coarse:hidden">Hover it, then tab to it.</span>
           <span className="hidden pointer-coarse:inline">Try it with a finger.</span>
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {example ? (
+            <CopyButton
+              text={example}
+              label="this example"
+              className="h-8 whitespace-nowrap rounded-full border border-[var(--rule)] px-3 text-xs"
+            >
+              Copy this example
+            </CopyButton>
+          ) : null}
           {controls ? (
             <button
               type="button"
