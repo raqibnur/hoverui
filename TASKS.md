@@ -181,7 +181,8 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 
 - [x] First five: `liquid-fill-button`, `spotlight-card`, `peek-link`, `avatar-part`, `tumbler-price`
 - [x] "Copy this example" on the effect page
-- [ ] The other 8 buttons
+- [x] Cut the first five down to one thing each, with no outer border
+- [x] The other 8 buttons
 - [ ] `draw-underline`, `blur-swap-link`, `slide-marquee-link`
 - [ ] `glide-highlight`, `row-flood`, `sibling-recede`, `dock-swell`, `plucked-list`
 - [ ] `gauge-stat`

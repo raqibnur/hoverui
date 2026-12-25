@@ -12,64 +12,37 @@ const crew: [string, string, string, string, string, React.ReactNode][] = [
 
 export default function Preview() {
   return (
-    <div className="w-full max-w-[380px] rounded-[40px] bg-[#8d8a99]/20 p-2 font-sans text-[#221f2e]">
-      <div className="rounded-[32px] bg-white p-4 shadow-[0_24px_48px_-20px_rgb(34_31_46/0.38),0_2px_4px_rgb(34_31_46/0.06)] sm:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <p>
-            <span className="block text-2xl font-semibold tracking-[-0.03em]">In the studio</span>
-            <span className="mt-0.5 block text-[15px] text-[#6a6679]">Six people until 18:00</span>
-          </p>
-          <span className="mt-1 flex items-center gap-1.5 rounded-full bg-[#e2f7e6] px-2.5 py-1 text-sm font-medium text-[#166332]">
-            <span className="size-2 rounded-full bg-[#2fbf5f] shadow-[0_0_0_3px_rgb(47_191_95/0.2)]" />
-            Open
-          </span>
-        </div>
-
-        <AvatarPart className="mt-6 flex justify-center">
-          {crew.map(([name, ground, skin, hair, shirt, style], i) => (
-            <li key={name} className={i > 0 ? "-ml-4 sm:-ml-[18px]" : undefined}>
-              <a
-                href="#avatar-part"
-                aria-label={name}
-                className="block size-11 overflow-hidden rounded-full shadow-[0_6px_12px_-4px_rgb(34_31_46/0.35)] ring-[3px] ring-white [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-[#5a3f9c] min-[360px]:size-[52px] sm:size-16"
-              >
-                <svg viewBox="0 0 64 64" className="block size-full" aria-hidden>
-                  <rect width="64" height="64" fill={ground} />
-                  <path d="M8 64c2-13 11-17 24-17s22 4 24 17Z" fill={shirt} />
-                  <path d="M26 40h12v9a6 6 0 0 1-12 0Z" fill={skin} />
-                  <path d="M26 43c4 4 8 4 12 0v3c-4 3-8 3-12 0Z" fill="#000" opacity="0.12" />
-                  <ellipse cx="32" cy="30" rx="13" ry="15" fill={skin} />
-                  <g fill={hair}>{style}</g>
-                  <g fill="#e2563b" opacity="0.28">
-                    <circle cx="24" cy="35" r="2.6" />
-                    <circle cx="40" cy="35" r="2.6" />
-                  </g>
-                  <g fill="#1d1714">
-                    <circle cx="27" cy="30.5" r="1.7" />
-                    <circle cx="37" cy="30.5" r="1.7" />
-                  </g>
-                  <path d="M28 37c2 2.5 6 2.5 8 0" fill="none" stroke={name === "Amara" ? "#fff" : "#1d1714"} strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </AvatarPart>
-
-        <a
-          href="#avatar-part"
-          className={[
-            "mt-6 flex h-[52px] items-center justify-center gap-2 rounded-full bg-[linear-gradient(#7454c4,#5a3f9c)] text-base font-semibold text-white",
-            "shadow-[inset_0_2px_3px_rgb(255_255_255/0.4),inset_0_-4px_8px_rgb(30_10_70/0.3),0_10px_20px_-8px_rgb(90_63_156/0.65)]",
-            "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5a3f9c] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
-          ].join(" ")}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill="currentColor">
-            <path d="M12 3c5.5 0 9.5 3.5 9.5 8S17.5 19 12 19c-1 0-2-.1-2.9-.4L4 21l1.3-4.4C3.5 15.2 2.5 13.2 2.5 11c0-4.5 4-8 9.5-8Z" />
-          </svg>
-          Say hello
-        </a>
-      </div>
+    <div className="flex min-h-[208px] w-full max-w-[380px] flex-col items-center justify-center gap-6 rounded-[28px] bg-white px-4 py-8 font-sans text-[#221f2e]">
+      <AvatarPart className="flex justify-center">
+        {crew.map(([name, ground, skin, hair, shirt, style], i) => (
+          <li key={name} className={i > 0 ? "-ml-4 sm:-ml-[18px]" : undefined}>
+            <a
+              href="#avatar-part"
+              aria-label={name}
+              className="block size-11 overflow-hidden rounded-full ring-[3px] ring-white [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-[#5a3f9c] min-[360px]:size-[52px] sm:size-16"
+            >
+              <svg viewBox="0 0 64 64" className="block size-full" aria-hidden>
+                <rect width="64" height="64" fill={ground} />
+                <path d="M8 64c2-13 11-17 24-17s22 4 24 17Z" fill={shirt} />
+                <path d="M26 40h12v9a6 6 0 0 1-12 0Z" fill={skin} />
+                <path d="M26 43c4 4 8 4 12 0v3c-4 3-8 3-12 0Z" fill="#000" opacity="0.12" />
+                <ellipse cx="32" cy="30" rx="13" ry="15" fill={skin} />
+                <g fill={hair}>{style}</g>
+                <g fill="#e2563b" opacity="0.28">
+                  <circle cx="24" cy="35" r="2.6" />
+                  <circle cx="40" cy="35" r="2.6" />
+                </g>
+                <g fill="#1d1714">
+                  <circle cx="27" cy="30.5" r="1.7" />
+                  <circle cx="37" cy="30.5" r="1.7" />
+                </g>
+                <path d="M28 37c2 2.5 6 2.5 8 0" fill="none" stroke={name === "Amara" ? "#fff" : "#1d1714"} strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </AvatarPart>
+      <p className="text-[28px] font-semibold tracking-[-0.04em]">In the studio</p>
     </div>
   );
 }

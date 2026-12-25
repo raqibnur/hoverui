@@ -1,16 +1,16 @@
 import { RelayArrowButton } from "./relay-arrow-button";
 
-/**
- * The arrow gets a disc of its own because the disc is the window: with a visible edge to
- * leave through and arrive from, the handoff reads at a glance.
- */
 export default function Preview() {
   return (
     <RelayArrowButton
-      className="rounded-full bg-[var(--ink)] py-1.5 pl-5 pr-1.5 text-sm font-medium text-[var(--paper)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
-      iconClassName="size-8 rounded-full bg-[var(--paper)] text-base text-[var(--ink)]"
+      type="button"
+      className={[
+        "h-16 select-none whitespace-nowrap rounded-full pl-8 pr-2.5 text-lg font-semibold bg-[linear-gradient(#8a4470,#64304f)] text-white focus-visible:ring-[3px] focus-visible:ring-[#b0588f]",
+        "shadow-[inset_0_2px_3px_rgb(255_255_255/0.35),inset_0_-4px_8px_rgb(40_5_30/0.35)]",
+      ].join(" ")}
+      iconClassName="size-11 rounded-full bg-[#ffd0a6] text-xl text-[#5b2c48]"
     >
-      View case study
+      See the route
     </RelayArrowButton>
   );
 }

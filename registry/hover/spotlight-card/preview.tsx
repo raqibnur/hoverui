@@ -11,9 +11,9 @@ export default function Preview() {
     <SpotlightCard
       glowColor="#ffb45e"
       size={420}
-      className="w-full max-w-[380px] rounded-[32px] bg-[#17171a] font-sans text-[#f6f1ea] shadow-[0_30px_60px_-24px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.14),inset_0_0_0_1px_rgb(255_255_255/0.07)]"
+      className="w-full max-w-[360px] rounded-[28px] bg-[linear-gradient(#26262b,#17171a)] font-sans text-[#f6f1ea]"
     >
-      <svg viewBox="0 0 380 210" aria-hidden className="block w-full">
+      <svg viewBox="0 14 380 196" aria-hidden className="block w-full">
         <defs>
           <linearGradient id="spotlight-beam" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffc987" stopOpacity="0.62" />
@@ -44,23 +44,22 @@ export default function Preview() {
         <path d="M150 88c3-16 14-26 28-29" fill="none" stroke="#ffd9c8" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
       </svg>
 
-      <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-        <p className="text-2xl font-semibold tracking-[-0.03em]">Ember pendant</p>
-        <p className="mt-1 text-[15px] text-[#b3aca3]">Spun steel, warm at every level</p>
-        <div className="mt-5 flex items-center justify-between gap-4">
-          <span className="text-xl font-semibold tracking-[-0.02em] tabular-nums">$180</span>
-          <a
-            href="#spotlight-card"
-            className={[
-              "whitespace-nowrap rounded-full bg-[linear-gradient(#fffaf2,#e9dfd1)] px-4 min-[360px]:px-5 py-3 text-sm font-semibold text-[#2a1a10]",
-              "shadow-[inset_0_1px_1px_#fff,inset_0_-3px_5px_rgb(120_80_40/0.22),0_8px_16px_-6px_rgb(0_0_0/0.7)]",
-              "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb45e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17171a]",
-            ].join(" ")}
-          >
-            Add to basket
-          </a>
-        </div>
+      <div className="flex items-center justify-between gap-4 p-5 pt-0">
+        <p>
+          <span className="block text-2xl font-semibold tracking-[-0.03em]">Ember</span>
+          <span className="block text-[17px] text-[#b3aca3] tabular-nums">$180</span>
+        </p>
+        <a
+          href="#spotlight-card"
+          className={[
+            "flex h-12 select-none items-center whitespace-nowrap rounded-full bg-[linear-gradient(#fffaf2,#e9dfd1)] px-6 text-[17px] font-semibold text-[#2a1a10]",
+            "shadow-[inset_0_2px_2px_#fff,inset_0_-4px_7px_rgb(120_80_40/0.22)]",
+            "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb45e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17171a]",
+          ].join(" ")}
+        >
+          Buy it
+        </a>
       </div>
     </SpotlightCard>
   );

@@ -69,39 +69,40 @@ const kyoto = (
 );
 
 const place = [
-  "rounded-md bg-[#e6def8] px-1.5 py-0.5 font-medium text-[#4a3391]",
+  "rounded-xl bg-[#e6def8] px-2.5 py-1 text-[#4a3391]",
   "focus-visible:ring-[#4a3391]",
 ].join(" ");
 
 const photo =
-  "rounded-[10px] border-2 border-white shadow-[0_18px_36px_-12px_rgb(40_30_20/0.5),0_2px_6px_rgb(40_30_20/0.18)] [@media(hover:hover)_and_(pointer:fine)]:rounded-[22px] [@media(hover:hover)_and_(pointer:fine)]:border-[6px]";
+  "rounded-[10px] border-2 border-white shadow-[0_8px_18px_-8px_rgb(40_30_20/0.4)] [@media(hover:hover)_and_(pointer:fine)]:rounded-[22px] [@media(hover:hover)_and_(pointer:fine)]:border-[6px]";
 
 export default function Preview() {
   return (
-    <div className="relative w-full max-w-[390px] rounded-[28px] bg-[#fffdf7] p-6 font-sans text-[17px] leading-[1.9] text-[#2c2723] shadow-[0_28px_56px_-28px_rgb(50_40_30/0.55),0_0_0_1px_rgb(50_40_30/0.06),inset_0_-3px_8px_rgb(120_90_50/0.06)] sm:p-8">
-      <svg viewBox="0 0 48 56" aria-hidden className="absolute right-5 top-5 w-10 rotate-6 drop-shadow-[0_2px_2px_rgb(50_40_30/0.25)] sm:right-7 sm:top-6 sm:w-12">
-        <rect width="48" height="56" rx="2" fill="#fff" stroke="#d9cfbf" strokeDasharray="3 2.5" strokeWidth="2" />
-        <rect x="5" y="5" width="38" height="46" fill="#e2563b" />
-        <path d="M11 32c7-1 9-9 16-10 5-1 8 2 11 1-2 3-6 4-9 7-4 4-9 6-18 2Z" fill="#fff3de" />
-        <path d="M22 26c-4-5-9-7-13-7 2 5 6 9 11 10Z" fill="#ffd27a" />
-      </svg>
-      <p>Hello,</p>
-      <p className="mt-3">
-        I grew up in{" "}
-        <PeekLink href="#peek-link" peek={bergen} peekRatio="1" peekClassName={photo} className={place}>
-          Bergen
-        </PeekLink>
-        , moved to{" "}
-        <PeekLink href="#peek-link" peek={lisbon} peekRatio="1" peekClassName={photo} className={place}>
-          Lisbon
-        </PeekLink>{" "}
-        for the light, and spend every autumn in{" "}
-        <PeekLink href="#peek-link" peek={kyoto} peekRatio="1" peekClassName={photo} className={place}>
-          Kyoto
-        </PeekLink>
-        .
+    <div className="w-full max-w-[400px] rounded-[28px] bg-[#fffdf7] p-6 font-sans sm:p-8">
+      <p className="text-[22px] font-medium leading-[1.75] tracking-[-0.02em] text-[#2c2723] sm:text-[26px]">
+        Born in{" "}
+        {/* Each name stays on one line with its picture and its comma. */}
+        <span className="whitespace-nowrap">
+          <PeekLink href="#peek-link" peek={bergen} peekRatio="1" peekClassName={photo} className={place}>
+            Bergen
+          </PeekLink>
+          ,
+        </span>{" "}
+        living in{" "}
+        <span className="whitespace-nowrap">
+          <PeekLink href="#peek-link" peek={lisbon} peekRatio="1" peekClassName={photo} className={place}>
+            Lisbon
+          </PeekLink>
+          ,
+        </span>{" "}
+        dreaming of{" "}
+        <span className="whitespace-nowrap">
+          <PeekLink href="#peek-link" peek={kyoto} peekRatio="1" peekClassName={photo} className={place}>
+            Kyoto
+          </PeekLink>
+          .
+        </span>
       </p>
-      <p className="mt-3 font-serif text-xl italic text-[#6b6058]">Mara</p>
     </div>
   );
 }

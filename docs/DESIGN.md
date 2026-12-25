@@ -114,17 +114,21 @@ its own ground uses literal colours throughout, and looks the same on both.
 
 ## Previews
 
-Added 2026-12-25, when the motion had got ahead of the look. The first five to follow it are
-`liquid-fill-button`, `spotlight-card`, `peek-link`, `avatar-part` and `tumbler-price`; the rest
-are being brought up to it.
+Added 2026-12-25, when the motion had got ahead of the look. The buttons, `spotlight-card`,
+`peek-link`, `avatar-part` and `tumbler-price` follow it; the rest are being brought up to it.
 
-- **A preview is a real thing, not a specimen.** A reading goal, a lamp in a shop, a letter, a
-  balance. The effect sits where someone would really use it, and the object explains it.
-- **It fills the stage.** Most of the width on a phone, 350 to 390px beyond that.
-- **It has material.** A ground of its own, radii of 28px and up, one long soft shadow, and often
-  a paler tray around it. Buttons are lit from above: a light top edge, a darker lower one.
-- **One loud thing.** One large number, name or picture, with grey text at 15px or more under it,
-  and one strong accent. No two neighbours share an accent.
+- **A button preview is the button.** Nothing around it: no card, no heading, no picture. It
+  carries its own colour and is large, 64px tall with 18px text.
+- **Everything else is one thing and the effect.** One number, one line or one picture, on a
+  ground of its own. No badges, progress bars, second buttons, eyebrows or footers: each of them
+  takes a look away from the effect.
+- **It lives inside the stage.** The tile is already a card, so nothing in it casts a drop shadow
+  of its own, or has a tray, ring or hairline round it. A picture that floats, as in `peek-link`,
+  may cast a small one. It fits the stage at the height the stage already has.
+- **It has material.** Buttons are lit from above with inset light: a bright top edge and a darker
+  lower one. Other grounds take a 28px radius.
+- **One strong colour each.** No two neighbours share one. Each has to stand out on both the light
+  and the dark stage.
 - **Nothing borrowed.** Everything is drawn in the file. No logos, no real people, no loaded
   images.
 - **The effect still wins.** Nothing else in the preview moves by itself, and the effect is the
