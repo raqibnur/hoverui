@@ -744,6 +744,23 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "depth-image",
+      "type": "registry:component",
+      "title": "Depth Image",
+      "description": "A picture in cut-out layers that moves as a real scene would when you step to one side: one layer holds still, those behind it go with the cursor and those in front go the other way. layers takes one img or svg each, from the back to the front, all of the same frame and transparent where empty; two are enough. pivot is the layer that holds still, counted from 0 at the back; by default the middle one, or the front one of two. shift is the furthest any layer travels, in px, and a layer is enlarged by just that much so no edge shows. Give the component a size, such as an aspect ratio. On touch it follows a finger sideways while the page keeps vertical swipes; inside a sideways scroller, pass touchAction \"auto\" in style. Under reduced motion every layer but the pivot darkens instead.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/depth-image/depth-image.tsx",
+          "type": "registry:component",
+          "target": "components/hover/depth-image.tsx"
+        }
+      ],
+      "categories": [
+        "image"
+      ]
     }
   ]
 }

@@ -664,6 +664,22 @@ export const effects: Effect[] = [
       curve: "damped swing",
     },
   },
+  {
+    slug: "depth-image",
+    title: "Depth Image",
+    group: "image",
+    touch: "slide",
+    description:
+      "The subject holds still while the scene behind it and in front of it moves around it.",
+    motion: {
+      track: "140ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+    controls: [
+      { prop: "shift", label: "Travel", min: 6, max: 32, step: 1, value: 18, unit: "px" },
+    ],
+  },
 ];
 
 /**

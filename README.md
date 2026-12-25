@@ -74,6 +74,7 @@ Swap the slug to install any of them.
 | [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
 | [`louvre-image`](registry/hover/louvre-image) | Slats turn over one after another to show a second picture. |
 | [`crop-image`](registry/hover/crop-image) | The frame closes in on one detail while the picture holds still. |
+| [`depth-image`](registry/hover/depth-image) | The subject holds still while the scene moves around it. |
 
 #### Text and links
 
