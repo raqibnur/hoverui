@@ -673,6 +673,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "full-quote-card",
+    title: "Full Quote Card",
+    group: "card",
+    touch: "scroll",
+    description:
+      "A short quote opens into everything they said, and each of its words goes back to where it came from.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**

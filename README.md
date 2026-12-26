@@ -65,6 +65,7 @@ Swap the slug to install any of them.
 | [`hinge-card`](registry/hover/hinge-card) | The cover swings open a little from the side you came in by. |
 | [`exploded-card`](registry/hover/exploded-card) | The parts lift apart like an assembly drawing. |
 | [`compass-card`](registry/hover/compass-card) | A field of needles turns to the cursor and wobbles back. |
+| [`full-quote-card`](registry/hover/full-quote-card) | A short quote opens into everything they said, and each of its words goes back to where it came from. |
 
 #### Images
 
