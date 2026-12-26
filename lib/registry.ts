@@ -735,6 +735,18 @@ export const effects: Effect[] = [
       curve: "simulated gravity",
     },
   },
+  {
+    slug: "water-button",
+    title: "Water Button",
+    group: "button",
+    touch: "press",
+    description:
+      "The button is a drop of water. Its edge reaches for your cursor, hangs on, and lets go.",
+    motion: {
+      release: "2400ms",
+      curve: "simulated water",
+    },
+  },
 ];
 
 /**

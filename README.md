@@ -49,6 +49,7 @@ Swap the slug to install any of them.
 | [`peel-button`](registry/hover/peel-button) | The corner nearest the cursor peels back like a sticker. |
 | [`trade-places-button`](registry/hover/trade-places-button) | The icon and the label swap sides, the icon passing in front. |
 | [`halftone-button`](registry/hover/halftone-button) | A print screen of dots swells until it is solid ink. |
+| [`water-button`](registry/hover/water-button) | The button is a drop of water. Its edge reaches for your cursor, hangs on, and lets go. |
 
 #### Cards
 

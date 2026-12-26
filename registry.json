@@ -879,6 +879,23 @@
       "categories": [
         "number"
       ]
+    },
+    {
+      "name": "water-button",
+      "type": "registry:component",
+      "title": "Water Button",
+      "description": "The button is a drop of water. Its edge reaches for your cursor, hangs on, and lets go. The water comes up to 36px outside the button, so leave it room and do not clip it. Set its colours with `deepColor` and `lightColor`. It is drawn with WebGL, and where there is none you get a plain gradient. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/water-button/water-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/water-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
     }
   ]
 }

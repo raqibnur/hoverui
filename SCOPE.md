@@ -390,6 +390,13 @@ took the place of `bead-dial` and then `abacus-stat`, neither of which shipped.
 **Not this:** digits that roll in a window (that is `tumbler-price`), or a number that counts up.
 *Technique:* gravity, a few shrinking bounces and a lean for each digit, on one transform.
 
+### 50. `water-button`
+A button that is water, not a button with water in it. The edge goes out to meet the cursor, hangs
+on as it leaves, and lets go with a shake. Two loose drops are drawn in and join it.
+**Not this:** a tiled pool with floats in it (built first, and too close to its reference), a fill
+that rises (that is `liquid-fill-button`), or a ripple circle on click.
+*Technique:* shapes that melt together, under a grid of wave heights, drawn by a shader.
+
 ## Candidates
 
 None left. New ideas go here first, as a table of slug, group, idea, not this and touch

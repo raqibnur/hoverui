@@ -66,6 +66,7 @@ body:
         - iron-card
         - subscription-calendar
         - drop-stat
+        - water-button
         - The gallery site itself
         - The registry / install command
     validations:
