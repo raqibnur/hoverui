@@ -1,71 +1,80 @@
 import { ExplodedCard } from "./exploded-card";
 
-/** A pocket radio. Shut, it is a product shot. Open, it is the reason to buy one: four parts. */
-const holes = Array.from({ length: 25 }, (_, i) => [22 + (i % 5) * 11, 22 + Math.floor(i / 5) * 11]);
+/**
+ * One layer of the stack, drawn flat: the card turns it to the view. Its name runs along the
+ * bottom edge, because that edge and the left one are all that shows once another is on top.
+ */
+function Layer({ name, ink, children }: { name: string; ink: string; children: React.ReactNode }) {
+  return (
+    <svg viewBox="0 0 120 120" className="size-full font-sans" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+      <text x="12" y="110" fill={ink} stroke="none" className="text-[17px] font-bold tracking-[-0.02em]">
+        {name}
+      </text>
+    </svg>
+  );
+}
 
-const shell = (
-  <svg viewBox="0 0 120 120" className="size-full">
-    {holes.map(([x, y]) => (
-      <circle key={`${x}-${y}`} cx={x} cy={y} r="3" fill="#14150f" />
-    ))}
-    <circle cx="93" cy="31" r="14" fill="#14150f" />
-    <path d="M93 20v10" stroke="#d8432b" strokeWidth="3.5" strokeLinecap="round" />
-    <rect x="16" y="86" width="88" height="18" rx="4" fill="#f4f5f2" />
-    <path d="M24 91v6m9-6v4m9-4v4m9-4v6m9-6v4m9-4v4m9-4v6m9-6v4m9-4v4" stroke="#14150f" strokeWidth="1.5" />
-    <path d="M68 87v16" stroke="#d8432b" strokeWidth="2.5" />
-  </svg>
+const edge = (
+  <Layer name="Edge" ink="#14160d">
+    <circle cx="60" cy="50" r="34" />
+    <path d="M26 50h68M60 16c-20 20-20 48 0 68M60 16c20 20 20 48 0 68M32 32c16 9 40 9 56 0M32 68c16-9 40-9 56 0" />
+    <g fill="#ff4f2b" stroke="none">
+      <circle cx="46" cy="38" r="5.5" />
+      <circle cx="78" cy="50" r="5.5" />
+      <circle cx="55" cy="66" r="5.5" />
+    </g>
+  </Layer>
 );
-const speaker = (
-  <svg viewBox="0 0 120 120" className="size-full">
-    <circle cx="60" cy="60" r="48" fill="#2a2b24" />
-    <circle cx="60" cy="60" r="39" fill="#4a4b43" />
-    <circle cx="60" cy="60" r="28" fill="#2a2b24" />
-    <circle cx="60" cy="60" r="13" fill="#d9d5ca" />
-    {[[12, 12], [108, 12], [12, 108], [108, 108]].map(([x, y]) => (
-      <circle key={`${x}-${y}`} cx={x} cy={y} r="4" fill="#8f8b7f" />
-    ))}
-  </svg>
+/** Under the first, only the left side and the bottom are ever seen, so only those are drawn. */
+const api = (
+  <Layer name="API" ink="#fff">
+    <path d="M13 14v8M13 34v18M13 64v6M13 82v4M23 14v18M23 44v6M23 62v20" strokeWidth="4" />
+  </Layer>
 );
-const board = (
-  <svg viewBox="0 0 120 120" className="size-full">
-    <path d="M14 30h26l12 12M14 44h18l14 14M106 34H86L74 46M106 88H84L70 74M50 106V84l8-10M30 106V90l18-18" fill="none" stroke="#9fd3b4" strokeWidth="2.5" />
-    <rect x="44" y="42" width="32" height="32" rx="2" fill="#14150f" />
-    <rect x="14" y="60" width="16" height="20" rx="2" fill="#e8c46a" />
-    <rect x="88" y="54" width="18" height="12" rx="2" fill="#d9d5ca" />
-    <circle cx="96" cy="16" r="6" fill="#e8c46a" />
-  </svg>
+const data = (
+  <Layer name="Database" ink="#fff">
+    <path d="M10 14h16v14H10zM10 34h16v14H10zM10 54h16v14H10zM10 74h16v14H10z" fill="#fff" fillOpacity="0.35" />
+  </Layer>
 );
-const battery = (
-  <svg viewBox="0 0 120 120" className="size-full">
-    <rect x="14" y="20" width="92" height="34" rx="6" fill="#2e2be8" />
-    <rect x="14" y="66" width="92" height="34" rx="6" fill="#2e2be8" />
-    <path d="M84 20h16a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H84ZM14 72a6 6 0 0 1 6-6h16v34H20a6 6 0 0 1-6-6Z" fill="#f4f5f2" />
-  </svg>
+const server = (
+  <Layer name="Server" ink="#d3f94f">
+    <path d="M11 14v72M18 14v72M25 14v72" strokeDasharray="14 10" strokeWidth="3" />
+    <path d="M94 104h.01M106 104h.01" strokeWidth="8" />
+  </Layer>
 );
 
+/** A hosting company's feature card. Lifting the stack apart answers "what do I get?" */
 export default function Preview() {
   return (
-    <ExplodedCard
-      as="a"
-      href="#exploded-card"
-      className="w-full max-w-[290px] rounded-xl border border-[var(--rule)] bg-[var(--surface)] px-5 pb-4 pt-3 text-[var(--ink)] focus-visible:ring-[var(--charge)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
-      size={116}
-      thickness={9}
-      lift={36}
-      lineClassName="border-[var(--mid)]"
-      layers={[
-        { face: shell, className: "rounded-[10px] bg-[#f0b93a]", edge: "#b5841a" },
-        { face: speaker, className: "rounded-[10px] bg-[#d9d5ca]", edge: "#a39e90" },
-        { face: board, className: "rounded-[10px] bg-[#1f6b4a]", edge: "#134631" },
-        { face: battery, className: "rounded-[10px] bg-[#8b929c]", edge: "#5d636c" },
-      ]}
-    >
-      <span className="mt-2 flex items-baseline justify-between gap-3">
-        <span className="font-display text-[19px] font-medium tracking-[-0.03em]">Pocket radio</span>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--mid)]">
-          Four parts
-        </span>
-      </span>
-    </ExplodedCard>
+    <div className="@container w-full max-w-[440px]">
+      <ExplodedCard
+        className="w-full rounded-[8px] bg-[#d3f94f] px-6 pb-6 pt-5 font-sans text-[#14160d] @[400px]:py-8 @[400px]:pl-[218px] @[400px]:pr-3"
+        size={128}
+        thickness={11}
+        lift={35}
+        lineClassName="border-[#14160d]/45"
+        layers={[
+          { face: edge, className: "rounded-[12px] bg-white", edge: "#b9bfae" },
+          { face: api, className: "rounded-[12px] bg-[#ff4f2b]", edge: "#b32c10" },
+          { face: data, className: "rounded-[12px] bg-[#3a4bff]", edge: "#1e2bb8" },
+          { face: server, className: "rounded-[12px] bg-[#24271a]", edge: "#0c0d08" },
+        ]}
+      >
+        <div className="mt-4 flex flex-col @[400px]:absolute @[400px]:inset-y-0 @[400px]:left-0 @[400px]:mt-0 @[400px]:w-[226px] @[400px]:justify-center @[400px]:pl-6">
+          <h3 className="text-[30px] font-bold leading-[0.95] tracking-[-0.055em] @[400px]:text-[37px]">
+            One push,
+            <br /> whole stack
+          </h3>
+          <p className="mt-3 text-[16px] leading-snug">Edge, API, database and servers, all hosted for you.</p>
+          <a
+            href="#exploded-card"
+            className="mt-5 select-none self-start whitespace-nowrap rounded-[8px] bg-[#14160d] px-5 py-3.5 text-[16px] font-semibold leading-none text-white [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14160d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#d3f94f]"
+          >
+            Deploy free
+          </a>
+        </div>
+      </ExplodedCard>
+    </div>
   );
 }

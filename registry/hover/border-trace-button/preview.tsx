@@ -1,17 +1,16 @@
-"use client";
-
 import { BorderTraceButton } from "./border-trace-button";
 
 export default function Preview() {
   return (
     <BorderTraceButton
-      // The token, not a literal. This was a hardcoded #2E2BE8 and went on glowing indigo
-      // after the palette moved to the brand hue — the one tile on the page still lit in the
-      // old accent. Previews render on the site, so the var resolves here.
-      traceColor="var(--charge)"
-      className="rounded-full border border-[var(--ink)]/15 bg-transparent px-6 py-3 text-sm font-medium text-[var(--ink)]"
+      traceColor="#ffd27a"
+      type="button"
+      className={[
+        "h-16 select-none whitespace-nowrap rounded-full px-10 text-lg font-semibold bg-[linear-gradient(#3d4478,#2b3059)] text-white focus-visible:ring-[3px]! focus-visible:ring-[#6f7bd0]!",
+        "shadow-[inset_0_1px_2px_rgb(255_255_255/0.3),inset_0_-4px_8px_rgb(5_8_30/0.35)]",
+      ].join(" ")}
     >
-      Turn it on
+      Dim the lights
     </BorderTraceButton>
   );
 }

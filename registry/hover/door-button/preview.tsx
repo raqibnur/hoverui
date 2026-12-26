@@ -1,15 +1,18 @@
 import { DoorButton } from "./door-button";
 
-/** What is behind the doors is the reason to go in, not the same words again. */
 export default function Preview() {
   return (
     <DoorButton
-      behind="Two left tonight"
-      doorClassName="bg-[var(--ink)] text-[var(--paper)]"
-      behindClassName="bg-[var(--brand)] text-[var(--on-brand)]"
-      className="rounded-full px-6 py-3.5 text-sm font-medium focus-visible:ring-[var(--charge)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]"
+      behind="Come on in"
+      doorClassName="bg-[linear-gradient(#93304c,#6b1d33)] text-[#fff1df]"
+      behindClassName="bg-[linear-gradient(#ffc65a,#f5a524)] text-[#3d1500]"
+      type="button"
+      className={[
+        "h-16 select-none whitespace-nowrap rounded-full px-10 text-lg font-semibold focus-visible:ring-[3px] focus-visible:ring-[#b8475f]",
+        "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-[''] after:shadow-[inset_0_2px_3px_rgb(255_255_255/0.4),inset_0_-4px_8px_rgb(50_0_15/0.28)]",
+      ].join(" ")}
     >
-      Reserve a table
+      Book a table
     </DoorButton>
   );
 }

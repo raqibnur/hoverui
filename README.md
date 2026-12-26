@@ -42,7 +42,7 @@ Swap the slug to install any of them.
 |---|---|
 | [`magnetic-button`](registry/hover/magnetic-button) | Faintly attracted to the cursor. The overshoot on release is where the personality lives. |
 | [`liquid-fill-button`](registry/hover/liquid-fill-button) | Colour floods in from the exact edge the cursor crossed. |
-| [`border-trace-button`](registry/hover/border-trace-button) | A point of light runs one lap of the border and settles into a low glow. |
+| [`border-trace-button`](registry/hover/border-trace-button) | A light runs one lap of the border, draws it closed and settles into a low glow. |
 | [`scramble-button`](registry/hover/scramble-button) | The label decodes left to right, so the eye can follow a wavefront across the word. |
 | [`relay-arrow-button`](registry/hover/relay-arrow-button) | The arrow leaves through one corner; a beat later its twin arrives from the opposite one. |
 | [`door-button`](registry/hover/door-button) | The label slides apart like two doors, with a second label standing behind. |
@@ -55,9 +55,9 @@ Swap the slug to install any of them.
 | Slug | What it does |
 |---|---|
 | [`spotlight-card`](registry/hover/spotlight-card) | A soft light under the surface trails the cursor, lifting the border as it passes. |
-| [`tilt-card`](registry/hover/tilt-card) | Capped at 8°, with a specular sheen that moves *opposite* the tilt. |
+| [`cipher-card`](registry/hover/cipher-card) | The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave. |
 | [`reveal-card`](registry/hover/reveal-card) | The image recedes so the caption can rise into the space it vacated. |
-| [`chase-border-card`](registry/hover/chase-border-card) | A gradient border that rotates only while hovered and eases to a stop on leave. |
+| [`electric-border-card`](registry/hover/electric-border-card) | Current strikes where the cursor crosses the edge, crackles while it stays, and drains out where it leaves. |
 | [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
 | [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
 | [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
@@ -83,7 +83,7 @@ Swap the slug to install any of them.
 | [`stagger-text`](registry/hover/stagger-text) | Letters lift in a 35ms wavefront, legible at every frame. |
 | [`draw-underline`](registry/hover/draw-underline) | Draws from the side you entered, retracts toward the side you left. |
 | [`blur-swap-link`](registry/hover/blur-swap-link) | A camera rack focus between two labels, not a crossfade. |
-| [`slide-marquee-link`](registry/hover/slide-marquee-link) | One continuous strip moving past a window, pixel-exact. |
+| [`slide-marquee-link`](registry/hover/slide-marquee-link) | The label rolls over letter by letter as its copy arrives from below. |
 | [`peek-link`](registry/hover/peek-link) | An image rides beside the cursor, leaning with its speed. |
 | [`cut-word`](registry/hover/cut-word) | The word is sliced across the middle and opens to show a line inside. |
 | [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |

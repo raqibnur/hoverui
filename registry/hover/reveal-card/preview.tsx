@@ -1,95 +1,54 @@
-"use client";
-
 import { RevealCard } from "./reveal-card";
 
+/** A can with a pear on it. Drawn so nothing has to load: use a photo of your own work. */
+function Can({ x, y, body, ink }: { x: number; y: number; body: string; ink: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx="50" cy="176" rx="62" ry="9" fill="#d9486c" opacity="0.5" />
+      <path d="M12 12h76l8 12v138l-8 14H12l-8-14V24Z" fill={body} />
+      <path d="M12 12h76l8 12H4ZM4 162h92l-8 14H12Z" fill="#dfe3e6" />
+      <path d="M12 12h76v-5H12Z" fill="#aeb6bc" />
+      <path d="M50 44c10 0 12 9 14 19 3 13 15 19 15 33 0 15-13 21-29 21s-29-6-29-21c0-14 12-20 15-33 2-10 4-19 14-19Z" fill={ink} />
+      <path d="M50 45c0-7 2-11 6-15" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+      <text x="50" y="147" textAnchor="middle" fill={ink} className="font-sans text-[25px] font-bold tracking-[-0.05em]">
+        pera
+      </text>
+      <path d="M4 24h12v138H4Z" fill="#fff" opacity="0.22" />
+      <path d="M82 24h14v138H82Z" fill="#000" opacity="0.14" />
+    </g>
+  );
+}
+
 /**
- * The media is drawn in CSS rather than loaded, so the registry item stays a single file
- * with no asset to fetch. It carries real chroma on purpose: SCOPE §7 makes desaturation
- * half the effect, and a near-neutral swatch cannot show a saturation drop — at the palette's
- * own spread the change lands under the just-noticeable threshold and only the recession
- * reads. docs/DESIGN.md keeps the page achromatic at rest, but that rule governs chrome and
- * accent colour; this is standing in for a consumer's photograph, which is content.
- *
- * The caption is one compact line at 32px against a 228px media, so the measured recession
- * lands near 0.14 — the media settles at 86%, comfortably inside the "slightly" SCOPE §7
- * asks for. The height is also what buys the headroom: against the 140px media this stood at
- * before, a two-line caption measured 54px, ran past MAX_RECEDE and clamped at 0.28, landing
- * the caption on ~15px of media that never moved. At 228px the same caption derives 0.24 and
- * is still matched exactly, so the clamp is no longer anywhere near. See the note on the
- * `recede` prop — the component measures both boxes itself, so the ratio follows the media.
+ * One project in a portfolio. Its name is on the can. With a mouse the kind of work and the link
+ * arrive on hover, and on touch they are already there.
  */
 export default function Preview() {
   return (
     <RevealCard
-      className="w-full max-w-[400px] rounded-xl border border-[var(--rule)] bg-[var(--surface)]"
+      saturation={0.65}
+      className="w-full max-w-[340px] bg-[#fffaf5] p-2.5 font-sans text-[#2b0f18]"
       caption={
-        <div className="flex h-8 items-center gap-2.5 border-t border-[var(--rule)] bg-[var(--surface)] px-4">
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-[var(--mid)]">
-            plate 07
+        <a
+          href="#reveal-card"
+          className="flex h-[62px] select-none items-center justify-between px-6 [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#c4274f]"
+        >
+          <span>
+            <span className="block text-[19px] font-semibold leading-tight tracking-[-0.03em]">Pera soda</span>
+            <span className="block text-[15px] leading-tight text-[#7a4a58]">Name and packaging</span>
           </span>
-          <a
-            href="#reveal-card"
-            className={[
-              "block truncate rounded-sm text-xs font-medium text-[var(--ink)]",
-              // G1/G2/G3 — every property named, project curve, inside the enter band.
-              // G4/G11 — transform sits on the BASE rule, not only under :active, or the
-              // release would have no transform in its property list and would snap.
-              "[transition:color_200ms_cubic-bezier(0.23,1,0.32,1),text-decoration-color_200ms_cubic-bezier(0.23,1,0.32,1),transform_140ms_cubic-bezier(0.23,1,0.32,1)]",
-              // Strengthens on hover. Fading it toward --mid would weaken the caption in
-              // the same frame the card's exchange delivers it.
-              "underline decoration-transparent underline-offset-4 hover:decoration-[var(--ink)]",
-              "active:[transform:scale(0.97)]",
-              "focus-visible:text-[var(--charge)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--charge)]",
-            ].join(" ")}
-          >
-            Chlorophyll assay
-          </a>
-          <span className="ml-auto shrink-0 font-mono text-[10px] tabular-nums text-[var(--mid)]">
-            2026
-          </span>
-        </div>
+          <svg viewBox="0 0 24 24" aria-hidden className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
       }
     >
-      {/*
-       * A specimen under a reticle: the kind of plate a portfolio or case-study grid leads
-       * with. The reticle and its labels are part of the picture, drawn in the plate's own
-       * light ink, so they recede and desaturate with it — the whole image leaves, not just
-       * its background. Literal colour is correct here and nowhere else in the gallery; see
-       * the note at the top of this file.
-       */}
-      <div
-        className="relative h-[228px] w-full overflow-hidden"
-        style={{
-          backgroundColor: "#6f8f4f",
-          backgroundImage: [
-            "radial-gradient(130% 95% at 20% 12%, #b9cf92 0%, transparent 58%)",
-            "radial-gradient(95% 85% at 82% 88%, #33502c 0%, transparent 60%)",
-            "radial-gradient(circle, rgba(20,21,15,0.16) 0 1.5px, transparent 2px)",
-          ].join(","),
-          backgroundSize: "auto, auto, 13px 13px",
-        }}
-      >
-        <div
-          aria-hidden
-          className="absolute left-[64%] top-[46%] size-[148px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(236,237,232,0.55)]"
-        >
-          <span className="absolute inset-[22%] rounded-full border border-dashed border-[rgba(236,237,232,0.35)]" />
-          <span className="absolute -left-4 -right-4 top-1/2 h-px bg-[rgba(236,237,232,0.45)]" />
-          <span className="absolute -bottom-4 -top-4 left-1/2 w-px bg-[rgba(236,237,232,0.45)]" />
-        </div>
-        <span
-          aria-hidden
-          className="absolute left-4 top-3.5 font-mono text-[10px] uppercase tracking-widest text-[rgba(236,237,232,0.85)]"
-        >
-          Fig. 07
-        </span>
-        <span
-          aria-hidden
-          className="absolute right-4 top-3.5 font-mono text-[10px] tabular-nums tracking-widest text-[rgba(236,237,232,0.85)]"
-        >
-          ×40
-        </span>
-      </div>
+      <svg viewBox="0 0 340 300" preserveAspectRatio="xMidYMid slice" aria-hidden className="block h-[284px] w-full">
+        <path d="M0 0h340v300H0Z" fill="#ff9fb4" />
+        <path d="M0 212h340v88H0Z" fill="#f7738f" />
+        <Can x={170} y={42} body="#ffd447" ink="#1d6b48" />
+        <Can x={82} y={74} body="#1d6b48" ink="#ffd447" />
+      </svg>
     </RevealCard>
   );
 }

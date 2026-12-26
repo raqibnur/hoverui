@@ -14,7 +14,7 @@ in a list.
 | G2 | Built-in or `ease-in` easing | Replace with the project curve for the phase: tracking → `cubic-bezier(0.23,1,0.32,1)`, on-screen movement → `cubic-bezier(0.77,0,0.175,1)`, release → `cubic-bezier(0.34,1.4,0.64,1)` |
 | G3 | Duration out of band | Tracking → 120ms. Enter → 220ms. Release → 420ms. Press → 140ms. Take the midpoint of the band unless the effect has a stated reason to sit at an edge |
 | G4 | Symmetrical enter and release | Split into two CSS vars (`--hui-duration`, `--hui-ease`) and rewrite them on enter and on leave, as `magnetic-button` does. Respond fast, settle slow |
-| G5 | Keyframes on a cursor-driven effect | Convert to a transition on a CSS var. Keyframes are permitted only for genuinely continuous motion — `border-trace-button`, `chase-border-card` |
+| G5 | Keyframes on a cursor-driven effect | Convert to a transition on a CSS var. Keyframes are permitted only for genuinely continuous motion |
 | G6 | `scale(0)` or fade from nothing | Start at `scale(0.96)` with `opacity: 0` |
 | G7 | Ungated JS pointer listener | Gate on `window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)")`, stored in state, checked before writing any var. Subscribe to `change` and clean up on unmount. Folding reduced motion in here satisfies G10's handler half in one line |
 | G8 | Content that only exists on hover | Move it into the resting state at reduced emphasis, and let hover change emphasis rather than existence. If the effect dies without the reveal, it is a cut, not a fix |

@@ -20,8 +20,10 @@ body:
         - border-trace-button
         - scramble-button
         - spotlight-card
+        - cipher-card
         - tilt-card
         - reveal-card
+        - electric-border-card
         - chase-border-card
         - stagger-text
         - draw-underline

@@ -144,7 +144,7 @@ Candidates and approval rules are in `SCOPE.md`.
 - [x] Batch 4 deployed
 - [x] Choose batch 5
 - [x] Build batch 5, one commit each, with touch from the start
-  - [x] `gauge-stat`
+  - [x] `gauge-stat`, `cut-word`: tried, and the earlier previews kept
   - [x] `avatar-part`
   - [x] `file-drawer`
   - [x] `echo-text`
@@ -173,7 +173,24 @@ Candidates and approval rules are in `SCOPE.md`.
   - [x] `depth-image`
   - [x] `breathe-panels`
 - [ ] Batch 8 on a real phone, and under reduced motion at the OS level
-- [ ] Batch 8 deployed
+- [x] Batch 8 deployed
+
+## Preview redesign
+
+New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
+
+- [x] First five: `liquid-fill-button`, `spotlight-card`, `peek-link`, `avatar-part`, `tumbler-price`
+- [x] "Copy this example" on the effect page
+- [x] Cut the first five down to one thing each, with no outer border
+- [x] The other 8 buttons
+- [x] `draw-underline`, `blur-swap-link`, `slide-marquee-link`
+- [x] `glide-highlight`, `row-flood`, `sibling-recede`, `dock-swell`, `plucked-list`
+- [x] `gauge-stat`, `cut-word`: tried, and the earlier previews kept
+- [x] Polish: `tilt-card`, `reveal-card`, `chase-border-card`, `lens-card`, `tear-ticket`, `hinge-card`, `compass-card`
+- [x] Cards for real sections: `chase-border-card` (pricing), `reveal-card` (project), `tilt-card` (membership), `compass-card` (feature), `fan-stack` (collection)
+- [x] Polish: `stagger-text`, `echo-text`, `sag-text`, `bracket-link`
+- [x] More for real sections: `file-drawer` (selected work), `row-flood` (tour dates), `register-print` (event), `exploded-card` (hosting), `sibling-recede` (site menu), `plucked-list` (questions)
+- [x] Replace `chase-border-card` with `electric-border-card`, and `tilt-card` with `cipher-card`
 
 ## Site upgrade
 

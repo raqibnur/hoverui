@@ -371,45 +371,6 @@
   mask-image: radial-gradient(closest-side, transparent 55%, #000 150%);
 }
 
-/*
- * registry/hover/border-trace-button — the lap. Mirrored here so this repo's own gallery
- * renders the effect live; ships to consumers via registry.json's "css" field
- * (docs/AUTHORING.md §4), so installing the component never requires this manual edit.
- */
-@keyframes hui-trace-lap {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  6% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-/*
- * registry/hover/chase-border-card — the turn. Mirrored here so this repo's own gallery
- * renders the effect live; ships to consumers via registry.json's "css" field
- * (docs/AUTHORING.md §4), so installing the component never requires this manual edit.
- *
- * The component resumes this with a negative animation-delay computed from the rotor's
- * current angle, so the cycle must start at 0deg and end at 360deg for that phase maths
- * to hold.
- */
-@keyframes hui-chase-spin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
 /* The hero's board (components/hero/board.tsx). Its lines keep their weight at any size. */
 .hero-board {
   --hb-line: color-mix(in oklab, var(--ink) 82%, var(--paper));

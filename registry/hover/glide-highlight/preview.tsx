@@ -1,20 +1,17 @@
-"use client";
-
 import { GlideHighlight } from "./glide-highlight";
 
 /**
- * A site header's nav, which is where this effect earns its place. The labels differ in
- * length on purpose: the highlight has to change width as well as position, and equal labels
- * would hide half of what it does.
+ * The labels differ in length on purpose: the highlight changes width as well as position. They
+ * share one colour, so a label is never caught mid-change while the highlight crosses it.
  */
-const items = ["Work", "Case studies", "Studio", "Contact"];
+const items = ["Work", "The studio", "Shop"];
 
 export default function Preview() {
   return (
     <GlideHighlight
       aria-label="Example"
-      highlightClassName="bg-[color-mix(in_oklab,var(--ink)_11%,transparent)]"
-      className="flex rounded-full border border-[var(--rule)] bg-[var(--surface)] p-1 text-[13px] font-medium sm:text-sm"
+      highlightClassName="bg-[#ffd23f]"
+      className="flex rounded-full bg-white p-1.5 font-sans text-[15px] font-semibold text-[#1d1a12] lg:p-2 lg:text-[17px]"
     >
       {items.map((label, i) => (
         <a
@@ -22,15 +19,9 @@ export default function Preview() {
           href="#glide-highlight"
           aria-current={i === 0 ? "true" : undefined}
           className={[
-            "whitespace-nowrap rounded-full px-3 py-2 sm:px-4",
-            // Four labels do not fit a phone-width stage, so the last one steps aside.
-            i === items.length - 1 ? "hidden sm:block" : "",
-            // One text colour throughout, so a label is never caught mid-change while the
-            // highlight is halfway across it.
-            "text-[var(--ink)]",
-            // G11: the item is the pressable thing, so the press response lives on it.
+            "flex h-11 select-none items-center whitespace-nowrap rounded-full px-3 min-[360px]:px-4 lg:h-12 lg:px-6",
             "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--charge)]",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1d1a12]",
           ].join(" ")}
         >
           {label}

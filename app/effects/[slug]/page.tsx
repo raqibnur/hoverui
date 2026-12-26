@@ -7,7 +7,7 @@ import { ChargeField } from "@/components/gallery/charge-field";
 import { CopyButton } from "@/components/gallery/copy-button";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader, SkipLink } from "@/components/site/site-header";
-import { readItem } from "@/lib/item";
+import { readExample, readItem } from "@/lib/item";
 import {
   type Effect,
   type EffectMotion,
@@ -81,6 +81,7 @@ export default async function EffectPage({ params }: PageProps<"/effects/[slug]"
   if (!effect) notFound();
   const group = groups.find(({ id }) => id === effect.group)!;
   const { code, css, notes } = await readItem(slug);
+  const example = await readExample(slug);
   const lines = code.replace(/\n$/, "").split("\n");
   // The sliders start at the component's defaults, which are restated in lib/registry.ts.
   for (const { prop, value } of effect.controls ?? []) {
@@ -131,7 +132,7 @@ export default async function EffectPage({ params }: PageProps<"/effects/[slug]"
         </div>
 
         <div className="mt-10 sm:mt-12">
-          <EffectStage slug={slug} name={name} controls={effect.controls} />
+          <EffectStage slug={slug} name={name} controls={effect.controls} example={example} />
         </div>
 
         <section aria-labelledby="use" className="mt-16 sm:mt-20">

@@ -15,6 +15,9 @@ dark-mode-first with a neon or gradient accent; matching them means looking like
 on day one. It is also correct on the merits: for a motion library, a loud palette
 competes with the product. Boldness is spent on motion. Everything else stays quiet.
 
+Amended 2026-12-25: this governs the page, not what stands on its stages. A preview is an
+object with its own colours, as a photograph would be. See § Previews.
+
 ## Tokens
 
 Declared on `:root` in `app/globals.css`, then mapped to `--color-*` in the `@theme inline`
@@ -105,8 +108,47 @@ the pill is dark everywhere, `--brand` is the hover colour on it (5.70 / 5.32:1)
 
 A `.light` class re-applies the light tokens to a subtree, and `.dark` the dark ones. The
 effect page's stage uses this so an effect can be judged on either background regardless
-of the page theme. Previews must therefore use the tokens, never literal hex — a hardcoded
-`#14150F` label disappears on the dark stage.
+of the page theme. Text that sits straight on the stage must therefore use the tokens, never
+literal hex — a hardcoded `#14150F` label disappears on the dark stage. An object that brings
+its own ground uses literal colours throughout, and looks the same on both.
+
+## Previews
+
+Added 2026-12-25, when the motion had got ahead of the look. The previews still to be brought up
+to it are listed in `TASKS.md`.
+
+These are where a preview starts, not a limit on it. When a design needs one more element or detail
+to be itself, it gets it.
+
+- **Start from where it goes.** Before drawing anything, name the section of a landing page it
+  belongs to and the job it does there: the plan to choose, a project in a portfolio, a product in
+  a shop. Then design the finished thing, with real words and one clear action. Someone looking at
+  it should know at once where they would put it. This matters most for cards, which are what
+  people reach for most and find hardest.
+- **A button preview is the button.** Nothing around it: no card, no heading, no picture. It
+  carries its own colour and is large, 64px tall with 18px text.
+- **A text link preview is the words.** Large, 34px or more, straight on the stage, and short.
+  It takes the page's text colour, or one colour that has 3:1 on both stages.
+- **Everything else is one thing and the effect.** One number, one line or one picture, on a
+  ground of its own, and what its section needs around it: a plan has a price, what you get and a
+  button. Nothing beyond that. No badges, progress bars, second buttons, eyebrows or footers: each
+  of them takes a look away from the effect. Print that belongs to the object, such as the gate on a
+  boarding pass, may stay, and may be small.
+- **It lives inside the stage.** The tile is already a card, so nothing in it casts a drop shadow
+  of its own, or has a tray, ring or hairline round it. A picture that floats, as in `peek-link`,
+  may cast a small one. It fits the stage at the height the stage already has.
+- **It has material.** Buttons are lit from above with inset light: a bright top edge and a darker
+  lower one.
+- **Its outline is the object's.** Everything that is not a button is a thing with an edge of its
+  own: a ticket's bitten corners, a bank card's proportions, a print's square edge, a shop's arch. Cover the words, and it
+  should still be plain which card is which. A rounded rectangle is what is left when nobody has
+  decided what the thing is.
+- **One strong colour each.** No two neighbours share one. Each has to stand out on both the light
+  and the dark stage.
+- **Nothing borrowed.** Everything is drawn in the file. No logos, no real people, no loaded
+  images.
+- **The effect still wins.** Nothing else in the preview moves by itself, and the effect is the
+  largest change on the stage when it plays.
 
 ## Typography
 
@@ -314,6 +356,9 @@ which had no address to share or to be found by. In order:
 - The name, the one-line description, and the install command for the visitor's package manager
 - **The stage**, with a reset, and a light/dark switch of its own so an effect can be judged on
   either background. It follows the page until someone flips it
+- **Copy this example**, where the preview stands on its own: its source with the import pointed
+  at the installed file. It is read from the file the gallery renders (`lib/item.ts`), and left out
+  for a preview that uses this site's tokens or display face, which would arrive plain
 - Where they are needed, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
   upgrade), slow motion at a quarter of the speed, and the changed props to copy. Dragging a
   slider plays the effect, since the cursor is busy (`components/effect/demo-pointer.ts`). The

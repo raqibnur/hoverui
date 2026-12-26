@@ -1,38 +1,35 @@
-"use client";
-
 import { RowFlood } from "./row-flood";
 
-/**
- * A conference timetable: rows that touch, because the effect is one level of colour passing
- * from row to row, and a gap between them would break it. The quieter text uses opacity
- * rather than a colour of its own, so it changes with the flood.
- */
-const sessions = [
-  { time: "09:30", title: "Drawing for print", room: "Hall A" },
-  { time: "10:45", title: "Type on uneven paper", room: "Studio" },
-  { time: "13:00", title: "Ink, slowly", room: "Hall B" },
-  { time: "14:15", title: "Binding by hand", room: "Studio" },
+const dates = [
+  ["04 Apr", "Oslo", "The Boathouse"],
+  ["07 Apr", "Hamburg", "Halle Vier"],
+  ["11 Apr", "Lyon", "Le Hangar"],
+  ["15 Apr", "Porto", "Casa Azul"],
 ];
 
+/** Tour dates. The rows touch, because one level of colour passes from each to the next. */
 export default function Preview() {
   return (
-    <ul className="w-full max-w-[400px] border-t border-[var(--rule)] text-sm text-[var(--ink)]">
-      {sessions.map(({ time, title, room }) => (
-        <li key={time} className="border-b border-[var(--rule)]">
-          <RowFlood
-            href="#row-flood"
-            rowClassName="px-3 py-3.5"
-            floodClassName="bg-[var(--ink)] text-[var(--paper)]"
-            className="focus-visible:z-10 focus-visible:ring-[var(--charge)]"
-          >
-            <span className="flex items-baseline gap-4">
-              <span className="font-mono text-xs tabular-nums opacity-75">{time}</span>
-              <span className="font-medium">{title}</span>
-              <span className="ml-auto text-xs opacity-75">{room}</span>
-            </span>
-          </RowFlood>
-        </li>
-      ))}
-    </ul>
+    <div className="@container w-full max-w-[440px]">
+      <ul role="list" className="w-full bg-[#fbeed3] font-sans text-[#2a0f06]">
+        {dates.map(([date, city, venue], i) => (
+          <li key={city}>
+            <RowFlood
+              href="#row-flood"
+              rowClassName={`flex h-[62px] items-center gap-3 border-current/20 px-4 @[400px]:gap-6 @[400px]:px-5 ${i ? "border-t" : ""}`}
+              floodClassName="bg-[#c93810] text-[#fff4dc] [outline-offset:-5px] group-focus-visible/row:[outline:2px_solid_#fff4dc]"
+              className="group/row select-none focus-visible:z-10 focus-visible:ring-[#2a0f06]"
+            >
+              <span className="w-[50px] shrink-0 text-[15px] @[400px]:w-[52px] @[400px]:text-[16px] font-medium tabular-nums">{date}</span>
+              <span className="text-[23px] font-bold leading-none tracking-[-0.05em] @[400px]:text-[32px]">{city}</span>
+              <span className="ml-auto hidden text-[16px] @[400px]:block">{venue}</span>
+              <svg viewBox="0 0 24 24" aria-hidden className="ml-auto size-6 shrink-0 @[400px]:ml-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </RowFlood>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

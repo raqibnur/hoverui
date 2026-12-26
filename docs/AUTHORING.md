@@ -30,6 +30,10 @@ Constraints, all of them load-bearing:
 item's `files`. Keep it to one instance of the effect with realistic copy — no lorem
 ipsum, no "Click me". Real-looking content makes the gallery look like a product.
 
+Design it as an object with its own colours (`docs/DESIGN.md` § Previews). If it uses only literal
+colours and plain Tailwind, none of this site's tokens or `font-display`, the effect's page offers
+it as "Copy this example". Comments in it are copied too, so write them for that reader.
+
 ```tsx
 "use client";
 import { MagneticButton } from "./magnetic-button";

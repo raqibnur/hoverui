@@ -1,31 +1,21 @@
-"use client";
-
 import { SiblingRecede } from "./sibling-recede";
 
-/**
- * A studio's services, set large. Five items, because the ranking by distance needs a middle
- * and two sides to show itself: point at the third and the list bends away in both directions.
- */
-const services = ["Identity", "Packaging", "Wayfinding", "Editorial", "Exhibitions"];
-
+/** A menu that fills the screen. The words shrink towards the left, so that edge stays straight. */
 export default function Preview() {
   return (
-    <SiblingRecede className="w-full max-w-[320px]">
-      {services.map((label, i) => (
-        <li key={label}>
-          <a
-            href="#sibling-recede"
-            className={[
-              "flex items-baseline justify-between rounded-md px-2 py-1.5 text-[var(--ink)]",
-              "[transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)]",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--charge)]",
-            ].join(" ")}
-          >
-            <span className="font-display text-2xl font-medium tracking-[-0.03em]">{label}</span>
-            <span className="font-mono text-[11px] tabular-nums">0{i + 1}</span>
-          </a>
-        </li>
-      ))}
-    </SiblingRecede>
+    <nav aria-label="Menu" className="@container w-full max-w-[400px]">
+      <SiblingRecede step={0.09} farOpacity={0.55} className="font-sans font-semibold">
+        {["Breakfast", "Lunch", "Dinner", "Drinks"].map((name) => (
+          <li key={name} className="[transform-origin:0%_50%]">
+            <a
+              href="#sibling-recede"
+              className="-mx-2 block select-none rounded-lg px-2 pb-[0.14em] text-[50px] leading-[0.98] tracking-[-0.065em] [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current @[340px]:text-[66px]"
+            >
+              {name}
+            </a>
+          </li>
+        ))}
+      </SiblingRecede>
+    </nav>
   );
 }

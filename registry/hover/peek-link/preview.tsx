@@ -1,52 +1,108 @@
-"use client";
-
 import { PeekLink } from "./peek-link";
 
-/**
- * A project index from a portfolio, the page this effect is most often wanted on. Three rows
- * rather than one, because sweeping down a list is where the lean and the handover show.
- *
- * The pictures are drawn rather than loaded so the tile fetches nothing. Their colour is
- * literal because they stand in for a consumer's photographs, which are content; the page's
- * achromatic rule covers its chrome (docs/DESIGN.md).
- */
-const projects = [
-  { name: "Harbour House", year: "2026", sky: "#e8b48a", sun: "#f7e3c4", far: "#a7684f", near: "#54302b" },
-  { name: "Salt Flats", year: "2025", sky: "#a9c6cf", sun: "#f3f1e6", far: "#7d9aa0", near: "#2f474f" },
-  { name: "Night Garden", year: "2024", sky: "#2c3553", sun: "#e9dfb8", far: "#3f5a55", near: "#16211f" },
-];
+/** Drawn here so nothing has to load. Swap each one for an `<img>` of your own. */
+const bergen = (
+  <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <rect width="200" height="200" fill="#b9d3dc" />
+    <path d="M0 96 46 40l34 32 40-52 80 72v40H0Z" fill="#7b9c9c" />
+    <path d="m120 20 18 17-14 6-9-6-9 3Z" fill="#f4f7f5" />
+    {["#c8442f", "#f2efe4", "#e0a02f", "#a63524", "#dfe3dc"].map((wall, i) => (
+      <g key={i} transform={`translate(${i * 40} 0)`}>
+        <path d={`M0 146V${96 - (i % 2) * 8}l20-18 20 18v${50 + (i % 2) * 8}Z`} fill={wall} />
+        <path d={`M-2 ${98 - (i % 2) * 8} 20 ${77 - (i % 2) * 8}l22 21`} fill="none" stroke="#3b3a3d" strokeWidth="4" />
+        <path d="M9 100h8v12H9Zm14 0h8v12h-8ZM9 122h8v12H9Zm14 0h8v24h-8Z" fill="#2f3b45" />
+      </g>
+    ))}
+    <path d="M0 146h200v54H0Z" fill="#2f5d70" />
+    <path d="M18 162h46m30 8h60M40 184h34m52 4h50" stroke="#8fb7c0" strokeWidth="3" strokeLinecap="round" />
+    <path d="M112 156h52l-9 15h-34Z" fill="#f6f2e8" />
+    <path d="M136 156v-32l20 28Z" fill="#c8442f" />
+  </svg>
+);
 
-function Landscape({ sky, sun, far, near }: Omit<(typeof projects)[number], "name" | "year">) {
-  return (
-    <svg viewBox="0 0 220 165" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <rect width="220" height="165" fill={sky} />
-      <circle cx="152" cy="62" r="24" fill={sun} />
-      <path d="M0 104 C40 76 74 82 108 98 S176 112 220 84 V165 H0Z" fill={far} />
-      <path d="M0 138 C52 108 96 122 130 134 S190 142 220 124 V165 H0Z" fill={near} />
-    </svg>
-  );
-}
+const lisbon = (
+  <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <rect width="200" height="200" fill="#8cc7e8" />
+    <circle cx="150" cy="38" r="17" fill="#fff0bd" />
+    <path d="M0 40h50v160H0Z" fill="#f0c9b0" />
+    <path d="M150 74h50v126h-50Z" fill="#f7ead2" />
+    <path d="M0 40h54v8H0Zm146 34h54v8h-54Z" fill="#c55a38" />
+    <path d="M10 62h12v20H10Zm20 0h12v20H30ZM10 98h12v20H10Zm20 0h12v20H30Zm130-2h12v20h-12Zm20 0h12v20h-12Z" fill="#4d7f96" />
+    <path d="M0 176 200 150v50H0Z" fill="#8a8580" />
+    <path d="m0 188 200-27M0 197l200-27" stroke="#d6d0c6" strokeWidth="2" />
+    <path d="M0 26 200 8" stroke="#46505a" strokeWidth="1.5" />
+    <g transform="rotate(-6 100 130)">
+      <path d="m100 78 14-30" stroke="#46505a" strokeWidth="3" />
+      <rect x="52" y="76" width="100" height="88" rx="9" fill="#f7bd1b" />
+      <path d="M48 80a9 9 0 0 1 9-9h90a9 9 0 0 1 9 9v4H48Z" fill="#fff6dc" />
+      <path d="M52 134h100v9H52Z" fill="#fff6dc" />
+      <path d="M62 92h24v32H62Zm29 0h24v32H91Zm29 0h22v32h-22Z" fill="#33505e" />
+      <circle cx="102" cy="150" r="6" fill="#fffbe9" />
+      <path d="M66 164h22v8H66Zm50 0h22v8h-22Z" fill="#33302e" />
+    </g>
+  </svg>
+);
+
+const kyoto = (
+  <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <rect width="200" height="200" fill="#f6cfa6" />
+    <circle cx="100" cy="86" r="42" fill="#fff0cf" />
+    <path d="M0 126c36-30 66-26 96-10s70 12 104-18v102H0Z" fill="#b98a86" />
+    <path d="M0 158c50-16 140-16 200 0v42H0Z" fill="#5c4a55" />
+    <path d="M78 200 94 152h12l16 48Z" fill="#e8d3b8" />
+    <path d="M24 56c50 11 102 11 152 0l4 13c-54 11-106 11-160 0Z" fill="#33262e" />
+    <path d="M30 69c48 9 92 9 140 0v9c-48 8-92 8-140 0Zm8 25h124v10H38Z" fill="#d8432b" />
+    <path d="M52 76h14l-4 106H46Zm82 0h14l6 106h-16Z" fill="#d8432b" />
+    <path d="M92 78h16v18H92Z" fill="#33262e" />
+    <path d="M0 14c22 2 34 8 46 20" fill="none" stroke="#5b3a33" strokeWidth="4" strokeLinecap="round" />
+    <g fill="#c9372c">
+      <circle cx="8" cy="8" r="13" />
+      <circle cx="26" cy="22" r="8" />
+      <circle cx="194" cy="188" r="16" />
+    </g>
+    <g fill="#e8703a">
+      <circle cx="4" cy="30" r="8" />
+      <circle cx="44" cy="34" r="6" />
+      <circle cx="176" cy="196" r="11" />
+    </g>
+  </svg>
+);
+
+const place = [
+  "rounded-xl bg-[#e6def8] px-2.5 py-1 text-[#4a3391]",
+  "focus-visible:ring-[#4a3391]",
+].join(" ");
+
+const photo =
+  "rounded-[10px] border-2 border-white shadow-[0_8px_18px_-8px_rgb(40_30_20/0.4)] [@media(hover:hover)_and_(pointer:fine)]:rounded-[22px] [@media(hover:hover)_and_(pointer:fine)]:border-[6px]";
 
 export default function Preview() {
   return (
-    <ul className="w-full max-w-[300px] border-t border-[var(--rule)]">
-      {projects.map(({ name, year, ...art }) => (
-        <li
-          key={name}
-          className="flex items-center justify-between border-b border-[var(--rule)]"
-        >
-          <PeekLink
-            href="#peek-link"
-            peek={<Landscape {...art} />}
-            peekWidth={200}
-            peekClassName="rounded-lg shadow-[0_12px_32px_-12px_rgb(0_0_0/0.45)]"
-            className="flex-1 rounded-sm py-3 text-base font-medium text-[var(--ink)] focus-visible:text-[var(--charge)]"
-          >
-            {name}
+    <div className="w-full max-w-[400px] rounded-[28px] bg-[#fffdf7] p-6 font-sans sm:p-8">
+      <p className="text-[22px] font-medium leading-[1.75] tracking-[-0.02em] text-[#2c2723] sm:text-[26px]">
+        Born in{" "}
+        {/* Each name stays on one line with its picture and its comma. */}
+        <span className="whitespace-nowrap">
+          <PeekLink href="#peek-link" peek={bergen} peekRatio="1" peekClassName={photo} className={place}>
+            Bergen
           </PeekLink>
-          <span className="font-mono text-[11px] tabular-nums text-[var(--mid)]">{year}</span>
-        </li>
-      ))}
-    </ul>
+          ,
+        </span>{" "}
+        living in{" "}
+        <span className="whitespace-nowrap">
+          <PeekLink href="#peek-link" peek={lisbon} peekRatio="1" peekClassName={photo} className={place}>
+            Lisbon
+          </PeekLink>
+          ,
+        </span>{" "}
+        dreaming of{" "}
+        <span className="whitespace-nowrap">
+          <PeekLink href="#peek-link" peek={kyoto} peekRatio="1" peekClassName={photo} className={place}>
+            Kyoto
+          </PeekLink>
+          .
+        </span>
+      </p>
+    </div>
   );
 }

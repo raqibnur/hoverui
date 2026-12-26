@@ -106,11 +106,9 @@ export const effects: Effect[] = [
     group: "button",
     touch: "press",
     description:
-      "A point of light completes one lap of the border, then settles into a steady low glow.",
+      "A light runs one lap of the border from where you came in, and draws a line that closes and holds.",
     motion: {
-      // The published curve has to be one the effect actually performs. The lap itself
-      // runs on @keyframes (linear, not a transition-band value), so the number here is
-      // the glow's leave transition — the release a user actually sees on the tile.
+      // The lap is 920ms. What is published is the leave, the release a visitor sees.
       release: "400ms",
       curve: "ease",
     },
@@ -166,23 +164,16 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "tilt-card",
-    title: "Tilt Card",
+    slug: "cipher-card",
+    title: "Cipher Card",
     group: "card",
     touch: "slide",
     description:
-      "Turns up to eight degrees toward the cursor, with a sheen that travels against the turn.",
-    controls: [
-      { prop: "maxTilt", label: "Tilt", min: 2, max: 8, step: 0.5, value: 8, unit: "°" },
-      { prop: "perspective", label: "Viewing distance", min: 600, max: 1800, step: 50, value: 900, unit: "px" },
-    ],
+      "The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave.",
     motion: {
-      // Both are written by setMotion() onto the panel and the sheen: 120ms while the
-      // pointer is tracking, 420ms with the spring on leave. The curve named here is the
-      // release, which is the one a visitor watches resolve.
-      track: "120ms",
+      track: "140ms",
       release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      curve: "exponential ease-out",
     },
   },
   {
@@ -201,17 +192,13 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "chase-border-card",
-    title: "Chase Border Card",
+    slug: "electric-border-card",
+    title: "Electric Border Card",
     group: "card",
     touch: "scroll",
     description:
-      "A gradient border turns while hovered, seven seconds a revolution, and coasts to a stop on leave.",
+      "Current strikes where the cursor crosses the edge, crackles around the card while it stays, and drains out where it leaves.",
     motion: {
-      // The 420ms is the coast — the transition that takes over from the keyframes on
-      // leave and eases the rotation to rest. The curve is the out-curve, not the spring
-      // the release band usually pairs with: a spring on an angle overshoots and runs the
-      // gradient backwards, which reads as a glitch. Both are what the component performs.
       release: "420ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
@@ -287,14 +274,11 @@ export const effects: Effect[] = [
     group: "text",
     touch: "press",
     description:
-      "The label defocuses out as its replacement racks in — the optics lead the opacity, so it is not a crossfade.",
+      "Focus is pulled across the label, and each letter gives way to the one in its place.",
     motion: {
-      // 240ms in, 400ms out. The published release is the leave, and the curve is the
-      // out-curve rather than the spring: overshoot past a zero radius is invalid and
-      // clamps, so a spring would spend its overshoot sitting still. Both are performed.
-      // The lead is 37.5% of whichever duration is running — 90ms on the way in.
-      lead: "150ms",
-      release: "640ms",
+      // For one letter, which starts 24ms after the one before it.
+      lead: "127ms",
+      release: "380ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
@@ -304,14 +288,11 @@ export const effects: Effect[] = [
     group: "text",
     touch: "press",
     description:
-      "The label slides up and its duplicate arrives from below, as one strip moving past a window.",
+      "The label rolls over letter by letter, each sliding out as its copy arrives from below.",
     motion: {
-      // 240ms in, 400ms out, both on the out-curve. Not the spring the release band pairs
-      // with: the leave runs -50% back to 0%, so a spring would overshoot past 0% and drive
-      // the strip down past rest, exposing the blank above the first copy and collapsing
-      // the illusion SCOPE §12 exists to protect.
-      release: "400ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+      // For one letter, which starts 26ms after the one before it.
+      release: "420ms",
+      curve: "cubic-bezier(0.32, 0.72, 0, 1)",
     },
   },
   {

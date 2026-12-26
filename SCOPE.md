@@ -5,8 +5,9 @@ frozen on 2026-07-25 until that happened, because previous attempts at this proj
 expanding scope mid-build. The freeze did its job and is lifted. The v1 entries stay
 binding: they are what each shipped effect is reviewed against.
 
-**v2 is under way: batches 1 to 7 are live and batch 8 is approved.** See [v2](#v2) for all eight, and for
-what has to happen before anything else can be built.
+**v2 is under way: batches 1 to 8 are live.** See [v2](#v2) for all eight, and for what
+has to happen before anything else can be built. New effects are paused since 2026-12-25 while the
+existing previews are redesigned (`docs/DESIGN.md` § Previews).
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
 a category, not a design — "liquid fill" describes a thousand different effects, and an
@@ -35,11 +36,11 @@ of approach.
 *Technique:* radial-gradient position driven by two CSS vars, set once on pointer enter.
 
 ### 3. `border-trace-button`
-A single point of light completes exactly one lap of the border and settles into a steady
-low glow. It should read as a circuit energising, then holding.
+A single point of light completes exactly one lap of the border, from where the cursor came
+in, drawing the line behind it, and settles into a steady low glow. It should read as a circuit energising, then holding.
 **Not this:** a light that loops continuously for as long as you hover — that reads as a
 loading state, and loading states make people wait.
-*Technique:* `conic-gradient` + mask, `css` keyframes for the lap, transition for the settle.
+*Technique:* an SVG path of the button's own edge, drawn with `stroke-dashoffset`, all transitions.
 
 ### 4. `scramble-button`
 The label *decodes* rather than shuffles — characters resolve left to right over roughly
@@ -60,11 +61,14 @@ within.
 held over paper, not as a material that responds.
 *Technique:* two CSS vars, no re-render, large radius and low alpha.
 
-### 6. `tilt-card`
-Rotation capped at 8 degrees, with a specular sheen that moves *opposite* the tilt. The
-card should feel like a physical panel behind glass.
-**Not this:** 15-20 degrees of rotation with a flat highlight. Aggressive tilt is the
-single most dated effect on this list and it is dated because it ignores how light works.
+### 6. `cipher-card`
+The cursor is a scanner. To its left the card is a card; to its right it is only characters. The
+line between them crumbles and lets go of a little dust, and on leave the card is put together
+again.
+**Not this:** a scan that runs by itself, or a card that scrambles all at once. The place where
+one becomes the other is the effect, and the visitor holds it.
+*Technique:* the card is cut with `clip-path`; the code, the edge and the dust are on one canvas.
+*Took the place of `tilt-card` on 2026-12-25, see Retired.*
 
 ### 7. `reveal-card`
 The image recedes — scales down slightly and desaturates — while the caption rises into
@@ -73,12 +77,13 @@ effect.
 **Not this:** a caption fading in on top of the image. Nothing moved out of the way, so
 nothing feels caused.
 
-### 8. `chase-border-card`
-A gradient border rotates only while hovered, and eases to a stop on leave rather than
-cutting. Slow enough that it reads as expensive.
-**Not this:** a fast multi-hue spin. Speed and saturation are what separate this from
-every AI-generated landing page of the last two years.
-*Technique:* `css` keyframes on an angle var; pause and ease-out on leave.
+### 8. `electric-border-card`
+A live wire round the card. Current strikes the edge where the cursor crosses it, runs both
+ways until it meets itself, crackles while the cursor stays, and drains out where it leaves.
+**Not this:** a border that sparks all the time with nobody there, or an even wobble. Most of
+the line is quiet, a few stretches flare, and at rest it is a plain thin line.
+*Technique:* jagged lines on a canvas from one-dimensional noise, drawn only while live.
+*Took the place of `chase-border-card` on 2026-12-25, see Retired.*
 
 ---
 
@@ -99,13 +104,13 @@ immediately felt even by people who cannot say why.
 
 ### 11. `blur-swap-link`
 The label defocuses out as the replacement focuses in — a camera rack focus, not a
-crossfade. Both states occupy identical space so no layout shifts.
+crossfade — and the focus is pulled across it letter by letter, so most of it can be read. Both states occupy identical space so no layout shifts.
 **Not this:** an opacity crossfade with a blur filter bolted on. The blur must lead the
 opacity, or it reads as a fade with an artifact.
 
 ### 12. `slide-marquee-link`
-The label slides up and out while its duplicate arrives from below, pixel-exact, so it
-reads as one continuous strip moving past a window.
+The label rolls up and out letter by letter while its duplicate arrives from below,
+pixel-exact, so a wave runs along it past one window.
 **Not this:** two independently animated spans. If the timing or offset is off by even a
 pixel the illusion collapses and it looks broken rather than stylish.
 
@@ -320,7 +325,7 @@ word takes its colour from their passing, and they close on it.
 **Not this:** brackets fading in at the ends.
 *Technique:* a coloured copy clipped to the space between two brackets on the same timing.
 
-Batch 8, approved 2026-12-25. Read-only until all four are live.
+Batch 8, approved and live 2026-12-25.
 
 ### 41. `halftone-button`
 Ink through a print screen. The specks are there before anyone comes near, and they swell from
@@ -362,6 +367,16 @@ like progress instead of failure.
 |---|---|---|
 | — | — | — |
 
+## Retired
+
+Out of the gallery, and still installable, because an install URL is a public API
+(`docs/REGISTRY.md`). The page of a retired effect redirects to the one that replaced it.
+
+| Slug | Why | Replaced by |
+|---|---|---|
+| `tilt-card` | A tilting card is everywhere, and this one had little to say on a page | `cipher-card` |
+| `chase-border-card` | The turn was too quiet to notice | `electric-border-card` |
+
 ## Explicitly not in scope
 
 This held for v1 and holds for v2. Do not build these. Every one of them is how a previous attempt died.
@@ -388,7 +403,7 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
    Generated from the registry, never written by hand.
 
 **Sliders on an effect's page**, approved 2026-12-24. They are optional: an effect gets them when
-it is eligible and needs them. First used on `tilt-card`, `lens-card` and `louvre-image`. A slider sets a number the component already takes as a prop, inside the range
+it is eligible and needs them. First used on `lens-card` and `louvre-image`. A slider sets a number the component already takes as a prop, inside the range
 its Intent allows, and the page gives back the props to copy. No prop is added to an effect to
 give it a slider, and duration and curve are not offered: those are what the motion gate tunes.
 

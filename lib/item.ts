@@ -14,6 +14,22 @@ const toCss = (tree: CssTree, depth = 0): string =>
     .join("\n");
 
 /**
+ * The gallery's preview as something to paste into another project, or null when it leans on
+ * this site's own colours or display face and would arrive plain (docs/AUTHORING.md § 3).
+ * Read from the file the gallery renders, so the example cannot drift from what is on screen.
+ */
+export async function readExample(slug: string) {
+  const file = join(process.cwd(), "registry", "hover", slug, "preview.tsx");
+  const source = await readFile(file, "utf8");
+  const siteOnly = /var\(--(?:ink|paper|surface|mid|rule|brand|charge|on-brand|chrome)|font-display/;
+  if (siteOnly.test(source)) return null;
+  return source
+    .replaceAll(`"./${slug}"`, `"@/components/hover/${slug}"`)
+    .replaceAll(`"#${slug}"`, '"#"')
+    .replace("export default function Preview(", "export function Example(");
+}
+
+/**
  * The built registry item, read while the effect's page is prerendered. It is the same JSON the
  * shadcn CLI installs from, so the code on the page cannot drift from what ships.
  * Server only: it reads the disk.

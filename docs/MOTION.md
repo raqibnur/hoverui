@@ -48,6 +48,12 @@ at any duration.
 
 **G3 — Duration sits inside its band.** See the reference table above.
 
+Three effects take longer than these bands from end to end, by name, because each is a passage
+and not a change of state. `border-trace-button` takes its lap in 920ms on
+`cubic-bezier(0.4, 0.1, 0.4, 1)`, close to an even speed. `slide-marquee-link` rolls each letter
+in 420ms on `cubic-bezier(0.32, 0.72, 0, 1)`, the same both ways, 26ms after the one before.
+`blur-swap-link` keeps to the bands for each letter, 24ms apart. All three answer at once.
+
 **G4 — Response is fast, settle is slow.** Asymmetry is deliberate. The user's action gets
 an instant answer; the return to rest is where the effect earns its personality. Symmetric
 timing reads as a CSS default.
@@ -55,7 +61,7 @@ timing reads as a CSS default.
 **G5 — Transitions, not keyframes, for anything cursor-driven.** Keyframes restart from
 frame zero when re-triggered, and a user sweeping across a grid re-triggers constantly.
 Transitions retarget smoothly from wherever they are. Keyframes are only for genuinely
-continuous motion (`chase-border-card`, `border-trace-button`).
+continuous motion that a transition cannot do.
 
 **G6 — Nothing appears from nothing.** Start from `scale(0.96)` and `opacity: 0`, never
 `scale(0)`. Objects in the real world do not pop into existence.
@@ -119,6 +125,13 @@ duration (G3). If the interface doesn't acknowledge the press, it feels dead.
 
 **G12 — Compositor-only properties.** `transform`, `opacity`, `filter`, `clip-path`. Never
 `width`, `height`, `top`, `left`, `margin`, or `box-shadow` spread.
+
+One exception, named: `border-trace-button` animates `stroke-dashoffset`, because only a dash on
+the button's own path runs at an even speed. It is one lap, on an area the size of a button.
+
+Canvas, named: `electric-border-card` redraws a few hundred points a frame, because sparks have no
+shape to transform. `cipher-card` does the same for its characters and dust. Both draw only while
+live, and let go of the canvas at rest.
 
 **G13 — No permanent `will-change`.** It holds a compositor layer forever. Add it on
 pointer enter and remove it on settle, or leave it out. Leaving it out is usually right.

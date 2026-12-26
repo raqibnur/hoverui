@@ -41,7 +41,7 @@
       "name": "border-trace-button",
       "type": "registry:component",
       "title": "Border Trace Button",
-      "description": "A single point of light completes one lap of the border, then settles into a steady inner glow. The border itself is complete from the moment you hover — the travelling point runs over a ring that is already whole, rather than being the only lit part of it — and the settle is an inset glow in the same colour, bleeding inward from the edge. Fires on hover and on :focus-visible; reduced motion arrives settled with no lap. On touch a press runs the lap, and a quick tap gets all of it.",
+      "description": "A light runs one lap of the button's border, starting where the cursor crossed it, and draws the line behind it as it goes. The line closes where it began and a low glow comes up inside, then both hold for as long as you stay. It follows the button's real edge at an even speed, whatever its radius, and it never loops. `traceColor` sets the colour. Fires on hover and on :focus-visible; reduced motion fades the finished line and glow in with no lap. On touch a press runs the lap, and a quick tap gets all of it.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -52,25 +52,7 @@
       ],
       "categories": [
         "button"
-      ],
-      "css": {
-        "@keyframes hui-trace-lap": {
-          "0%": {
-            "opacity": "0",
-            "transform": "translate(-50%, -50%) rotate(0deg)"
-          },
-          "6%": {
-            "opacity": "1"
-          },
-          "88%": {
-            "opacity": "1"
-          },
-          "100%": {
-            "opacity": "0",
-            "transform": "translate(-50%, -50%) rotate(360deg)"
-          }
-        }
-      }
+      ]
     },
     {
       "name": "scramble-button",
@@ -107,6 +89,23 @@
       ]
     },
     {
+      "name": "cipher-card",
+      "type": "registry:component",
+      "title": "Cipher Card",
+      "description": "The cursor is a scanner. To its left the card is a card, and to its right it is only characters, with a line between them that crumbles into dust. Leave, and the card puts itself together again. Give it one child, the card, with its own background and radius; it fills the box you size with `className`. `color` is the line and its dust, and the code takes the box's text colour, so set one that reads on what is behind the card. Pass `as=\"a\"` when the card is a link, and keyboard focus scans half of it. Put no links or buttons inside, because the part that is code cannot be pressed. Reduced motion fades the card to its code and back. On touch it follows a finger sideways, and a tap scans it for a moment; inside a carousel or anything else that scrolls sideways, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/cipher-card/cipher-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/cipher-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
       "name": "tilt-card",
       "type": "registry:component",
       "title": "Tilt Card",
@@ -134,6 +133,23 @@
           "path": "registry/hover/reveal-card/reveal-card.tsx",
           "type": "registry:component",
           "target": "components/hover/reveal-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "electric-border-card",
+      "type": "registry:component",
+      "title": "Electric Border Card",
+      "description": "Current strikes the edge where the cursor crosses it, runs both ways round until it meets itself, crackles for as long as the cursor stays, and drains out where it leaves. The sparks lean towards a cursor that comes close. Give the card a background and a border radius, the same on every corner, and pass a light `color` on a dark card. `reach` is how far the sparks stray, in px; they can go a little past the card, so leave some room and do not clip it. Keyboard focus inside the card sets it off for a moment and then keeps the line lit, so put something focusable in your content. At rest it is a thin line and nothing runs. Reduced motion brightens the line and adds its glow, with no sparks. On touch and any device without hover it plays once, for about three seconds, the first time the card is on screen.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/electric-border-card/electric-border-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/electric-border-card.tsx"
         }
       ],
       "categories": [
@@ -205,7 +221,7 @@
       "name": "blur-swap-link",
       "type": "registry:component",
       "title": "Blur Swap Link",
-      "description": "The label defocuses out as its replacement racks into focus. Whichever label is departing leads with its optics and whichever is arriving leads with its opacity, by 37.5% of the transition — that ordering, and the fact that it flips with the direction rather than being pinned to a span, is the whole difference between a rack focus and a crossfade with a blur bolted on. Both labels share one grid cell, so the box is the wider of the two and neither state can shift layout. The movement is all CSS, with a small script for touch. `children` is the real text and the accessible name; the `swap` label is hidden from assistive technology because the swap is decorative and the link's identity is the resting label regardless of which one is visible — note that keyboard users DO reach the swapped state, so a sighted keyboard user sees `swap` while the link announces `children`. It reads the hover and :focus-visible of an ancestor `a`, `button`, `[role=button]` or `summary` as well as its own, so wrapping it in your link works; any other wrapper (a `[role=link]`, a `<div tabindex=\"0\">`) gets neither, and the component is inert inside one. Under reduced motion the swap still happens but the duration is zeroed, so the exchange is instant rather than animated. On touch and any device without hover it rests showing `children`, sharp and opaque, and a press or a tap runs the exchange, holding `swap` for a moment before it goes back.",
+      "description": "Focus is pulled across the label: each letter goes soft and gives way to the one in its place, a moment after the letter before it. A letter that is leaving blurs while it is still solid, and one that is arriving is there while it is still soft, which is what separates it from a cross-fade. `swapClassName` gives the arriving label its own colour, and `depth` sets how soft a letter goes. Both labels share one grid cell, so nothing shifts. `children` is the real text and the accessible name; `swap` is hidden from assistive technology, so do not put anything there that is said nowhere else. It reads the hover and :focus-visible of an `a`, `button`, `[role=button]` or `summary` around it as well as its own. Labels stay on one line and are split by character, so it is not for scripts whose letters join. Under reduced motion the labels change places at once. On touch a press or a tap runs the exchange, holds it, and goes back.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -222,7 +238,7 @@
       "name": "slide-marquee-link",
       "type": "registry:component",
       "title": "Slide Marquee Link",
-      "description": "The label slides up and out while its duplicate arrives from below, reading as one continuous strip moving past a window. It is one strip, not two animated spans: the movement is -50% of the strip's own height, so half of it IS one copy at any type size, with no measurement to drift and no second value to keep in step. The movement is all CSS, with a small script for touch. The string is rendered four times — one hidden copy in flow to size the window to exactly one line, two in the moving strip, and an sr-only copy that is the accessible name and the only selectable one, so a drag never copies the word more than once. It reads the hover and :focus-visible of an ancestor `a`, `button`, `[role=button]` or `summary` as well as its own; any other wrapper gets neither. IMPORTANT for keyboard users: the arrived state is pixel-identical to rest — same word, same position — and reduced motion pins the slide off, so the movement is never a focus indicator. If you make this component itself focusable it draws its own outline, which sits on the host outside the clip; if you wrap it in your own link or button, that control must show the focus state and this component will not draw or suppress one for you. Reduced motion holds the strip still — both copies read the same word, so there is no information under the movement to preserve. On touch and any device without hover it rests showing the label, and a press or a tap runs the slide. Note: the window is inline-block and clips, so it will not wrap across lines.",
+      "description": "The label rolls over letter by letter: each one slides up and out while its own copy arrives from below, a moment after the letter before it. Every letter is one strip holding both copies, moved by half its own height, so the two cannot come apart at any size. `arriveClassName` gives the arriving copy its own colour. It reads the hover and :focus-visible of an `a`, `button`, `[role=button]` or `summary` around it as well as its own. IMPORTANT for keyboard users: the arrived state can look the same as rest, so the roll is never a focus indicator. If you make this component itself focusable it draws its own outline; if you wrap it in your own link or button, that control must show the focus state. Labels stay on one line and are split by character, so it is not for scripts whose letters join. Under reduced motion nothing rolls and only the colour changes. On touch a press or a tap rolls it over and back.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
