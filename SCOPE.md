@@ -367,6 +367,14 @@ For the last section of a page, where the one thing left to do is write.
 **Not this:** a tooltip over the whole address, or a "copied!" button.
 *Technique:* the chosen piece stays put and the rest step aside, so the cursor never loses it.
 
+### 47. `iron-card`
+A claim that proves itself. The headline is printed on creased cloth, and the visitor irons it flat.
+For any feature that takes the trouble out of something. It took the place of `wave-scrub`, which
+never shipped.
+**Not this:** a wipe between two pictures (that is `cipher-card`), or creases that go by themselves.
+*Technique:* one picture of creases, worn away along the iron's path. Each letter is put straight
+as the iron reaches it.
+
 ## Candidates
 
 None left. New ideas go here first, as a table of slug, group, idea, not this and touch

@@ -66,6 +66,7 @@ Swap the slug to install any of them.
 | [`exploded-card`](registry/hover/exploded-card) | The parts lift apart like an assembly drawing. |
 | [`compass-card`](registry/hover/compass-card) | A field of needles turns to the cursor and wobbles back. |
 | [`full-quote-card`](registry/hover/full-quote-card) | A short quote opens into everything they said, and each of its words goes back to where it came from. |
+| [`iron-card`](registry/hover/iron-card) | A headline printed on creased cloth. Your cursor is the iron, and presses it flat. |
 
 #### Images
 

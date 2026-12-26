@@ -63,6 +63,7 @@ body:
         - breathe-panels
         - full-quote-card
         - split-address
+        - iron-card
         - The gallery site itself
         - The registry / install command
     validations:

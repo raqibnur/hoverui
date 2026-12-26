@@ -828,6 +828,23 @@
       "categories": [
         "text"
       ]
+    },
+    {
+      "name": "iron-card",
+      "type": "registry:component",
+      "title": "Iron Card",
+      "description": "A headline printed on creased cloth. Your cursor is the iron, and presses it flat. The headline has to be plain text, because each letter is creased by itself. Anything else you put on the card goes under it, and the iron keeps out of the way of links and buttons. Give the card a background colour and a height. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/iron-card/iron-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/iron-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

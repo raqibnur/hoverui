@@ -697,6 +697,19 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "iron-card",
+    title: "Iron Card",
+    group: "card",
+    touch: "slide",
+    description:
+      "A headline printed on creased cloth. Your cursor is the iron, and presses it flat.",
+    motion: {
+      track: "200ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
 ];
 
 /**
