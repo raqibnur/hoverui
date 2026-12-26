@@ -204,3 +204,10 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] A new hero: the board, a key per effect
 - [ ] The board on a real phone
 - [x] New hero deployed (2026-12-25)
+
+## Section batch: five effects for real sections
+
+- [x] `split-address` (contact), `iron-card` (feature), `subscription-calendar` (budgeting), `drop-stat` (numbers), `water-button` (main action)
+- [x] Two motion reviews, clean installs, and touch in Safari on the simulator
+- [ ] The five on a real phone
+- [ ] Deployed
