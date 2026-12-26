@@ -51,4 +51,5 @@ export const keyGlyphs: Record<string, string> = {
   "full-quote-card": "M4 4h16v11H11l-4 5v-5H4zM8 8h8M8 11h5",
   "split-address": "M3 9h4v6H3zM10 9h4v6h-4zM17 9h4v6h-4zM10 18h4",
   "iron-card": "M4 6h8c5 0 7 3 9 6-2 3-4 6-9 6H4zM8 12h6",
+  "subscription-calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h.01M12 15h.01M16 15h.01",
 };

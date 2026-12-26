@@ -64,6 +64,7 @@ body:
         - full-quote-card
         - split-address
         - iron-card
+        - subscription-calendar
         - The gallery site itself
         - The registry / install command
     validations:

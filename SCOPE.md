@@ -375,6 +375,14 @@ never shipped.
 *Technique:* one picture of creases, worn away along the iron's path. Each letter is put straight
 as the iron reaches it.
 
+### 48. `subscription-calendar`
+Where the money goes. A month with an amount on every day something is paid, and each amount turns
+over to show what it is for, while the total goes to that one figure. For a budgeting app or a
+bank. It took the place of `streak-dots`, `streak-badges` and `flip-calendar`, none of which
+shipped.
+**Not this:** a date picker, or a tooltip on every day.
+*Technique:* two sides to every block, turned away from the side the cursor came in on.
+
 ## Candidates
 
 None left. New ideas go here first, as a table of slug, group, idea, not this and touch

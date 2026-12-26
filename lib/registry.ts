@@ -710,6 +710,19 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
+  {
+    slug: "subscription-calendar",
+    title: "Subscription Calendar",
+    group: "number",
+    touch: "slide",
+    description:
+      "A month with an amount on every day you pay. Point at one and it turns over to show what for.",
+    motion: {
+      track: "260ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

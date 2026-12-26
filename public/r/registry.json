@@ -845,6 +845,23 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "subscription-calendar",
+      "type": "registry:component",
+      "title": "Subscription Calendar",
+      "description": "A month with an amount on every day you pay. Point at one and it turns over to show what for. Give it a list of `bills`, each with a date, an amount, a name and an icon. If all of it is one link, give the link `-webkit-touch-callout: none`, so Safari does not pick it up under a finger. The total stands in the empty days before the 1st, so it looks best in a month that starts late in the week. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/subscription-calendar/subscription-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/hover/subscription-calendar.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
     }
   ]
 }
