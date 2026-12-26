@@ -90,6 +90,7 @@ Swap the slug to install any of them.
 | [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |
 | [`sag-text`](registry/hover/sag-text) | The word sags like a string where the cursor leans on it. |
 | [`bracket-link`](registry/hover/bracket-link) | Brackets open from the middle of the word and clasp its ends. |
+| [`split-address`](registry/hover/split-address) | An address comes apart at its joints, and each piece says what it stands for. |
 
 #### Lists
 

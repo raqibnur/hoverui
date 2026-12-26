@@ -49,4 +49,5 @@ export const keyGlyphs: Record<string, string> = {
   "depth-image": "M3 9V3h12M6 13V6h12M9 10h12v11H9zM9 18l4-3 3 2 5-4",
   "breathe-panels": "M3 5h2v14H3zM8 5h8v14H8zM19 5h2v14h-2z",
   "full-quote-card": "M4 4h16v11H11l-4 5v-5H4zM8 8h8M8 11h5",
+  "split-address": "M3 9h4v6H3zM10 9h4v6h-4zM17 9h4v6h-4zM10 18h4",
 };

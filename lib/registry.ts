@@ -171,9 +171,9 @@ export const effects: Effect[] = [
     description:
       "The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave.",
     motion: {
-      track: "140ms",
+      track: "260ms",
       release: "420ms",
-      curve: "exponential ease-out",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
@@ -683,6 +683,18 @@ export const effects: Effect[] = [
     motion: {
       release: "420ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "split-address",
+    title: "Split Address",
+    group: "text",
+    touch: "slide",
+    description:
+      "An address comes apart at its joints, and each piece says what it stands for.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
 ];

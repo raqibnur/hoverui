@@ -361,6 +361,12 @@ person said, and the rest fills in around them. On a page it stands where custom
 **Not this:** a carousel, a "read more", or a second quote fading in over the first.
 *Technique:* both versions are laid out at once, and the words travel between them on transforms.
 
+### 46. `split-address`
+The address comes apart where its pieces join, and the piece you point at says who or what it is.
+For the last section of a page, where the one thing left to do is write.
+**Not this:** a tooltip over the whole address, or a "copied!" button.
+*Technique:* the chosen piece stays put and the rest step aside, so the cursor never loses it.
+
 ## Candidates
 
 None left. New ideas go here first, as a table of slug, group, idea, not this and touch

@@ -811,6 +811,23 @@
       "categories": [
         "card"
       ]
+    },
+    {
+      "name": "split-address",
+      "type": "registry:component",
+      "title": "Split Address",
+      "description": "An address comes apart at its joints, and each piece says what it stands for. Pass it as `parts`, and give a `label` to those that can be pointed at. The labels hang below the line, so leave them room. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/split-address/split-address.tsx",
+          "type": "registry:component",
+          "target": "components/hover/split-address.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
     }
   ]
 }

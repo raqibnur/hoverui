@@ -77,6 +77,7 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "depth-image": lazyPreview(() => import("@/registry/hover/depth-image/preview")),
   "breathe-panels": lazyPreview(() => import("@/registry/hover/breathe-panels/preview")),
   "full-quote-card": lazyPreview(() => import("@/registry/hover/full-quote-card/preview")),
+  "split-address": lazyPreview(() => import("@/registry/hover/split-address/preview")),
 };
 
 /** How far outside the viewport a tile starts loading. About one screen: enough for a fast flick. */
