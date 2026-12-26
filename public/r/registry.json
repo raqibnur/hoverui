@@ -794,6 +794,23 @@
       "categories": [
         "list"
       ]
+    },
+    {
+      "name": "full-quote-card",
+      "type": "registry:component",
+      "title": "Full Quote Card",
+      "description": "A testimonial that shows a short quote and opens into everything they said, with each of its words going back to where it came from. Pass the whole `quote` and put asterisks round the words to keep. Put a link in the children, so keyboard focus opens it too. On touch it opens once, a moment after it is scrolled to, and stays open.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/full-quote-card/full-quote-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/full-quote-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

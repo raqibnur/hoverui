@@ -48,4 +48,5 @@ export const keyGlyphs: Record<string, string> = {
   "compass-card": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M16 8l-2.5 5.5L8 16l2.5-5.5z",
   "depth-image": "M3 9V3h12M6 13V6h12M9 10h12v11H9zM9 18l4-3 3 2 5-4",
   "breathe-panels": "M3 5h2v14H3zM8 5h8v14H8zM19 5h2v14h-2z",
+  "full-quote-card": "M4 4h16v11H11l-4 5v-5H4zM8 8h8M8 11h5",
 };

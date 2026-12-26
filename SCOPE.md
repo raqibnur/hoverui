@@ -6,8 +6,8 @@ expanding scope mid-build. The freeze did its job and is lifted. The v1 entries 
 binding: they are what each shipped effect is reviewed against.
 
 **v2 is under way: batches 1 to 8 are live.** See [v2](#v2) for all eight, and for what
-has to happen before anything else can be built. New effects are paused since 2026-12-25 while the
-existing previews are redesigned (`docs/DESIGN.md` § Previews).
+has to happen before anything else can be built. New effects were paused on 2026-12-25
+while the previews were redesigned, and started again on 2026-12-26 with `full-quote-card`.
 
 Every effect carries an **Intent** and a **Not this**. Both are binding. A slug alone is
 a category, not a design — "liquid fill" describes a thousand different effects, and an
@@ -350,6 +350,16 @@ The row breathes in around one panel. The others give up room evenly, the gaps n
 every picture stays the size it was, seen through a narrower window.
 **Not this:** animated widths.
 *Technique:* two nested windows a panel, moved by transforms alone so that no edge slips.
+
+## After the redesign
+
+Approved 2026-12-26, when new effects started again.
+
+### 45. `full-quote-card`
+The short quote is honest. Open it and each of its words goes back to its place in everything the
+person said, and the rest fills in around them. On a page it stands where customers speak.
+**Not this:** a carousel, a "read more", or a second quote fading in over the first.
+*Technique:* both versions are laid out at once, and the words travel between them on transforms.
 
 ## Candidates
 
