@@ -29,6 +29,39 @@ body:
         - draw-underline
         - blur-swap-link
         - slide-marquee-link
+        - relay-arrow-button
+        - lens-card
+        - fan-stack
+        - peek-link
+        - glide-highlight
+        - row-flood
+        - sibling-recede
+        - dock-swell
+        - scrub-image
+        - register-print
+        - tear-ticket
+        - plucked-list
+        - door-button
+        - sundial-card
+        - cut-word
+        - tumbler-price
+        - gauge-stat
+        - avatar-part
+        - file-drawer
+        - echo-text
+        - peel-button
+        - hinge-card
+        - louvre-image
+        - sag-text
+        - trade-places-button
+        - exploded-card
+        - crop-image
+        - bracket-link
+        - halftone-button
+        - compass-card
+        - depth-image
+        - breathe-panels
+        - full-quote-card
         - The gallery site itself
         - The registry / install command
     validations:
