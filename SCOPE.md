@@ -383,6 +383,13 @@ shipped.
 **Not this:** a date picker, or a tooltip on every day.
 *Technique:* two sides to every block, turned away from the side the cursor came in on.
 
+### 49. `drop-stat`
+A figure with weight. It falls through the floor, others fall past, and it comes down again,
+bounces and comes to rest leaning on itself. For the row of numbers in the middle of a page. It
+took the place of `bead-dial` and then `abacus-stat`, neither of which shipped.
+**Not this:** digits that roll in a window (that is `tumbler-price`), or a number that counts up.
+*Technique:* gravity, a few shrinking bounces and a lean for each digit, on one transform.
+
 ## Candidates
 
 None left. New ideas go here first, as a table of slug, group, idea, not this and touch

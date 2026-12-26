@@ -113,6 +113,7 @@ Swap the slug to install any of them.
 | [`tumbler-price`](registry/hover/tumbler-price) | Each digit rolls the shortest way round to the new price, units first. |
 | [`gauge-stat`](registry/hover/gauge-stat) | A needle swings from its peg, runs past the value and settles on it. |
 | [`subscription-calendar`](registry/hover/subscription-calendar) | A month with an amount on every day you pay. Point at one and it turns over to show what for. |
+| [`drop-stat`](registry/hover/drop-stat) | The figure falls through the floor, then drops in from the top, bounces and settles. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.

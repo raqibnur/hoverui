@@ -80,6 +80,7 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "split-address": lazyPreview(() => import("@/registry/hover/split-address/preview")),
   "iron-card": lazyPreview(() => import("@/registry/hover/iron-card/preview")),
   "subscription-calendar": lazyPreview(() => import("@/registry/hover/subscription-calendar/preview")),
+  "drop-stat": lazyPreview(() => import("@/registry/hover/drop-stat/preview")),
 };
 
 /** How far outside the viewport a tile starts loading. About one screen: enough for a fast flick. */

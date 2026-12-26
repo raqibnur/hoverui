@@ -723,6 +723,18 @@ export const effects: Effect[] = [
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
+  {
+    slug: "drop-stat",
+    title: "Drop Stat",
+    group: "number",
+    touch: "scroll",
+    description:
+      "The figure falls through the floor, then drops in from the top, bounces and settles.",
+    motion: {
+      arrival: "2200ms",
+      curve: "simulated gravity",
+    },
+  },
 ];
 
 /**

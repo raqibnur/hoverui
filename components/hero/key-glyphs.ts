@@ -52,4 +52,5 @@ export const keyGlyphs: Record<string, string> = {
   "split-address": "M3 9h4v6H3zM10 9h4v6h-4zM17 9h4v6h-4zM10 18h4",
   "iron-card": "M4 6h8c5 0 7 3 9 6-2 3-4 6-9 6H4zM8 12h6",
   "subscription-calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h.01M12 15h.01M16 15h.01",
+  "drop-stat": "M4 21h16M12 3v8M9 8l3 3 3-3M8 18l5-3 3 3",
 };

@@ -65,6 +65,7 @@ body:
         - split-address
         - iron-card
         - subscription-calendar
+        - drop-stat
         - The gallery site itself
         - The registry / install command
     validations:

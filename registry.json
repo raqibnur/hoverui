@@ -862,6 +862,23 @@
       "categories": [
         "number"
       ]
+    },
+    {
+      "name": "drop-stat",
+      "type": "registry:component",
+      "title": "Drop Stat",
+      "description": "The figure falls through the floor, then drops in from the top, bounces and settles. For whole numbers, and at its best with two or three digits. Give it a height, and set the size of the digits with `digitsClassName`, with a line height of about 0.73 so they stand on the floor. `passing` is what falls past on the way.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/drop-stat/drop-stat.tsx",
+          "type": "registry:component",
+          "target": "components/hover/drop-stat.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
     }
   ]
 }
