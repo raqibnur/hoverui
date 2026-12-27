@@ -896,6 +896,23 @@
       "categories": [
         "button"
       ]
+    },
+    {
+      "name": "clothesline-cards",
+      "type": "registry:component",
+      "title": "Clothesline Cards",
+      "description": "Cards hang on a line and your cursor is the wind. The one you point at turns round. Give it a list of `cards`, each with a `front`, a `back` and the `href` it opens. Three or four fit best. Set their size and corners with `cardClassName`. `cqw` units inside a card are a share of the whole line's width, so its text can shrink with it. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/clothesline-cards/clothesline-cards.tsx",
+          "type": "registry:component",
+          "target": "components/hover/clothesline-cards.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
     }
   ]
 }

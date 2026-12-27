@@ -82,6 +82,7 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "subscription-calendar": lazyPreview(() => import("@/registry/hover/subscription-calendar/preview")),
   "drop-stat": lazyPreview(() => import("@/registry/hover/drop-stat/preview")),
   "water-button": lazyPreview(() => import("@/registry/hover/water-button/preview")),
+  "clothesline-cards": lazyPreview(() => import("@/registry/hover/clothesline-cards/preview")),
 };
 
 /** How far outside the viewport a tile starts loading. About one screen: enough for a fast flick. */

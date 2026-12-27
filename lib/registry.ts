@@ -747,6 +747,19 @@ export const effects: Effect[] = [
       curve: "simulated water",
     },
   },
+  {
+    slug: "clothesline-cards",
+    title: "Clothesline Cards",
+    group: "card",
+    touch: "slide",
+    description:
+      "Cards hang on a line and your cursor is the wind. The one you point at turns round.",
+    motion: {
+      track: "260ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
 ];
 
 /**

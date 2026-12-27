@@ -67,6 +67,7 @@ body:
         - subscription-calendar
         - drop-stat
         - water-button
+        - clothesline-cards
         - The gallery site itself
         - The registry / install command
     validations:

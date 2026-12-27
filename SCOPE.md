@@ -398,6 +398,13 @@ on as it leaves, and lets go with a shake. Two loose drops are drawn in and join
 that rises (that is `liquid-fill-button`), or a ripple circle on click.
 *Technique:* shapes that melt together, under a grid of wave heights, drawn by a shader.
 
+### 51. `clothesline-cards`
+The people behind the work, hung out on a line. The cursor is the wind that swings them, and the
+one it stops at turns round to say what it does. For the team section of a studio or a shop.
+**Not this:** a fan of cards that opens (that is `fan-stack`), badges on hooks, or a carousel.
+*Technique:* a pendulum for every card, and a line in straight pieces from peg to peg, all of it
+transforms.
+
 ## Candidates
 
 None left. New ideas go here first, as a table of slug, group, idea, not this and touch
