@@ -4,7 +4,7 @@ import { PluckedList } from "./plucked-list";
 export default function Preview() {
   return (
     <div className="@container w-full max-w-[400px] font-sans">
-      <PluckedList aria-label="Questions" stringClassName="h-0.5 bg-[#2f6bff]">
+      <PluckedList aria-label="Questions" stringClassName="h-0.5 bg-[#1743c8] dark:bg-[#5c8dff]">
         {["What does it cost?", "How long will it take?", "Can I change my mind?"].map((question) => (
           <a
             key={question}

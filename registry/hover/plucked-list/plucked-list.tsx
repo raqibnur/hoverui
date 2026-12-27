@@ -22,7 +22,7 @@ const STRUM_MS = 60;
 /** How long the list has to stay on screen first, so scrolling past does not spend it. */
 const SEEN_WAIT_MS = 200;
 /** A string at rest. It is brighter while it sounds. */
-const QUIET = "0.4";
+const QUIET = "0.65";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
