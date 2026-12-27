@@ -209,5 +209,8 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 
 - [x] `split-address` (contact), `iron-card` (feature), `subscription-calendar` (budgeting), `drop-stat` (numbers), `water-button` (main action)
 - [x] Two motion reviews, clean installs, and touch in Safari on the simulator
-- [ ] The five on a real phone
+- [x] `clothesline-cards` (team), with two motion reviews, a clean install, and touch in Safari on the simulator
+- [x] New previews: `spotlight-card` (voice agent), `hinge-card` (smart home)
+- [x] `spotlight-card`: the light no longer jumps when the cursor comes back before it has faded
+- [ ] The six on a real phone
 - [ ] Deployed
