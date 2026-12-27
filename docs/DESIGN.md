@@ -127,8 +127,11 @@ to be itself, it gets it.
   people reach for most and find hardest.
 - **A button preview is the button.** Nothing around it: no card, no heading, no picture. It
   carries its own colour and is large, 64px tall with 18px text.
-- **A text link preview is the words.** Large, 34px or more, straight on the stage, and short.
-  It takes the page's text colour, or one colour that has 3:1 on both stages.
+- **A text preview is the words.** Large, 34px or more, and short. Where the movement is already
+  about the letters, as in `stagger-text`, `blur-swap-link` and `slide-marquee-link`, the word stands
+  alone: things drawn round it only take the eye off it. Where the movement is that of a thing, as
+  in `sag-text` and `echo-text`, the word may be part of that thing, and is still the largest part.
+  Straight on the stage, it takes the page's text colour, or one colour that has 3:1 on both stages.
 - **Everything else is one thing and the effect.** One number, one line or one picture, on a
   ground of its own, and what its section needs around it: a plan has a price, what you get and a
   button. Nothing beyond that. No badges, progress bars, second buttons, eyebrows or footers: each

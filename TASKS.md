@@ -219,6 +219,6 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 
 - [x] Review all 51 with `ui-ux-pro-max`: 18 ready, 21 small fixes, 12 to redesign
 - [x] The 21 small fixes: pointer on buttons, words clear of dots, text at 12px, links at 44px, stronger strings
-- [ ] Text: `stagger-text`, `echo-text`, `sag-text`, `blur-swap-link`, `slide-marquee-link`, `bracket-link`
+- [x] Text: `echo-text` (speaker), `sag-text` (hammock), `bracket-link` (portfolio). `stagger-text`, `blur-swap-link` and `slide-marquee-link` stay as they were
 - [ ] Pictures: `scrub-image`, `louvre-image`, `crop-image`, `depth-image`, `sundial-card`
 - [ ] `avatar-part`: say who the person is
