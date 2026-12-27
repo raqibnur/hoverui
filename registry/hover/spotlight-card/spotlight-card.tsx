@@ -193,7 +193,9 @@ export function SpotlightCard({
     // reads as a second cursor arriving late rather than the card lighting up. A light that
     // is still on travels instead, because placing it would be a visible jump.
     if (motionOk.current) {
-      if (el.style.getPropertyValue("--hui-on") !== "1") {
+      // The light is the first child. It is still on while it fades, after `--hui-on` has gone to 0.
+      const light = el.firstElementChild;
+      if (!light || getComputedStyle(light).opacity === "0") {
         setVars(el, { "--hui-duration": "0ms" });
         aim(el, x, y);
         void el.offsetWidth;
