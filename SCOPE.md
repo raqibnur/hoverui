@@ -282,8 +282,9 @@ shows its paler back, and uncovers a colour. The tip of the fold is the button's
 *Technique:* a diagonal cut, and the button's shape mirrored in it.
 
 ### 34. `hinge-card`
-The cover of an invitation, lifted just enough to look in. The edge that lifts is on the side
-you came in by, and the hinge is on the other.
+A cover, opened just enough to look in. The edge that lifts is on the side you came in by, and the
+hinge is on the other. For one figure up front with more behind it, such as a room and the weather
+outside.
 **Not this:** a 180-degree flip.
 *Technique:* one rotation in perspective, with the hinge chosen on the way in.
 
