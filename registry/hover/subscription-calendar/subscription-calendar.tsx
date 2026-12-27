@@ -337,7 +337,7 @@ export function SubscriptionCalendar({
                       >
                         <span className={[side, "tabular-nums", on ? "motion-reduce:opacity-0" : "", blockClassName].join(" ")}>
                           <span>
-                            <span className="mr-px text-[0.8em] opacity-65">{currency}</span>
+                            <span className="mr-px text-[0.92em] opacity-65">{currency}</span>
                             {bill.amount.toFixed(cents)}
                           </span>
                         </span>

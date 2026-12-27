@@ -100,10 +100,10 @@ export default function Preview() {
         startsOn={5}
         summary="a month, on 6 subscriptions"
         figureClassName="text-[28px] leading-[0.9] font-semibold tracking-[-0.05em] @[330px]:text-[46px]"
-        summaryClassName="mt-[3px] text-[10.5px] leading-tight opacity-65 @[330px]:mt-1 @[330px]:text-[13.5px]"
+        summaryClassName="mt-[3px] text-[10.5px] leading-tight tracking-[-0.02em] @[270px]:text-[12px] opacity-65 @[330px]:mt-1 @[330px]:text-[13.5px]"
         monthClassName="pb-1 text-[13px] font-semibold text-[#5b2ee5] @[330px]:text-[17px] dark:text-[#b49bff]"
         ruleClassName="border-[#2a1a66]/12 dark:border-white/12"
-        blockClassName="bg-[linear-gradient(#37314a,#17131f)] text-[11px] font-semibold tracking-[-0.03em] text-white shadow-[inset_0_1px_0_#ffffff38] @[330px]:text-[15px] dark:bg-[linear-gradient(#ffffff,#d9d2f2)] dark:text-[#17131f] dark:shadow-none"
+        blockClassName="bg-[linear-gradient(#37314a,#17131f)] text-[11px] font-semibold tracking-[-0.03em] @[270px]:text-[13px] text-white shadow-[inset_0_1px_0_#ffffff38] @[330px]:text-[15px] dark:bg-[linear-gradient(#ffffff,#d9d2f2)] dark:text-[#17131f] dark:shadow-none"
         className="rounded-[32px] bg-[linear-gradient(200deg,#ffffff_30%,#ddd3ff)] px-4 pt-4 pb-3 text-[12px] font-medium text-[#17131f] @[330px]:rounded-[44px] @[330px]:px-7 @[330px]:pt-5 @[330px]:pb-4 @[330px]:text-[15px] dark:bg-[linear-gradient(200deg,#1c1a22_30%,#33265f)] dark:text-white"
       />
     </a>

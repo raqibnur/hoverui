@@ -63,7 +63,7 @@ export default function Preview() {
           <span className="flex justify-between border-t border-white/12 pt-3 @[330px]:pt-3.5">
             {room.map(([label, value]) => (
               <span key={label} className="text-[14px] leading-tight font-medium tracking-[-0.02em] @[330px]:text-[18px]">
-                <span className="block text-[11px] tracking-[-0.01em] text-white/60 @[330px]:text-[13px]">{label}</span>
+                <span className="block text-[12px] tracking-[-0.01em] text-white/60 @[330px]:text-[13px]">{label}</span>
                 {value}
               </span>
             ))}

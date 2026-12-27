@@ -15,7 +15,7 @@ export default function Preview() {
         >
           <CutWord
             inside={at}
-            insideClassName="font-mono text-[11px] font-normal tracking-wider text-[var(--charge)]"
+            insideClassName="font-mono text-[12px] font-normal tracking-wide text-[var(--charge)]"
           >
             {city}
           </CutWord>

@@ -9,7 +9,7 @@ export default function Preview() {
     >
       <GaugeStat value={84} needleClassName="text-[var(--charge)]" className="w-[200px]">
         <span className="font-display text-[34px] font-semibold leading-none tracking-tight">84%</span>
-        <span className="mt-1.5 font-mono text-[10px] uppercase tracking-widest text-[var(--mid)]">
+        <span className="mt-1.5 font-mono text-[12px] uppercase tracking-wider text-[var(--mid)]">
           Seats filled
         </span>
       </GaugeStat>

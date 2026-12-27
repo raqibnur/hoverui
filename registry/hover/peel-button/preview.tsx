@@ -13,7 +13,7 @@ export default function Preview() {
       underClassName="bg-[#e0633d]"
       type="button"
       className={[
-        "h-16 select-none whitespace-nowrap rounded-2xl px-12 text-lg font-semibold focus-visible:ring-[3px] focus-visible:ring-[#c2512f]",
+        "h-16 cursor-pointer select-none whitespace-nowrap rounded-2xl px-12 text-lg font-semibold focus-visible:ring-[3px] focus-visible:ring-[#c2512f]",
       ].join(" ")}
     >
       Get a sample

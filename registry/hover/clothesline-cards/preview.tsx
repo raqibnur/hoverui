@@ -163,7 +163,7 @@ const cards = people.map((person) => ({
       </span>
       <span className="block px-[0.9cqw] pt-[1.7cqw] pb-[0.7cqw]">
         <span className="block text-[5.1cqw] leading-none font-semibold tracking-[-0.045em]">{person.name}</span>
-        <span className="mt-[0.7cqw] block text-[max(10px,2.9cqw)] leading-tight tracking-[-0.01em] opacity-75">
+        <span className="mt-[0.7cqw] block whitespace-nowrap text-[max(12px,2.9cqw)] leading-tight tracking-[-0.03em] opacity-75">
           {person.does}
         </span>
       </span>
@@ -171,10 +171,10 @@ const cards = people.map((person) => ({
   ),
   back: (
     <span className={`flex h-full flex-col justify-between px-[2.5cqw] pt-[8.5cqw] pb-[2.5cqw] ${person.back}`}>
-      <span className="block text-[max(11.5px,4.7cqw)] leading-[1.04] font-semibold tracking-[-0.04em]">
+      <span className="block text-[max(12px,4.7cqw)] leading-[1.04] font-semibold tracking-[-0.04em]">
         {person.says}
       </span>
-      <span className="flex items-center justify-between text-[max(10px,2.9cqw)] font-medium tracking-[-0.01em]">
+      <span className="flex items-center justify-between text-[max(12px,2.9cqw)] font-medium tracking-[-0.01em]">
         Say hi
         <svg viewBox="0 0 24 24" aria-hidden className="block w-[max(14px,5.2cqw)] shrink-0">
           <circle cx="12" cy="12" r="12" fill="currentColor" />

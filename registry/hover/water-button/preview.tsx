@@ -5,7 +5,7 @@ export default function Preview() {
   return (
     <WaterButton
       type="button"
-      className="h-[88px] px-14 text-[25px] font-semibold tracking-[-0.02em] whitespace-nowrap text-white focus-visible:outline-[#0a69dc]"
+      className="h-[88px] cursor-pointer px-14 text-[25px] font-semibold tracking-[-0.02em] whitespace-nowrap text-white focus-visible:outline-[#0a69dc]"
     >
       Get a refill
     </WaterButton>

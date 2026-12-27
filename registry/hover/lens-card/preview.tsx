@@ -65,8 +65,11 @@ function Trip({ printed }: { printed?: boolean }) {
         ))}
         <path d="M273.6 14V216" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
       </svg>
-      <span className="absolute left-5 top-5 text-[15px] sm:text-[22px] leading-none tracking-[-0.04em]">Cappadocia</span>
-      <span className="absolute left-5 top-[38px] text-[12px] sm:top-12 sm:text-[15px] leading-none tracking-[-0.02em]">12 – 19 May</span>
+      {/* The print leaves its dots out behind the words. */}
+      <span className={`absolute left-3 top-3 flex flex-col gap-[3px] p-2 leading-none sm:gap-1.5 ${printed ? "bg-[#9fd4cf]" : ""}`}>
+        <span className="text-[15px] tracking-[-0.04em] sm:text-[22px]">Cappadocia</span>
+        <span className="text-[12px] tracking-[-0.02em] sm:text-[15px]">12 – 19 May</span>
+      </span>
     </span>
   );
 }

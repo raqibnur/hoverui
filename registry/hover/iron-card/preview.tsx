@@ -16,7 +16,7 @@ export default function Preview() {
       >
         <a
           href="#iron-card"
-          className="absolute bottom-0 left-6 rounded-t-[3px] bg-[#fffaf0] px-3.5 pt-2 pb-2.5 text-[15px] font-semibold tracking-[-0.01em] [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-2 focus-visible:-outline-offset-6 focus-visible:outline-[#14321f] @[330px]:left-8"
+          className="absolute bottom-0 left-6 rounded-t-[3px] bg-[#fffaf0] px-3.5 pt-2.5 pb-3 text-[15px] font-semibold tracking-[-0.01em] [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-2 focus-visible:-outline-offset-6 focus-visible:outline-[#14321f] @[330px]:left-8"
         >
           Run payroll
         </a>
