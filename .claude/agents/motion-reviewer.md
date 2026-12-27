@@ -16,7 +16,18 @@ all fourteen gates and still builds the median version of its category is a fail
 it is the failure most likely to reach production — correctness is easy to verify and
 taste is not.
 
-Apply the pinned `baseline-ui` skill as a second pass over spacing, hierarchy, and
+Once you have been through the gates, make a second pass over the motion with Emil Kowalski's
+review skill. Read `.claude/skills/improve-animations/REVIEW.md` and `RULES.md` beside it, from
+those paths and not through another copy of the skill. Use them for what the gates do not spell
+out: motion that jumps when it is interrupted halfway, closed parts that can still be clicked or
+tabbed into, a reduced-motion rule that loses on specificity, the wrong transform origin. Before
+you suggest a fix, check that it works as written.
+
+It is subordinate too. `docs/SKILLS.md` lists where it conflicts with this repo, and those are
+settled: do not report them, and do not use its output format. Cite the nearest gate on each row
+it leads you to, and add `(improve-animations)`.
+
+Apply the pinned `baseline-ui` skill as a third pass over spacing, hierarchy, and
 typography. It is subordinate: where it conflicts with `MOTION.md`, `SCOPE.md`, or
 `DESIGN.md`, the repo wins and you report the conflict as its own row rather than
 flagging the repo-compliant code as an issue. `baseline-ui` never justifies a dependency

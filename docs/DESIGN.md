@@ -150,6 +150,31 @@ to be itself, it gets it.
 - **The effect still wins.** Nothing else in the preview moves by itself, and the effect is the
   largest change on the stage when it plays.
 
+### Working from a reference
+
+A reference is an idea to build from, not a thing to copy. Before drawing, write down three things
+and say them to whoever sent it:
+
+- **Taken.** One or two things, named exactly: "one big number and almost no other words", not
+  "the clean look".
+- **Not taken.** What stays behind. Always its object, its drawing, its words and its brand.
+- **Ours.** The object we draw instead, and the section of a landing page it is for.
+
+Then:
+
+- **Find out which part they want.** The idea, the structure or the colours. Where they name one,
+  follow that part closely and make the rest ours. Their words come before this list.
+- **Mix two sources.** One reference alone gives a knock-off. Take the layout from one place and the
+  object or the colours from another that has nothing to do with it.
+- **Put the two side by side before showing it.** If someone could take ours for the reference, or
+  for one of our other previews, it is not done.
+- **Ask of each part: was it chosen, or did it just happen?** Go through §1 and §3 to §5 of
+  `.agents/skills/no-slop-design/references/anti-slop.md` with that question. A hit is a question, not
+  a fault: a glow that is the idea stays. What it may not decide is in `docs/SKILLS.md`.
+
+The method is from [no-slop-design](https://github.com/agshinrajabov/no-slop-design), by Agshin
+Rajabov, MIT.
+
 ## Typography
 
 | Role | Face | Usage |
