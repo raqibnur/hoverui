@@ -23,6 +23,7 @@ body:
         - cipher-card
         - tilt-card
         - reveal-card
+        - weigh-card
         - electric-border-card
         - chase-border-card
         - stagger-text
@@ -31,6 +32,7 @@ body:
         - slide-marquee-link
         - relay-arrow-button
         - lens-card
+        - analyzer-card
         - fan-stack
         - peek-link
         - glide-highlight

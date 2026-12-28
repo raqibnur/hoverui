@@ -1,49 +1,164 @@
+"use client";
+
+import * as React from "react";
 import { AvatarPart } from "./avatar-part";
 
-/** Drawn here so nothing has to load and nobody is real. Swap each one for an `<img>`. */
-const crew: [string, string, string, string, string, React.ReactNode][] = [
-  ["Ines", "#ffc64d", "#a86a43", "#2b1d16", "#e2563b", <path key="h" d="M12 34c-4-18 6-26 20-26s24 8 20 26c-3-9-9-13-20-13s-17 4-20 13Z" />],
-  ["Tomas", "#7ccdbd", "#f3cba6", "#bd5428", "#fff6e6", <path key="h" d="M14 27c0-13 8-19 18-19s20 5 19 17c-8 1-14-2-18-6-4 5-11 8-19 8Z" />],
-  ["Amara", "#ff7f5c", "#6b412c", "#1b1310", "#ffd27a", <path key="h" d="M14 30a18 18 0 1 1 36 0c-2-8-7-12-18-12s-16 4-18 12Z" />],
-  ["Jun", "#6f9bea", "#eec39b", "#1f1d24", "#26345c", <path key="h" d="M13 40V25C13 13 21 8 32 8s19 5 19 17v15h-5V26H18v14Z" />],
-  ["Noor", "#e5d3f5", "#cc9468", "#5a3f9c", "#5a3f9c", <path key="h" d="M10 64V28C10 14 19 6 32 6s22 8 22 22v36H44V30c0-7-5-11-12-11s-12 4-12 11v34Z" />],
-  ["Pavel", "#a5d86e", "#f5d6bb", "#e4dfd8", "#2f5c46", <path key="h" d="M15 26c-1-12 7-17 17-17s18 5 17 17l-5-8H20Zm4 13h5c3-2 13-2 16 0h5c0 10-6 15-13 15s-13-5-13-15Z" />],
+type Person = {
+  name: string;
+  does: string;
+  wall: string;
+  /** Lit side and shaded side. */
+  skin: [string, string];
+  hair: string;
+  shirt: string;
+  /** Drawn behind the head, and over it. */
+  behind?: React.ReactNode;
+  over: React.ReactNode;
+};
+
+/** A studio's six people, drawn here so that nobody is real. */
+const people: Person[] = [
+  {
+    name: "Ines",
+    does: "Draws the letters",
+    wall: "#ffc23d",
+    skin: ["#c98a5e", "#a4653f"],
+    hair: "#2b1712",
+    shirt: "#d9401f",
+    behind: <circle cx="32" cy="8" r="7.5" />,
+    over: <path d="M15.5 32C13 17 21 9.5 32 9.5S51 17 48.5 32C47 23 41 18.5 32 18.5S17 23 15.5 32Z" />,
+  },
+  {
+    name: "Tomas",
+    does: "Builds the websites",
+    wall: "#3fb9a5",
+    skin: ["#ffdcc0", "#eab18b"],
+    hair: "#c4501f",
+    shirt: "#fff3da",
+    over: (
+      <>
+        <path d="M16 30c-3-14 5-21 16-21 12 0 19 6 16.5 20-1-4-3-7-5-8.5-6 2-13 1-18-2.5-2 4-6 7-9.5 12Z" />
+        <g fill="#fff" fillOpacity="0.3" stroke="#22303f" strokeWidth="1.8">
+          <circle cx="25.5" cy="32.5" r="5" />
+          <circle cx="38.5" cy="32.5" r="5" />
+        </g>
+        <path d="M30.5 32c1-.8 2-.8 3 0" fill="none" stroke="#22303f" strokeWidth="1.8" />
+      </>
+    ),
+  },
+  {
+    name: "Amara",
+    does: "Runs every project",
+    wall: "#ff6f4d",
+    skin: ["#8a5638", "#613721"],
+    hair: "#1a0f0d",
+    shirt: "#ffd15c",
+    behind: (
+      <>
+        <circle cx="32" cy="23" r="20" />
+        <circle cx="15" cy="30" r="9" />
+        <circle cx="49" cy="30" r="9" />
+      </>
+    ),
+    over: <path d="M17 29c1-9 7-13 15-13s14 4 15 13c-4-5-9-7-15-7s-11 2-15 7Z" />,
+  },
+  {
+    name: "Jun",
+    does: "Makes things move",
+    wall: "#4b83ee",
+    skin: ["#ffd9b0", "#e5ab7c"],
+    hair: "#17151d",
+    shirt: "#17295c",
+    behind: <path d="M13.5 46V28C13.5 15 21 8 32 8s18.5 7 18.5 20v18Z" />,
+    over: <path d="M15.5 34V25C15.5 14 22 9 32 9s16.5 5 16.5 16v9c-1.5-2-2-4-2-6.5-9 1.5-20 1.5-29 0 0 2.5-.5 4.5-2 6.5Z" />,
+  },
+  {
+    name: "Noor",
+    does: "Writes the words",
+    wall: "#dcc4f7",
+    skin: ["#dba57a", "#bb7f55"],
+    hair: "#5b34a8",
+    shirt: "#4a2791",
+    behind: <path d="M10 64V29C10 14 19 6 32 6s22 8 22 23v35Z" />,
+    over: <path fillRule="evenodd" d="M32 6c13 0 21 9 21 24S45 57 32 57 11 45 11 30 19 6 32 6Zm0 10c-9 0-14 6-14 16s5 18.5 14 18.5S46 42 46 32s-5-16-14-16Z" />,
+  },
+  {
+    name: "Pavel",
+    does: "Takes the photos",
+    wall: "#8fce4c",
+    skin: ["#ffe0c8", "#eab896"],
+    hair: "#f4efe6",
+    shirt: "#1f5a43",
+    over: (
+      <>
+        <path d="M16 31c-3-13 4-21 16-21s19 8 16 21c-1.5-6-4-10-7-12H23c-3 2-5.5 6-7 12Z" />
+        <path d="M16.5 35c1.5 3 4 4 7 3.5 5-3 12-3 17 0 3 .5 5.5-.5 7-3.5 0 13-6 20-15.5 20S16.5 48 16.5 35Zm10 7.5c2 3 9 3 11 0-3-1.5-8-1.5-11 0Z" fillRule="evenodd" />
+      </>
+    ),
+  },
 ];
 
-export default function Preview() {
+/** Put an `<img>` in place of this. */
+function Face({ name, wall, skin, hair, shirt, behind, over }: Person) {
+  const id = `avatar-part-${name}`;
   return (
-    <div className="@container w-full max-w-[380px]">
-      <div className="flex min-h-[208px] w-full flex-col items-center justify-center gap-6 rounded-[28px] bg-white px-4 py-8 font-sans text-[#221f2e]">
-        <AvatarPart aria-labelledby="in-the-studio" className="flex justify-center">
-          {crew.map(([name, ground, skin, hair, shirt, style], i) => (
-            <li key={name} className={i > 0 ? "-ml-4 @[350px]:-ml-[18px]" : undefined}>
-              <a
-                href="#avatar-part"
-                aria-label={name}
-                className="block size-11 overflow-hidden rounded-full ring-[3px] ring-white [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-[#5a3f9c] @[280px]:size-[52px] @[350px]:size-16"
-              >
-                <svg viewBox="0 0 64 64" className="block size-full" aria-hidden>
-                  <rect width="64" height="64" fill={ground} />
-                  <path d="M8 64c2-13 11-17 24-17s22 4 24 17Z" fill={shirt} />
-                  <path d="M26 40h12v9a6 6 0 0 1-12 0Z" fill={skin} />
-                  <path d="M26 43c4 4 8 4 12 0v3c-4 3-8 3-12 0Z" fill="#000" opacity="0.12" />
-                  <ellipse cx="32" cy="30" rx="13" ry="15" fill={skin} />
-                  <g fill={hair}>{style}</g>
-                  <g fill="#e2563b" opacity="0.28">
-                    <circle cx="24" cy="35" r="2.6" />
-                    <circle cx="40" cy="35" r="2.6" />
-                  </g>
-                  <g fill="#1d1714">
-                    <circle cx="27" cy="30.5" r="1.7" />
-                    <circle cx="37" cy="30.5" r="1.7" />
-                  </g>
-                  <path d="M28 37c2 2.5 6 2.5 8 0" fill="none" stroke={name === "Amara" ? "#fff" : "#1d1714"} strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </AvatarPart>
-        <p id="in-the-studio" className="text-[28px] font-semibold tracking-[-0.04em]">In the studio</p>
+    <svg viewBox="0 0 64 64" aria-hidden className="block size-full">
+      <defs>
+        <radialGradient id={id} cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0.2" stopColor={skin[0]} />
+          <stop offset="1" stopColor={skin[1]} />
+        </radialGradient>
+      </defs>
+      <rect width="64" height="64" fill={wall} />
+      <g fill={hair}>{behind}</g>
+      <path d="M5 66c1-12 11-16.5 27-16.5S58 54 59 66Z" fill={shirt} />
+      <path d="M25.5 42h13v8.5a6.5 6 0 0 1-13 0Z" fill={skin[1]} />
+      <circle cx="16.5" cy="33.5" r="3.2" fill={skin[1]} />
+      <circle cx="47.5" cy="33.5" r="3.2" fill={skin[1]} />
+      <path d="M16.5 28c0-10 6-15 15.5-15s15.5 5 15.5 15c0 12-6 21-15.5 21S16.5 40 16.5 28Z" fill={`url(#${id})`} />
+      <g fill={hair}>{over}</g>
+      <g fill="#1c1310">
+        <circle cx="25.8" cy="32.5" r="1.9" />
+        <circle cx="38.2" cy="32.5" r="1.9" />
+      </g>
+      {name !== "Pavel" && (
+        <path d="M27 40.5c2.5 3.4 7.5 3.4 10 0Z" fill="#fff" stroke="#fff" strokeWidth="1" strokeLinejoin="round" />
+      )}
+    </svg>
+  );
+}
+
+const words = "[grid-area:1/1] flex flex-col items-center";
+const shown = "opacity-100 [transition:opacity_180ms_ease_60ms]";
+const hidden = "opacity-0 [transition:opacity_90ms_ease]";
+
+/** The people you would work with, on a studio's page. Point at one to find out who it is. */
+export default function Preview() {
+  const [who, setWho] = React.useState<number | null>(null);
+  return (
+    <div className="@container flex w-full max-w-[440px] flex-col items-center gap-[clamp(22px,7cqw,30px)] font-sans">
+      <AvatarPart aria-label="The studio" onChoose={setWho} className="flex justify-center">
+        {people.map((person, i) => (
+          <li key={person.name} className={i > 0 ? "-ml-4 @[290px]:-ml-[17px] @[400px]:-ml-6" : undefined}>
+            <a
+              href="#avatar-part"
+              draggable={false}
+              aria-label={`${person.name}. ${person.does}`}
+              className="block size-11 overflow-hidden rounded-full ring-[3px] ring-white [-webkit-touch-callout:none] [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-current @[260px]:size-[50px] @[290px]:size-[54px] @[400px]:size-[84px]"
+            >
+              <Face {...person} />
+            </a>
+          </li>
+        ))}
+      </AvatarPart>
+      {/* One on top of the other, so nothing below moves. The links already say it aloud. */}
+      <div aria-hidden className="grid text-center leading-[1.15] tracking-[-0.045em]">
+        {[{ name: "Who does what?", does: "Six people, one small studio" }, ...people].map(({ name, does }, i) => (
+          <p key={name} className={`${words} ${(who === null ? 0 : who + 1) === i ? shown : hidden}`}>
+            <span className="text-[clamp(30px,10cqw,40px)] font-semibold">{name}</span>
+            <span className="mt-1 text-[clamp(15px,4.6cqw,18px)] font-medium tracking-[-0.02em] opacity-75">{does}</span>
+          </p>
+        ))}
       </div>
     </div>
   );

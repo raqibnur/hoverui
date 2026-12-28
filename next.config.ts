@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
       destination: "/effects/electric-border-card",
       permanent: true,
     },
+    {
+      source: "/effects/reveal-card",
+      destination: "/effects/weigh-card",
+      permanent: true,
+    },
+    {
+      source: "/effects/lens-card",
+      destination: "/effects/analyzer-card",
+      permanent: true,
+    },
   ],
 };
 

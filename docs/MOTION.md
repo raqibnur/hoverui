@@ -48,12 +48,14 @@ at any duration.
 
 **G3 — Duration sits inside its band.** See the reference table above.
 
-Four effects take longer than these bands from end to end, by name, because each is a passage
+Six effects take longer than these bands from end to end, by name, because each is a passage
 and not a change of state. `border-trace-button` takes its lap in 920ms on
 `cubic-bezier(0.4, 0.1, 0.4, 1)`, close to an even speed. `slide-marquee-link` rolls each letter
 in 420ms on `cubic-bezier(0.32, 0.72, 0, 1)`, the same both ways, 26ms after the one before.
 `blur-swap-link` keeps to the bands for each letter, 24ms apart. `drop-stat` lets its digits fall,
-bounce and settle in about 2.2s, under gravity worked out in script. All four answer at once.
+bounce and settle in about 2.2s, under gravity worked out in script. `weigh-card` drops things on
+a scale and lets the pan and its display settle, in about 1.1s. `compass-card` lets
+its needles wobble back for about 600ms, on springs worked out in script. All six answer at once.
 
 **G4 — Response is fast, settle is slow.** Asymmetry is deliberate. The user's action gets
 an instant answer; the return to rest is where the effect earns its personality. Symmetric
@@ -135,6 +137,8 @@ shape to transform. `cipher-card` does the same for its characters and dust. Bot
 live, and let go of the canvas at rest. `water-button` draws itself with WebGL,
 because its outline is what moves. It keeps one still picture at rest, and every one on a page
 shares one context. Its label is text, moved by a transform.
+`compass-card` rewrites one SVG path for all its needles, because their length changes with their
+slant, and stops when they have settled.
 `iron-card` draws its creases once, and then only while the iron moves, to wear them away. Going
 over the whole headline by itself is a passage of up to two seconds, and G3's bands do not apply.
 

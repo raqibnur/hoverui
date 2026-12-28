@@ -177,18 +177,15 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "reveal-card",
-    title: "Reveal Card",
+    slug: "weigh-card",
+    title: "Weigh Card",
     group: "card",
     touch: "scroll",
     description:
-      "The media recedes and desaturates while the caption rises into the space it vacates.",
+      "Things drop onto a kitchen scale, the display runs up to their weight, and the button turns into the price.",
     motion: {
-      // Enter is 220ms with the out-curve and leave is 420ms with the spring, both carried
-      // on --hui-duration/--hui-ease. The published pair is the leave, which is the one
-      // that resolves on screen; the curve named here is the one the release actually runs.
       release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      curve: "spring",
     },
   },
   {
@@ -204,21 +201,16 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "lens-card",
-    title: "Lens Card",
+    slug: "analyzer-card",
+    title: "Analyzer Card",
     group: "card",
     touch: "slide",
     description:
-      "A soft lens shows a second image through the first, follows the cursor, and drifts home on leave.",
-    controls: [
-      { prop: "radius", label: "Lens size", min: 50, max: 150, step: 2, value: 92, unit: "px" },
-    ],
+      "A target closes on the cursor, follows it, and names what it is over, with live figures for how sure it is.",
     motion: {
-      // Tracking sits at the top of its band because the lag is what makes it read as glass.
-      // The release is the lens closing and going home on the spring.
-      track: "140ms",
-      release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      track: "110ms",
+      release: "360ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
@@ -639,7 +631,7 @@ export const effects: Effect[] = [
     group: "card",
     touch: "slide",
     description:
-      "A field of needles turns to the cursor, the near ones first, and wobbles back to its bearing.",
+      "Fine needles gather around the cursor, long close by and dots far away, then wobble back.",
     motion: {
       release: "600ms",
       curve: "damped swing",

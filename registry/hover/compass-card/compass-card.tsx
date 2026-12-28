@@ -2,20 +2,27 @@
 
 import * as React from "react";
 
+type Point = { x: number; y: number };
+
 type CompassCardProps = React.ComponentPropsWithoutRef<"a"> & {
   /**
    * The element to render. Pass `a` when the card is the link. As a `div`, put something
    * focusable in the children for keyboard users: the needles turn to face it.
    */
   as?: "div" | "a";
-  /** Needles across and down. The field covers the card, so match its shape: 14 by 8 is 7:4. */
+  /** Needles across and down. The field covers the card, so match its shape: 18 by 10 is 9:5. */
   columns?: number;
   rows?: number;
-  /** Where the needles point at rest, in degrees clockwise from straight up. */
-  bearing?: number;
-  /** Colour of the pointing half while the needles follow something. Any CSS colour. */
+  /** Where in the field they meet at rest: 0 to 1 across, and 0 to 1 down. */
+  rest?: Point;
+  /**
+   * The lowest they may meet, from 0 to 1 down the field. Set it to where your text starts, and
+   * they still gather above the words while the cursor is on them.
+   */
+  lowest?: number;
+  /** Colour of the needles while they follow something. Any CSS colour. */
   activeColor?: string;
-  /** Classes for the needles: a text colour. */
+  /** Classes for the needles: a text colour, and a mask to fade them out behind your text. */
   needleClassName?: string;
 };
 
@@ -29,38 +36,70 @@ const PRESS_WAIT_MS = 70;
 /** The least time they follow a tap, so that it is seen. */
 const PRESS_HOLD_MS = 420;
 
-/** The field's own units: needles 24 apart. */
+/** The field's own units: needles 24 apart, and how far the longest reach from their middles. */
 const CELL = 24;
-const NORTH = "M0-8.5 2 0H-2Z";
-const SOUTH = "M0 8.5 2 0H-2Z";
+const REACH = 8.6;
+/** The shortest is a dot. */
+const DOT = 0.5;
 
-type Point = { x: number; y: number };
+const held = (value: number, least: number, most: number) => Math.max(least, Math.min(most, value));
+
+/**
+ * How far a needle reaches across and down from its middle, when it is `x` and `y` cells from
+ * the point they all meet at. Close by, it is long and slants at the point. It shortens with
+ * distance, across and down each at their own rate, so the long ones make a cross.
+ */
+const reach = (x: number, y: number): Point => ({
+  // Inside half a cell it goes through upright, or level, so it never jumps from one slant to the other.
+  x: REACH * held(x * 2, -1, 1) * held(1 - Math.abs(x) / 6, -0.1, 1) * held(1 - Math.abs(y) / 8, 0.1, 1),
+  y: REACH * held(y * 2, -1, 1) * held(1 - Math.abs(y) / 5.5, -0.1, 1) * held(1 - Math.abs(x) / 8, 0.1, 1),
+});
+
+const across = (i: number, columns: number) => (i % columns) + 0.5;
+const down = (i: number, columns: number) => Math.floor(i / columns) + 0.5;
+
+/** Every needle in one path. */
+const draw = (needles: Point[], columns: number) =>
+  needles
+    .map(({ x, y }, i) => {
+      const long = Math.hypot(x, y);
+      const [dx, dy] = long < DOT ? [DOT, 0] : [x, y];
+      const [cx, cy] = [across(i, columns) * CELL, down(i, columns) * CELL];
+      return `M${(cx - dx).toFixed(1)} ${(cy - dy).toFixed(1)}L${(cx + dx).toFixed(1)} ${(cy + dy).toFixed(1)}`;
+    })
+    .join("");
+
+const meeting = (x: number, y: number, columns: number, rows: number) =>
+  Array.from({ length: columns * rows }, (_, i) =>
+    reach(across(i, columns) - x * columns, down(i, columns) - y * rows),
+  );
 
 /**
  * Technique (G5, G12, G14).
  *
- * Each needle is a weight on a pin, not a line with an angle. The pull on it is a spring, and
- * it is stronger close to the cursor, as a magnet's is: near needles snap round while far ones
- * come late and swing past. Let go, they are only held by the resting bearing, which is weak,
- * so the whole field wobbles before it is still. That runs on past G3's release band, to about
- * 600ms, on purpose: the wobble is the effect. A transition would give them all one motion.
+ * Each needle is a weight, not a line with an angle. What pulls on it is a spring, and it is
+ * stronger close to the cursor, as a magnet's is: near needles snap round while far ones come
+ * late and swing past. Let go, they are only held by where they rest, which is weak, so the
+ * whole field wobbles before it is still. That runs on past G3's release band, to about 600ms,
+ * on purpose: the wobble is the effect. A transition would give them all one motion.
  *
- * They always turn the short way, because what is kept is the angle still to go. The loop
- * writes one rotation a needle, and stops when the last one has settled.
+ * The spring moves how far a needle reaches across and down, so its slant and its length are
+ * one motion. The loop writes one path for all of them, and stops when the last has settled.
  *
  * The field is one SVG that covers the card the way `object-fit: cover` would.
  *
- * G8: at rest the needles agree on one bearing. On touch they follow a finger. `touch-action`
+ * G8: at rest the needles meet at a point of the card. On touch they follow a finger. `touch-action`
  * leaves vertical swipes to the page and gives sideways ones to the card; inside something that
  * scrolls sideways, pass `touchAction: "auto"` in `style`, and it answers a press alone.
  * G9: they turn to the thing that has keyboard focus. G10: under reduced motion no needle
- * turns, and the pointing halves only take their colour.
+ * turns, and they only take their colour.
  */
 export function CompassCard({
   as = "div",
-  columns = 14,
-  rows = 8,
-  bearing = 30,
+  columns = 18,
+  rows = 10,
+  rest: { x: restX, y: restY } = { x: 0.5, y: 0.5 },
+  lowest = 1,
   activeColor = "var(--foreground)",
   needleClassName = "text-neutral-500",
   className,
@@ -70,8 +109,8 @@ export function CompassCard({
   // Narrowed so the spread type-checks. Both tags accept the anchor's attributes here.
   const Tag = as as "a";
   const root = React.useRef<HTMLAnchorElement>(null);
-  /** What React renders, once. After that the effect below is all that turns a needle. */
-  const [first] = React.useState(bearing);
+  /** What React renders, once. After that the effect below is all that moves a needle. */
+  const [first] = React.useState(() => draw(meeting(restX, restY, columns, rows), columns));
   const field = React.useRef<SVGSVGElement>(null);
   const hover = React.useRef<Point | null>(null);
   const focus = React.useRef<Element | null>(null);
@@ -83,19 +122,18 @@ export function CompassCard({
   const step = React.useRef<number | undefined>(undefined);
   const wake = React.useRef(() => {});
   /** Kept here so that new props carry on from where the needles are. */
-  const angles = React.useRef<number[]>([]);
+  const kept = React.useRef<Point[]>([]);
 
   React.useEffect(() => {
     const svg = field.current;
     if (!svg) return;
-    const needles = Array.from(svg.children) as SVGGElement[];
+    const path = svg.firstElementChild as SVGPathElement;
+    const home = meeting(restX, restY, columns, rows);
     const still = window.matchMedia(REDUCED).matches;
-    const angle = needles.map((_, i) => (still ? bearing : (angles.current[i] ?? bearing)));
-    angles.current = angle;
-    needles.forEach((needle, i) => {
-      needle.style.transform = `rotate(${angle[i].toFixed(1)}deg)`;
-    });
-    const speed = needles.map(() => 0);
+    const needles = home.map((at, i) => ({ ...((!still && kept.current[i]) || at) }));
+    kept.current = needles;
+    path.setAttribute("d", draw(needles, columns));
+    const speed = needles.map(() => ({ x: 0, y: 0 }));
     let frame = 0;
     let last = 0;
 
@@ -116,26 +154,27 @@ export function CompassCard({
       const to = target();
       let moving = false;
       needles.forEach((needle, i) => {
-        let want = bearing;
+        let want = home[i];
         let pull = 140;
         let drag = 13;
         if (to) {
-          const x = to.x - ((i % columns) + 0.5) * CELL;
-          const y = to.y - (Math.floor(i / columns) + 0.5) * CELL;
-          want = (Math.atan2(x, -y) * 180) / Math.PI;
-          pull = 60 + 340 / (1 + Math.hypot(x, y) / (CELL * 2));
+          const x = across(i, columns) - to.x / CELL;
+          const y = down(i, columns) - Math.min(to.y / CELL, lowest * rows);
+          want = reach(x, y);
+          pull = 60 + 340 / (1 + Math.hypot(x, y) / 2);
           drag = 1.3 * Math.sqrt(pull);
         }
-        // Between -180 and 180, so it is always the short way round.
-        const go = ((((want - angle[i]) % 360) + 540) % 360) - 180;
-        speed[i] += (go * pull - speed[i] * drag) * dt;
-        angle[i] += speed[i] * dt;
-        if (Math.abs(go) < 0.1 && Math.abs(speed[i]) < 1) {
-          angle[i] = want;
-          speed[i] = 0;
-        } else moving = true;
-        needle.style.transform = `rotate(${angle[i].toFixed(1)}deg)`;
+        for (const way of ["x", "y"] as const) {
+          const go = want[way] - needle[way];
+          speed[i][way] += (go * pull - speed[i][way] * drag) * dt;
+          needle[way] += speed[i][way] * dt;
+          if (Math.abs(go) < 0.02 && Math.abs(speed[i][way]) < 0.2) {
+            needle[way] = want[way];
+            speed[i][way] = 0;
+          } else moving = true;
+        }
       });
+      path.setAttribute("d", draw(needles, columns));
       frame = moving ? requestAnimationFrame(tick) : 0;
       if (!moving) last = 0;
     };
@@ -150,7 +189,7 @@ export function CompassCard({
       wake.current = () => {};
       cancelAnimationFrame(frame);
     };
-  }, [columns, rows, bearing]);
+  }, [columns, rows, restX, restY, lowest]);
 
   React.useEffect(() => () => window.clearTimeout(step.current), []);
 
@@ -238,7 +277,8 @@ export function CompassCard({
       }}
       className={[
         "group/compass relative isolate block overflow-hidden",
-        "[-webkit-tap-highlight-color:transparent]",
+        // A slow finger is a slide here, and not a long press that lifts the link.
+        "[-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
         "focus-visible:outline-none focus-visible:ring-2",
         // G11: only when the card is itself the pressable thing.
         as === "a"
@@ -255,28 +295,17 @@ export function CompassCard({
         aria-hidden="true"
         viewBox={`0 0 ${columns * CELL} ${rows * CELL}`}
         preserveAspectRatio="xMidYMid slice"
-        fill="currentColor"
         className={`pointer-events-none absolute inset-0 -z-10 size-full ${needleClassName}`}
       >
-        {Array.from({ length: columns * rows }, (_, i) => (
-          <g
-            key={i}
-            className="[transform-box:view-box]"
-            style={{
-              transform: `rotate(${first}deg)`,
-              transformOrigin: `${((i % columns) + 0.5) * CELL}px ${(Math.floor(i / columns) + 0.5) * CELL}px`,
-            }}
-          >
-            <g transform={`translate(${((i % columns) + 0.5) * CELL} ${(Math.floor(i / columns) + 0.5) * CELL})`}>
-              <path d={SOUTH} opacity="0.3" />
-              <path
-                d={NORTH}
-                className="[transition:fill_400ms_ease] group-data-[hui-on]/compass:[fill:var(--hui-active)] group-data-[hui-on]/compass:[transition-duration:200ms]"
-                style={{ "--hui-active": activeColor } as React.CSSProperties}
-              />
-            </g>
-          </g>
-        ))}
+        <path
+          d={first}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          className="opacity-80 [transition:stroke_400ms_ease,opacity_400ms_ease] group-data-[hui-on]/compass:opacity-100 group-data-[hui-on]/compass:[stroke:var(--hui-active)] group-data-[hui-on]/compass:[transition-duration:200ms]"
+          style={{ "--hui-active": activeColor } as React.CSSProperties}
+        />
       </svg>
       {children}
     </Tag>

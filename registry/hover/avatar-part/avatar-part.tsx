@@ -7,6 +7,11 @@ type AvatarPartProps = React.ComponentPropsWithoutRef<"ul"> & {
   as?: "ul" | "ol" | "div";
   /** Space left either side of the face that shows whole, in px. */
   gap?: number;
+  /**
+   * Called with the place of the face that shows whole, counting from 0, and with `null` when
+   * the row closes. Use it to say who that is.
+   */
+  onChoose?: (index: number | null) => void;
 };
 
 /** Moving out of the way: G3's enter band. */
@@ -18,8 +23,8 @@ const RETURN_MS = 420;
  * as a press, and without this each one would set it off.
  */
 const PRESS_WAIT_MS = 70;
-/** A quick tap holds the arrangement this long. */
-const PRESS_HOLD_MS = 450;
+/** A quick tap holds the arrangement this long: enough to read a name and what they do. */
+const PRESS_HOLD_MS = 1600;
 const OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const SPRING = "cubic-bezier(0.34, 1.4, 0.64, 1)";
 
@@ -54,6 +59,7 @@ const PASSED_ON = 0.6;
 export function AvatarPart({
   as = "ul",
   gap = 4,
+  onChoose,
   className,
   children,
   ...props
@@ -69,6 +75,8 @@ export function AvatarPart({
   /** The next step of a touch: the wait before it answers, or the hold before it lets go. */
   const step = React.useRef<number | undefined>(undefined);
   const cleanup = React.useRef<number | undefined>(undefined);
+  /** What `onChoose` was last told, so it hears of changes and nothing else. */
+  const told = React.useRef<number | null>(null);
 
   React.useEffect(
     () => () => {
@@ -170,6 +178,10 @@ export function AvatarPart({
     const holder = touched ?? hovered.current ?? focused.current;
     if (holder) choose(holder);
     else release();
+    const index = holder ? items().indexOf(holder) : null;
+    if (index === told.current) return;
+    told.current = index;
+    onChoose?.(index);
   };
 
   const answerFinger = () => {

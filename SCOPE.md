@@ -70,12 +70,13 @@ one becomes the other is the effect, and the visitor holds it.
 *Technique:* the card is cut with `clip-path`; the code, the edge and the dust are on one canvas.
 *Took the place of `tilt-card` on 2026-12-25, see Retired.*
 
-### 7. `reveal-card`
-The image recedes — scales down slightly and desaturates — while the caption rises into
-the space it vacated. One thing leaves so another can arrive; the exchange *is* the
-effect.
-**Not this:** a caption fading in on top of the image. Nothing moved out of the way, so
-nothing feels caused.
+### 7. `weigh-card`
+Things wait above a kitchen scale. On hover they drop onto the pan one by one, the pan dips, the
+display runs up past their weight and settles on it, and the button turns into the price.
+**Not this:** a number that counts up by a timer. The display reads how far down the pan is, so
+the weight is caused by what landed.
+*Technique:* one spring for the pan, and a fall for each thing, worked out in one loop.
+*Took the place of `reveal-card` on 2026-12-27, see Retired.*
 
 ### 8. `electric-border-card`
 A live wire round the card. Current strikes the edge where the cursor crosses it, runs both
@@ -145,13 +146,14 @@ direction of travel in proportion to speed, and swings upright when the hand sto
 the pointer.
 *Technique:* one element carries the lagging position, a nested one the lean.
 
-### 15. `lens-card`
-Two images of the same thing in perfect register, and a soft-edged lens that shows the
-second through the first. The lens is a resident of the card: it waits small at its own spot,
-opens as it comes to the cursor, and drifts home on release.
-**Not this:** a hard circle glued to the cursor, or a second image that moves with the lens
-rather than staying registered with the first.
-*Technique:* a masked window translated one way and its contents translated back.
+### 15. `analyzer-card`
+A target closes on the cursor, follows it, and names what it is over. The readout beside it gives
+how sure it is, where the cursor is, and a figure for each part of the picture, and small square
+marks are left behind.
+**Not this:** figures that flicker at random, or a target that moves by itself. Every number is
+worked out from where the cursor is.
+*Technique:* the parts carry `data-read`, are measured as the cursor comes in, and fade with distance.
+*Took the place of `lens-card` on 2026-12-27, see Retired.*
 
 ### 16. `relay-arrow-button`
 A handoff. The arrow leaves through the corner it points at, and a beat later its twin comes
@@ -336,9 +338,10 @@ the side the cursor crossed until they run together into solid colour. No dot ev
 
 ### 42. `compass-card`
 Every needle has weight. The near ones snap to the cursor, the far ones come late and swing past
-it, and when it goes the whole field wobbles back to one bearing.
+it, long close by and only dots far away, and when it goes the whole field wobbles back.
 **Not this:** dots that light up nearby.
-*Technique:* one damped spring a needle, pulled harder the closer the cursor is.
+*Technique:* a damped spring a needle on its reach across and down, pulled harder the closer the
+cursor is, and one path for all of them.
 
 ### 43. `depth-image`
 You take a step to the side in front of a real scene. What you are looking at stays put, the
@@ -430,6 +433,8 @@ Out of the gallery, and still installable, because an install URL is a public AP
 |---|---|---|
 | `tilt-card` | A tilting card is everywhere, and this one had little to say on a page | `cipher-card` |
 | `chase-border-card` | The turn was too quiet to notice | `electric-border-card` |
+| `reveal-card` | A caption that slides in over a picture gave little reason to hover | `weigh-card` |
+| `lens-card` | It showed a second picture, and said nothing about the first | `analyzer-card` |
 
 ## Explicitly not in scope
 
@@ -457,7 +462,7 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
    Generated from the registry, never written by hand.
 
 **Sliders on an effect's page**, approved 2026-12-24. They are optional: an effect gets them when
-it is eligible and needs them. First used on `lens-card` and `louvre-image`. A slider sets a number the component already takes as a prop, inside the range
+it is eligible and needs them. First used on `louvre-image`, and on `lens-card` before it was retired. A slider sets a number the component already takes as a prop, inside the range
 its Intent allows, and the page gives back the props to copy. No prop is added to an effect to
 give it a slider, and duration and curve are not offered: those are what the motion gate tunes.
 

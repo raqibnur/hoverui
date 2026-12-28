@@ -108,7 +108,7 @@ const letters: {
     ),
   },
   {
-    slug: "lens-card",
+    slug: "analyzer-card",
     label: "O",
     render: (link, small) => (
       <LensCard

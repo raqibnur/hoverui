@@ -220,5 +220,8 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] Review all 51 with `ui-ux-pro-max`: 18 ready, 21 small fixes, 12 to redesign
 - [x] The 21 small fixes: pointer on buttons, words clear of dots, text at 12px, links at 44px, stronger strings
 - [x] Text: `echo-text` (speaker), `sag-text` (hammock), `bracket-link` (portfolio). `stagger-text`, `blur-swap-link` and `slide-marquee-link` stay as they were
-- [ ] Pictures: `scrub-image`, `louvre-image`, `crop-image`, `depth-image`, `sundial-card`
-- [ ] `avatar-part`: say who the person is
+- [x] `scrub-image`, `louvre-image`, `crop-image` and `depth-image` stay as they are
+- [x] Replace `reveal-card` with `weigh-card` (a kitchen scale, and the price on its button)
+- [x] Replace `lens-card` with `analyzer-card` (a target that names what is in the drink)
+- [x] `sundial-card` (a week of sales, the numbers in the shadows) and `avatar-part` (says who each person is)
+- [x] `compass-card` (fine needles that meet at the cursor) and `fan-stack` (photographs in a paper sleeve)

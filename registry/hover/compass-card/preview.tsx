@@ -1,27 +1,37 @@
 import { CompassCard } from "./compass-card";
 
-/** The needles make the point of the heading: move, and all of them face you. */
+/** Dusk over the card: rose and pale at the top, blue across the middle, black under the words. */
+const dusk =
+  "bg-[radial-gradient(60%_42%_at_66%_-6%,rgb(196_176_172/0.75),transparent),radial-gradient(50%_46%_at_14%_-4%,rgb(150_92_106/0.8),transparent),radial-gradient(46%_44%_at_4%_40%,rgb(52_92_138/0.6),transparent),radial-gradient(44%_50%_at_100%_36%,rgb(92_122_160/0.55),transparent),linear-gradient(#6f6673,#46556a_24%,#26313f_42%,#131622_62%,#0b0c12_82%)]";
+
+/** A feature card. The needles make the point of the heading: move, and all of them face you. */
 export default function Preview() {
   return (
-    <CompassCard
-      as="a"
-      href="#compass-card"
-      columns={14}
-      rows={9}
-      bearing={-40}
-      activeColor="#f0421f"
-      needleClassName="text-[#6d5bd0]"
-      className="h-[300px] w-full max-w-[440px] select-none rounded-[24px] bg-[#ddd6ff] font-sans text-[#1d1440] focus-visible:ring-[#5b46c9] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-    >
-      <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,#ddd6ff_78%,transparent)] px-5 pb-5 pt-12 sm:px-7 sm:pb-6">
-        <span className="block text-[25px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[30px]">
-          Get everyone facing the same way
+    <div className="@container w-full max-w-[440px]">
+      <CompassCard
+        as="a"
+        href="#compass-card"
+        draggable={false}
+        columns={20}
+        rows={14}
+        rest={{ x: 0.5, y: 4 / 14 }}
+        lowest={7 / 14}
+        activeColor="#fff"
+        // The field covers the card, and is gone before the words.
+        needleClassName="text-white motion-reduce:text-white/60 [mask-image:linear-gradient(#000_50%,transparent_60%)]"
+        className={`h-[304px] w-full select-none rounded-[24px] ${dusk} font-sans text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] focus-visible:ring-[3px] focus-visible:ring-[#7f9cc4] focus-visible:ring-offset-2 focus-visible:ring-offset-white`}
+      >
+        <span className="absolute inset-x-0 bottom-0 px-3 pb-6 text-center">
+          <span className="block text-[clamp(20px,9cqw,31px)] leading-[1.06] font-semibold tracking-[-0.035em]">
+            Get everyone facing
+            <br />
+            the same way
+          </span>
+          <span className="mt-2 block text-[clamp(13px,5cqw,15px)] leading-snug text-white/70">
+            Shared goals for growing teams.
+          </span>
         </span>
-        <span className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 text-[16px] leading-snug">
-          <span>Shared goals for growing teams.</span>
-          <span className="font-semibold underline decoration-2 underline-offset-4">See how</span>
-        </span>
-      </span>
-    </CompassCard>
+      </CompassCard>
+    </div>
   );
 }
