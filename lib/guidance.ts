@@ -55,11 +55,11 @@ export const guidance: Record<string, Guidance> = {
     avoid: ["Text people must read before they act: at rest it is hidden in the ball", "More than a few short lines"],
   },
   "cipher-card": {
-    use: ["Security, payments or encryption", "A card, a ticket or a pass that holds something private", "Showing that a product is code underneath"],
+    use: ["An identity check at sign-up: a passport, a licence or a pass", "Security, payments and encryption", "Showing that a product is code underneath"],
     avoid: ["A card with links or buttons in it: the part that has turned to code cannot be pressed", "Content people need to read while they point at it"],
   },
   "electric-border-card": {
-    use: ["Chargers, batteries, energy and gaming", "The one plan or product you want noticed first", "Dark cards with a light, saturated colour"],
+    use: ["The one plan or product you want noticed first", "Energy, chargers, gaming and developer tools", "Dark cards with a light, saturated colour"],
     avoid: ["More than one or two on a page", "Calm subjects, such as health or finance"],
   },
   "analyzer-card": {

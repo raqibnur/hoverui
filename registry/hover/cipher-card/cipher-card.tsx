@@ -341,6 +341,8 @@ export function CipherCard({
 
   return (
     <Tag
+      // Otherwise a browser picks the link up when it is moved slowly, and the scan stops there.
+      draggable={false}
       {...props}
       ref={root}
       onPointerEnter={(event) => {
@@ -403,7 +405,7 @@ export function CipherCard({
         settle();
       }}
       className={[
-        "group/cipher block [-webkit-tap-highlight-color:transparent]",
+        "group/cipher block [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
         "focus-visible:outline-none focus-visible:ring-2",
         // G11: only when the card is itself the pressable thing.
         as === "a"
