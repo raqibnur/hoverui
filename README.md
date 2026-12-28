@@ -67,7 +67,7 @@ Swap the slug to install any of them.
 | [`exploded-card`](registry/hover/exploded-card) | A flat card tips back and comes apart into the thin layers it is made of. |
 | [`compass-card`](registry/hover/compass-card) | Fine needles gather around the cursor, long close by and dots far away. |
 | [`full-quote-card`](registry/hover/full-quote-card) | A short quote opens into everything they said, and each of its words goes back to where it came from. |
-| [`iron-card`](registry/hover/iron-card) | A headline printed on creased cloth. Your cursor is the iron, and presses it flat. |
+| [`crumpled-paper`](registry/hover/crumpled-paper) | A ball of paper that opens out under your cursor until you can read it. |
 | [`clothesline-cards`](registry/hover/clothesline-cards) | Cards hang on a line and your cursor is the wind. The one you point at turns round. |
 
 #### Images

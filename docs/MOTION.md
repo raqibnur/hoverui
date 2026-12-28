@@ -140,8 +140,10 @@ because its outline is what moves. It keeps one still picture at rest, and every
 shares one context. Its label is text, moved by a transform.
 `compass-card` rewrites one SVG path for all its needles, because their length changes with their
 slant, and stops when they have settled.
-`iron-card` draws its creases once, and then only while the iron moves, to wear them away. Going
-over the whole headline by itself is a passage of up to two seconds, and G3's bands do not apply.
+`crumpled-paper` draws its folded sheet with WebGL, because every facet has its own side to the
+light. It draws only while it opens or shuts, and every sheet on a page shares one context. Opening
+is a passage, and takes about a second and a half. G3's bands and G4's order do not apply: it opens
+slower than it shuts.
 
 **G13 — No permanent `will-change`.** It holds a compositor layer forever. Add it on
 pointer enter and remove it on settle, or leave it out. Leaving it out is usually right.

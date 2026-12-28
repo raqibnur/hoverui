@@ -207,7 +207,7 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 
 ## Section batch: five effects for real sections
 
-- [x] `split-address` (contact), `iron-card` (feature), `subscription-calendar` (budgeting), `drop-stat` (numbers), `water-button` (main action)
+- [x] `split-address` (contact), `crumpled-paper` (terms), `subscription-calendar` (budgeting), `drop-stat` (numbers), `water-button` (main action)
 - [x] Two motion reviews, clean installs, and touch in Safari on the simulator
 - [x] `clothesline-cards` (team), with two motion reviews, a clean install, and touch in Safari on the simulator
 - [x] New previews: `spotlight-card` (voice agent), `hinge-card` (smart home)

@@ -864,16 +864,16 @@
       ]
     },
     {
-      "name": "iron-card",
+      "name": "crumpled-paper",
       "type": "registry:component",
-      "title": "Iron Card",
-      "description": "A headline printed on creased cloth. Your cursor is the iron, and presses it flat. The headline has to be plain text, because each letter is creased by itself. Anything else you put on the card goes under it, and the iron keeps out of the way of links and buttons. Give the card a background colour and a height. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "title": "Crumpled Paper",
+      "description": "A ball of paper that opens out under the cursor until it can be read, and crumples up again. Put normal text on it: it is printed on the paper and stays there for screen readers. So are images at their own proportions, and SVGs coloured by attributes or currentColor. An image from another site needs crossOrigin=\"anonymous\". Other backgrounds, borders, underlines and rotated text are not printed. Give it a width and a height, a paper colour, and padding and type through sheetClassName. Pass as=\"a\" when the whole sheet is a link. As a div, put a link or a button on it, or pass tabIndex={0}, so a keyboard can open it. On touch it opens once, soon after it comes into view, and stays open. Under reduced motion it is open or shut with nothing in between. With no WebGL it is a flat sheet.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
-          "path": "registry/hover/iron-card/iron-card.tsx",
+          "path": "registry/hover/crumpled-paper/crumpled-paper.tsx",
           "type": "registry:component",
-          "target": "components/hover/iron-card.tsx"
+          "target": "components/hover/crumpled-paper.tsx"
         }
       ],
       "categories": [

@@ -50,7 +50,7 @@ export const keyGlyphs: Record<string, string> = {
   "breathe-panels": "M3 5h2v14H3zM8 5h8v14H8zM19 5h2v14h-2z",
   "full-quote-card": "M4 4h16v11H11l-4 5v-5H4zM8 8h8M8 11h5",
   "split-address": "M3 9h4v6H3zM10 9h4v6h-4zM17 9h4v6h-4zM10 18h4",
-  "iron-card": "M4 6h8c5 0 7 3 9 6-2 3-4 6-9 6H4zM8 12h6",
+  "crumpled-paper": "m9 3 7 1 4 6-1 7-6 4-7-2-3-7zM9 3l3 6 8 1M12 9l-6 10M12 9l7 8",
   "subscription-calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h.01M12 15h.01M16 15h.01",
   "drop-stat": "M4 21h16M12 3v8M9 8l3 3 3-3M8 18l5-3 3 3",
   "water-button": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11M9 14a3 3 0 0 0 3 3",

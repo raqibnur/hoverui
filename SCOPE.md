@@ -371,13 +371,14 @@ For the last section of a page, where the one thing left to do is write.
 **Not this:** a tooltip over the whole address, or a "copied!" button.
 *Technique:* the chosen piece stays put and the rest step aside, so the cursor never loses it.
 
-### 47. `iron-card`
-A claim that proves itself. The headline is printed on creased cloth, and the visitor irons it flat.
-For any feature that takes the trouble out of something. It took the place of `wave-scrub`, which
-never shipped.
-**Not this:** a wipe between two pictures (that is `cipher-card`), or creases that go by themselves.
-*Technique:* one picture of creases, worn away along the iron's path. Each letter is put straight
-as the iron reaches it.
+### 47. `crumpled-paper`
+A ball of paper you want to open. A few words show on the outside, and the sheet opens out under
+the cursor until all of it can be read, then crumples up again. For terms, a guarantee, a note from
+the founder: whatever people expect not to like. It took the place of `iron-card`, which never
+shipped.
+**Not this:** a picture of a ball that fades into a picture of a page.
+*Technique:* the words are printed on a mesh that is really folded, plane after plane, into a ball.
+The HTML stays underneath, to be read out and pressed.
 
 ### 48. `subscription-calendar`
 Where the money goes. A month with an amount on every day something is paid, and each amount turns

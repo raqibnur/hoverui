@@ -690,16 +690,15 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "iron-card",
-    title: "Iron Card",
+    slug: "crumpled-paper",
+    title: "Crumpled Paper",
     group: "card",
-    touch: "slide",
+    touch: "scroll",
     description:
-      "A headline printed on creased cloth. Your cursor is the iron, and presses it flat.",
+      "A ball of paper that opens out under your cursor until you can read it, and crumples up again.",
     motion: {
-      track: "200ms",
-      release: "420ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+      release: "950ms",
+      curve: "simulated paper",
     },
   },
   {

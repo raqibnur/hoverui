@@ -78,7 +78,7 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "breathe-panels": lazyPreview(() => import("@/registry/hover/breathe-panels/preview")),
   "full-quote-card": lazyPreview(() => import("@/registry/hover/full-quote-card/preview")),
   "split-address": lazyPreview(() => import("@/registry/hover/split-address/preview")),
-  "iron-card": lazyPreview(() => import("@/registry/hover/iron-card/preview")),
+  "crumpled-paper": lazyPreview(() => import("@/registry/hover/crumpled-paper/preview")),
   "subscription-calendar": lazyPreview(() => import("@/registry/hover/subscription-calendar/preview")),
   "drop-stat": lazyPreview(() => import("@/registry/hover/drop-stat/preview")),
   "water-button": lazyPreview(() => import("@/registry/hover/water-button/preview")),
