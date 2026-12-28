@@ -56,19 +56,19 @@ Swap the slug to install any of them.
 | Slug | What it does |
 |---|---|
 | [`spotlight-card`](registry/hover/spotlight-card) | A soft light under the surface trails the cursor, lifting the border as it passes. |
-| [`cipher-card`](registry/hover/cipher-card) | The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave. |
 | [`weigh-card`](registry/hover/weigh-card) | Things drop onto a kitchen scale, the display runs up to their weight, and the button turns into the price. |
+| [`sundial-card`](registry/hover/sundial-card) | The cursor is the sun: only the shadows move, each from its own foot. |
+| [`clothesline-cards`](registry/hover/clothesline-cards) | Cards hang on a line and your cursor is the wind. The one you point at turns round. |
+| [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
+| [`compass-card`](registry/hover/compass-card) | Fine needles gather around the cursor, long close by and dots far away. |
+| [`crumpled-paper`](registry/hover/crumpled-paper) | A ball of paper that opens out under your cursor until you can read it. |
+| [`cipher-card`](registry/hover/cipher-card) | The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave. |
 | [`electric-border-card`](registry/hover/electric-border-card) | Current strikes where the cursor crosses the edge, crackles while it stays, and drains out where it leaves. |
 | [`analyzer-card`](registry/hover/analyzer-card) | A target follows the cursor and names what it is over, with live figures for how sure it is. |
-| [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
 | [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
-| [`sundial-card`](registry/hover/sundial-card) | The cursor is the sun: only the shadows move, each from its own foot. |
 | [`hinge-card`](registry/hover/hinge-card) | The cover swings open a little from the side you came in by. |
 | [`exploded-card`](registry/hover/exploded-card) | A flat card tips back and comes apart into the thin layers it is made of. |
-| [`compass-card`](registry/hover/compass-card) | Fine needles gather around the cursor, long close by and dots far away. |
 | [`full-quote-card`](registry/hover/full-quote-card) | A short quote opens into everything they said, and each of its words goes back to where it came from. |
-| [`crumpled-paper`](registry/hover/crumpled-paper) | A ball of paper that opens out under your cursor until you can read it. |
-| [`clothesline-cards`](registry/hover/clothesline-cards) | Cards hang on a line and your cursor is the wind. The one you point at turns round. |
 
 #### Images
 

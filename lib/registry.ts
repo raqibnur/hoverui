@@ -164,19 +164,6 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "cipher-card",
-    title: "Cipher Card",
-    group: "card",
-    touch: "slide",
-    description:
-      "The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave.",
-    motion: {
-      track: "260ms",
-      release: "420ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
-    },
-  },
-  {
     slug: "weigh-card",
     title: "Weigh Card",
     group: "card",
@@ -189,28 +176,29 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "electric-border-card",
-    title: "Electric Border Card",
-    group: "card",
-    touch: "scroll",
-    description:
-      "Current strikes where the cursor crosses the edge, crackles around the card while it stays, and drains out where it leaves.",
-    motion: {
-      release: "420ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
-    },
-  },
-  {
-    slug: "analyzer-card",
-    title: "Analyzer Card",
+    slug: "sundial-card",
+    title: "Sundial Card",
     group: "card",
     touch: "slide",
     description:
-      "A target closes on the cursor, follows it, and names what it is over, with live figures for how sure it is.",
+      "The cursor is the sun. Nothing moves but the shadows, each falling away from its own foot.",
     motion: {
-      track: "110ms",
-      release: "360ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+      track: "120ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "clothesline-cards",
+    title: "Clothesline Cards",
+    group: "card",
+    touch: "slide",
+    description:
+      "Cards hang on a line and your cursor is the wind. The one you point at turns round.",
+    motion: {
+      track: "260ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
   {
@@ -225,6 +213,18 @@ export const effects: Effect[] = [
       stagger: "30ms",
       release: "420ms",
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "compass-card",
+    title: "Compass Card",
+    group: "card",
+    touch: "slide",
+    description:
+      "Fine needles gather around the cursor, long close by and dots far away, then wobble back.",
+    motion: {
+      release: "600ms",
+      curve: "damped swing",
     },
   },
   {
@@ -386,15 +386,15 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "tear-ticket",
-    title: "Tear Ticket",
+    slug: "crumpled-paper",
+    title: "Crumpled Paper",
     group: "card",
-    touch: "press",
+    touch: "scroll",
     description:
-      "The stub tears along its perforation from the end nearer the cursor, and hangs by the other.",
+      "A ball of paper that opens out under your cursor until you can read it, and crumples up again.",
     motion: {
-      release: "420ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+      release: "950ms",
+      curve: "simulated paper",
     },
   },
   {
@@ -422,16 +422,16 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "sundial-card",
-    title: "Sundial Card",
+    slug: "cipher-card",
+    title: "Cipher Card",
     group: "card",
     touch: "slide",
     description:
-      "The cursor is the sun. Nothing moves but the shadows, each falling away from its own foot.",
+      "The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave.",
     motion: {
-      track: "120ms",
+      track: "260ms",
       release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
@@ -522,12 +522,12 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "hinge-card",
-    title: "Hinge Card",
+    slug: "electric-border-card",
+    title: "Electric Border Card",
     group: "card",
-    touch: "press",
+    touch: "scroll",
     description:
-      "The cover swings open a little from the side you came in by, and shows a strip of the inside.",
+      "Current strikes where the cursor crosses the edge, crackles around the card while it stays, and drains out where it leaves.",
     motion: {
       release: "420ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -575,14 +575,15 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "exploded-card",
-    title: "Exploded Card",
+    slug: "analyzer-card",
+    title: "Analyzer Card",
     group: "card",
-    touch: "scroll",
+    touch: "slide",
     description:
-      "A flat card tips back and comes apart into the thin layers it is made of, each with its name.",
+      "A target closes on the cursor, follows it, and names what it is over, with live figures for how sure it is.",
     motion: {
-      release: "420ms",
+      track: "110ms",
+      release: "360ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
@@ -626,15 +627,15 @@ export const effects: Effect[] = [
     ],
   },
   {
-    slug: "compass-card",
-    title: "Compass Card",
+    slug: "tear-ticket",
+    title: "Tear Ticket",
     group: "card",
-    touch: "slide",
+    touch: "press",
     description:
-      "Fine needles gather around the cursor, long close by and dots far away, then wobble back.",
+      "The stub tears along its perforation from the end nearer the cursor, and hangs by the other.",
     motion: {
-      release: "600ms",
-      curve: "damped swing",
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
@@ -666,12 +667,12 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "full-quote-card",
-    title: "Full Quote Card",
+    slug: "hinge-card",
+    title: "Hinge Card",
     group: "card",
-    touch: "scroll",
+    touch: "press",
     description:
-      "A short quote opens into everything they said, and each of its words goes back to where it came from.",
+      "The cover swings open a little from the side you came in by, and shows a strip of the inside.",
     motion: {
       release: "420ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -690,15 +691,15 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "crumpled-paper",
-    title: "Crumpled Paper",
+    slug: "exploded-card",
+    title: "Exploded Card",
     group: "card",
     touch: "scroll",
     description:
-      "A ball of paper that opens out under your cursor until you can read it, and crumples up again.",
+      "A flat card tips back and comes apart into the thin layers it is made of, each with its name.",
     motion: {
-      release: "950ms",
-      curve: "simulated paper",
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
@@ -739,16 +740,15 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "clothesline-cards",
-    title: "Clothesline Cards",
+    slug: "full-quote-card",
+    title: "Full Quote Card",
     group: "card",
-    touch: "slide",
+    touch: "scroll",
     description:
-      "Cards hang on a line and your cursor is the wind. The one you point at turns round.",
+      "A short quote opens into everything they said, and each of its words goes back to where it came from.",
     motion: {
-      track: "260ms",
       release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
 ];
