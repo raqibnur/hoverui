@@ -226,3 +226,4 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] `sundial-card` (a week of sales, the numbers in the shadows) and `avatar-part` (says who each person is)
 - [x] `exploded-card` (a metal card that comes apart into its layers)
 - [x] `compass-card` (fine needles that meet at the cursor) and `fan-stack` (photographs in a paper sleeve)
+- [x] The effect page: a workbench with tabs and a side panel, when to use each effect, and a settings table

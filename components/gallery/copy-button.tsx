@@ -11,12 +11,15 @@ export function CopyButton({
   text,
   label,
   className = "",
+  solid = false,
   children,
 }: {
   text: string;
   /** What is being copied, for the accessible name: "Copy {label}". */
   label: string;
   className?: string;
+  /** The one main action of a page: filled, and the brand under the pointer. */
+  solid?: boolean;
   /** Optional visible text beside the glyph. */
   children?: React.ReactNode;
 }) {
@@ -42,10 +45,12 @@ export function CopyButton({
       onClick={copy}
       aria-label={copied ? `${label} copied` : `Copy ${label}`}
       className={[
-        "inline-flex shrink-0 items-center justify-center gap-1.5 text-[var(--mid)]",
+        "inline-flex shrink-0 items-center justify-center gap-1.5",
         "[transition:color_200ms_cubic-bezier(0.23,1,0.32,1),background-color_200ms_cubic-bezier(0.23,1,0.32,1),transform_140ms_cubic-bezier(0.23,1,0.32,1)]",
-        "hover:bg-[color-mix(in_oklch,var(--charge)_9%,transparent)] hover:text-[var(--charge)] active:[transform:scale(0.94)]",
-        "focus-visible:text-[var(--charge)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--charge)]",
+        solid
+          ? "bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--brand)] hover:text-[var(--on-brand)] active:[transform:scale(0.97)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]"
+          : "text-[var(--mid)] hover:bg-[color-mix(in_oklch,var(--charge)_9%,transparent)] hover:text-[var(--charge)] active:[transform:scale(0.94)] focus-visible:text-[var(--charge)]",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--charge)]",
         className,
       ].join(" ")}
     >

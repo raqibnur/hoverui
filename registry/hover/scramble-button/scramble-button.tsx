@@ -19,9 +19,8 @@ type ScrambleButtonProps = Omit<
    */
   scrambleChars?: string;
   /**
-   * Time for the wavefront to cross the whole label — the last character locks at this
-   * mark (SCOPE.md §4: "roughly 400ms"). Earlier characters lock proportionally sooner;
-   * the first locks at duration / length.
+   * Time for the wavefront to cross the whole label, in ms: the last character locks at this
+   * mark. Earlier characters lock proportionally sooner; the first locks at duration / length.
    */
   duration?: number;
 };

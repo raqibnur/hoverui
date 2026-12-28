@@ -3,8 +3,9 @@
 import * as React from "react";
 
 type WaterOwnProps = {
-  /** The water where it is deep, and where the light comes through it. Any CSS colours. */
+  /** The water where it is deep. Any CSS colour. */
   deepColor?: string;
+  /** The water where the light comes through it. Any CSS colour. */
   lightColor?: string;
   /** How far out the water will follow the cursor before it lets go, in px. */
   reach?: number;

@@ -5,8 +5,9 @@ import * as React from "react";
 type GaugeStatProps = React.ComponentPropsWithoutRef<"span"> & {
   /** Where the needle ends up. */
   value: number;
-  /** The two ends of the scale. */
+  /** Where the scale starts. */
   min?: number;
+  /** Where it ends. */
   max?: number;
   /**
    * The figure, in words. It sits in the open part of the dial and is all a screen reader

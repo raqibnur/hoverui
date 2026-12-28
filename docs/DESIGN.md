@@ -383,24 +383,34 @@ Added 2026-12-24. Every effect has a page at `/effects/<slug>`, prerendered from
 `lib/registry.ts` and the built registry item. It replaced a modal sheet with the same content,
 which had no address to share or to be found by. In order:
 
-- The name, the one-line description, and the install command for the visitor's package manager
-- **The stage**, with a reset, and a light/dark switch of its own so an effect can be judged on
-  either background. It follows the page until someone flips it
-- **Copy this example**, where the preview stands on its own: its source with the import pointed
-  at the installed file. It is read from the file the gallery renders (`lib/item.ts`), and left out
-  for a preview that uses this site's tokens or display face, which would arrive plain
-- Where they are needed, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
-  upgrade), slow motion at a quarter of the speed, and the changed props to copy. Dragging a
-  slider plays the effect, since the cursor is busy (`components/effect/demo-pointer.ts`). The
-  sliders are `controls` in `lib/registry.ts`, and the build fails if one does not start at the
-  component's default. Effects built on CSS `:hover` need another way to be played first
-- **Use it**: the import line, what to know first (the registry item's own description), and the
-  facts, including how it plays on touch
+- **The workbench** (`components/effect/workbench.tsx`), redesigned 2026-12-28: one large panel with
+  the effect on a stage and everything about it beside it. On a phone the name comes first, then the
+  stage, then the rest
+  - **Preview and Code tabs.** The stage has a reset, and a light/dark switch of its own so an effect
+    can be judged on either background. It follows the page until someone flips it. Behind Code are the
+    file as it installs, the example, and the keyframes when it has any
+  - **The panel**: the name, the one-line description, the facts, and the install command for the
+    visitor's package manager. Copying that command is the page's one filled button
+  - **Copy this example**, where the preview stands on its own: its source with the import pointed
+    at the installed file. It is read from the file the gallery renders (`lib/item.ts`), and left out
+    for a preview that uses this site's tokens or display face, which would arrive plain
+  - Where they are needed, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
+    upgrade), slow motion at a quarter of the speed, and the changed props to copy. Dragging a
+    slider plays the effect, since the cursor is busy (`components/effect/demo-pointer.ts`). The
+    sliders are `controls` in `lib/registry.ts`, and the build fails if one does not start at the
+    component's default. Effects built on CSS `:hover` need another way to be played first
+- **When to use it, and when not to** (`lib/guidance.ts`). The only part written by hand, and the
+  build fails for an effect without it. Name real sections and real subjects, and be honest in the
+  second list: that is what makes the first one worth believing
+- **Use it**: the import line, and what to know first (the registry item's own description)
+- **Settings**: every prop with its type, default and meaning, read from the component's own code
+  (`lib/props.ts`). A prop therefore needs a comment above it, in words a visitor understands, and
+  the build fails without one
 - **Motion**: every published value plus the curve, read from `lib/registry.ts`
-- **Code**: the file as it installs, and the keyframes when it has any
-- The previous and next effects, then the same footer as the home page
+- The same footer as the home page. The previous and next effects are at the top, beside the
+  breadcrumb
 
-It is a reference page, not a docs site: no sidebar, no prop tables, no code editor (`SCOPE.md`).
+It is a reference page, not a docs site: no sidebar and no code editor (`SCOPE.md`).
 Links between pages are full page loads, so that Back returns to the gallery with its scroll
 position and filters. A shared link shows a card drawn by `opengraph-image.tsx` beside the page.
 

@@ -16,17 +16,21 @@ type Bill = {
 type SubscriptionCalendarProps = Omit<React.ComponentPropsWithoutRef<"div">, "children"> & {
   /** Everything that is paid for this month. */
   bills: readonly Bill[];
-  /** What the month is called, and how many days it has. */
+  /** What the month is called. */
   month: string;
+  /** How many days it has. */
   days: number;
   /** The weekday it starts on: 0 for Monday, 6 for Sunday. */
   startsOn: number;
+  /** Shown before every amount. */
   currency?: string;
   /** What it says under the total. */
   summary?: string;
-  /** Classes for the figure, for the line under it, and for the name of the month. */
+  /** Classes for the total. */
   figureClassName?: string;
+  /** Classes for the line under the total. */
   summaryClassName?: string;
+  /** Classes for the name of the month. */
   monthClassName?: string;
   /** Classes for the lines between the weeks. */
   ruleClassName?: string;

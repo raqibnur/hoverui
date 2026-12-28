@@ -1,4 +1,4 @@
-/** Shared by the page's two segmented controls: stage background and package manager. */
+/** Shared by the page's segmented controls: the tabs, the files and the package manager. */
 export const segment = (active: boolean) =>
   [
     "rounded-full px-3 py-1 text-xs font-medium",

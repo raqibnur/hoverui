@@ -460,7 +460,8 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
 2. **Search and filters** in the gallery: by name, by group, and by how an effect plays on
    touch. Client-side over `lib/registry.ts`, with no search service and no dependency.
 3. **A page per effect**: its own link, with the preview, the code and the install command.
-   Generated from the registry, never written by hand.
+   Generated from the registry and the component's own code. Only the advice on when to use it is
+   written by hand (`lib/guidance.ts`, 2026-12-28).
 
 **Sliders on an effect's page**, approved 2026-12-24. They are optional: an effect gets them when
 it is eligible and needs them. First used on `louvre-image`, and on `lens-card` before it was retired. A slider sets a number the component already takes as a prop, inside the range

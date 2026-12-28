@@ -85,9 +85,11 @@ competing experience you are beating.
 
 ## 5. Add to the gallery
 
-Three edits:
+Four edits:
 
 `lib/registry.ts` — append the metadata entry, including `touch`, which the gallery filters on.
+`lib/guidance.ts` — when to use it and when not to, for its page. The page's settings table is read
+from the props type, so every prop needs its own comment. The build fails without either.
 `components/gallery/previews.tsx` — map the slug to a lazy import of its `Preview`.
 `components/hero/key-glyphs.ts` — a 24px line drawing for its key on the homepage board.
 

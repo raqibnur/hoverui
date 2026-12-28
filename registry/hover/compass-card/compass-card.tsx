@@ -10,8 +10,9 @@ type CompassCardProps = React.ComponentPropsWithoutRef<"a"> & {
    * focusable in the children for keyboard users: the needles turn to face it.
    */
   as?: "div" | "a";
-  /** Needles across and down. The field covers the card, so match its shape: 18 by 10 is 9:5. */
+  /** Needles across. */
   columns?: number;
+  /** Needles down. The field covers the card, so match its shape: 18 by 10 is 9:5. */
   rows?: number;
   /** Where in the field they meet at rest: 0 to 1 across, and 0 to 1 down. */
   rest?: Point;

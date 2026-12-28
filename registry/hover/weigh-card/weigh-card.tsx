@@ -18,6 +18,7 @@ type WeighCardProps = Omit<React.ComponentPropsWithoutRef<"div">, "children"> & 
   price: string;
   /** Where the button goes. Without it the button is a `<button>`: use `onBuy`. */
   href?: string;
+  /** Called when it is pressed. */
   onBuy?: React.MouseEventHandler<HTMLElement>;
   /** The scale and the button. White has to be readable on it. */
   color?: string;
