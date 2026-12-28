@@ -64,7 +64,7 @@ Swap the slug to install any of them.
 | [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
 | [`sundial-card`](registry/hover/sundial-card) | The cursor is the sun: only the shadows move, each from its own foot. |
 | [`hinge-card`](registry/hover/hinge-card) | The cover swings open a little from the side you came in by. |
-| [`exploded-card`](registry/hover/exploded-card) | The parts lift apart like an assembly drawing. |
+| [`exploded-card`](registry/hover/exploded-card) | A flat card tips back and comes apart into the thin layers it is made of. |
 | [`compass-card`](registry/hover/compass-card) | Fine needles gather around the cursor, long close by and dots far away. |
 | [`full-quote-card`](registry/hover/full-quote-card) | A short quote opens into everything they said, and each of its words goes back to where it came from. |
 | [`iron-card`](registry/hover/iron-card) | A headline printed on creased cloth. Your cursor is the iron, and presses it flat. |

@@ -224,4 +224,5 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] Replace `reveal-card` with `weigh-card` (a kitchen scale, and the price on its button)
 - [x] Replace `lens-card` with `analyzer-card` (a target that names what is in the drink)
 - [x] `sundial-card` (a week of sales, the numbers in the shadows) and `avatar-part` (says who each person is)
+- [x] `exploded-card` (a metal card that comes apart into its layers)
 - [x] `compass-card` (fine needles that meet at the cursor) and `fan-stack` (photographs in a paper sleeve)

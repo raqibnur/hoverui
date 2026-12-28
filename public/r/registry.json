@@ -714,7 +714,7 @@
       "name": "exploded-card",
       "type": "registry:component",
       "title": "Exploded Card",
-      "description": "A card with a drawing of an object whose parts lift apart, like an assembly drawing. layers takes three to five parts from the top down, each with a square face drawn flat, a className for its solid background and radius, and an edge colour for its sides. size, thickness and lift are in px; the drawing is 1.42 times as wide as size and keeps the room it needs when open, so nothing around it moves. The drawing is hidden from screen readers, so say what matters in the children. On touch it opens and shuts once, the first time it is on screen. Under reduced motion it is open or shut with nothing in between, and nothing plays by itself.",
+      "description": "A card that lies flat and looks finished, then tips back and comes apart into the thin layers it is made of. layers takes three to six from the top down: a face, a className for its background, a label that comes in beside it, and an edge colour that gives the bottom one a thickness. Leave the rest of each layer clear, so the ones below show through. Give the card itself a size in className, such as an aspect ratio: it is the space the layers open in, and width, ratio and lift are measured in its width. The layers and labels are hidden from screen readers, so say what matters in the children or an aria-label. On touch it opens and shuts once, the first time it is on screen. Under reduced motion it is open or shut with nothing in between, and nothing plays by itself.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {

@@ -311,10 +311,10 @@ icon round the front and the label behind it.
 *Technique:* two boxes turned half way about one middle, with what they hold turned back.
 
 ### 38. `exploded-card`
-An assembly drawing. The object stays in its one view while its parts lift off each other in
-order, with dashed lines from corner to corner, and then they click back into a block.
-**Not this:** tilting the whole card.
-*Technique:* one translate a layer, outside a fixed axonometric transform.
+What a card is made of. It lies flat and looks finished, then tips back and comes apart into thin
+see-through layers, each with its name beside it, and closes into one card again.
+**Not this:** a card that only tilts.
+*Technique:* one transform a layer: the same turn for all, and a shift up or down by its place.
 
 ### 39. `crop-image`
 A picture editor's crop. The edges close in on the one thing worth seeing, the photo does not

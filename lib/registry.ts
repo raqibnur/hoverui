@@ -580,10 +580,10 @@ export const effects: Effect[] = [
     group: "card",
     touch: "scroll",
     description:
-      "The parts lift apart along one axis, like an assembly drawing, and click back together.",
+      "A flat card tips back and comes apart into the thin layers it is made of, each with its name.",
     motion: {
       release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
