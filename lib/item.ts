@@ -26,6 +26,8 @@ export async function readExample(slug: string) {
   return source
     .replaceAll(`"./${slug}"`, `"@/components/hover/${slug}"`)
     .replaceAll(`"#${slug}"`, '"#"')
+    // Its photographs are on this site, and not in the project it is pasted into.
+    .replaceAll("/previews/", "https://hoverui.com/previews/")
     .replace("export default function Preview(", "export function Example(");
 }
 

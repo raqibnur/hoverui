@@ -148,8 +148,9 @@ to be itself, it gets it.
   decided what the thing is.
 - **One strong colour each.** No two neighbours share one. Each has to stand out on both the light
   and the dark stage.
-- **Nothing borrowed.** Everything is drawn in the file. No logos, no real people, no loaded
-  images.
+- **Nothing borrowed.** Everything is drawn in the file. No logos, no real people. Photographs only
+  where the thing is a photograph, as in `fan-stack`: made for us, in `public/previews/<slug>/`,
+  under 60 KB each, with a width, a height and `loading="lazy"`.
 - **The effect still wins.** Nothing else in the preview moves by itself, and the effect is the
   largest change on the stage when it plays.
 
@@ -302,7 +303,8 @@ lawn, edge to edge, with the word HOVER standing in it.
 - **The grass is exempt from the page's thesis, on purpose:** it is green at rest. It was tried
   grey, and as a gallery tile; both made the ending look like more gallery. Nothing above it may
   borrow the exemption
-- The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O a `lens-card`, V a
+- The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O the retired
+  `lens-card`, which links to `analyzer-card`, V a
   `scrub-image` that fills like a glass, E a `louvre-image`, R a `peel-button`. Each is the
   shipped component, and a link back up to its own tile. They are drawn, not set: one block
   alphabet with a shared height and stem, so five different effects still read as one word
