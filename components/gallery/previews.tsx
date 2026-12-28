@@ -38,7 +38,7 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "scramble-button": lazyPreview(() => import("@/registry/hover/scramble-button/preview")),
   "spotlight-card": lazyPreview(() => import("@/registry/hover/spotlight-card/preview")),
   "cipher-card": lazyPreview(() => import("@/registry/hover/cipher-card/preview")),
-  "reveal-card": lazyPreview(() => import("@/registry/hover/reveal-card/preview")),
+  "weigh-card": lazyPreview(() => import("@/registry/hover/weigh-card/preview")),
   "electric-border-card": lazyPreview(() => import("@/registry/hover/electric-border-card/preview")),
   "stagger-text": lazyPreview(() => import("@/registry/hover/stagger-text/preview")),
   "draw-underline": lazyPreview(() => import("@/registry/hover/draw-underline/preview")),
@@ -47,7 +47,7 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "glide-highlight": lazyPreview(() => import("@/registry/hover/glide-highlight/preview")),
   "peek-link": lazyPreview(() => import("@/registry/hover/peek-link/preview")),
   "relay-arrow-button": lazyPreview(() => import("@/registry/hover/relay-arrow-button/preview")),
-  "lens-card": lazyPreview(() => import("@/registry/hover/lens-card/preview")),
+  "analyzer-card": lazyPreview(() => import("@/registry/hover/analyzer-card/preview")),
   "row-flood": lazyPreview(() => import("@/registry/hover/row-flood/preview")),
   "sibling-recede": lazyPreview(() => import("@/registry/hover/sibling-recede/preview")),
   "dock-swell": lazyPreview(() => import("@/registry/hover/dock-swell/preview")),
@@ -77,6 +77,12 @@ const previews: Record<string, React.LazyExoticComponent<React.ComponentType<Set
   "depth-image": lazyPreview(() => import("@/registry/hover/depth-image/preview")),
   "breathe-panels": lazyPreview(() => import("@/registry/hover/breathe-panels/preview")),
   "full-quote-card": lazyPreview(() => import("@/registry/hover/full-quote-card/preview")),
+  "split-address": lazyPreview(() => import("@/registry/hover/split-address/preview")),
+  "crumpled-paper": lazyPreview(() => import("@/registry/hover/crumpled-paper/preview")),
+  "subscription-calendar": lazyPreview(() => import("@/registry/hover/subscription-calendar/preview")),
+  "drop-stat": lazyPreview(() => import("@/registry/hover/drop-stat/preview")),
+  "water-button": lazyPreview(() => import("@/registry/hover/water-button/preview")),
+  "clothesline-cards": lazyPreview(() => import("@/registry/hover/clothesline-cards/preview")),
 };
 
 /** How far outside the viewport a tile starts loading. About one screen: enough for a fast flick. */

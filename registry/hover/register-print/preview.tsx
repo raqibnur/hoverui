@@ -48,7 +48,7 @@ export default function Preview() {
           </p>
           <a
             href="#register-print"
-            className="select-none whitespace-nowrap bg-[#2b2a9c] px-2.5 py-3.5 text-[14px] @[290px]:px-4 @[290px]:text-[15px] @[370px]:text-[16px] font-semibold leading-none text-white [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b2a9c] focus-visible:ring-offset-2 focus-visible:ring-offset-white @[370px]:px-5"
+            className="select-none whitespace-nowrap bg-[#2b2a9c] px-2.5 py-[15px] text-[14px] @[290px]:px-4 @[290px]:text-[15px] @[370px]:text-[16px] font-semibold leading-none text-white [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b2a9c] focus-visible:ring-offset-2 focus-visible:ring-offset-white @[370px]:px-5"
           >
             Free ticket
           </a>

@@ -70,7 +70,7 @@ export default function Preview() {
           <h3 id="selected-work" className="whitespace-nowrap text-[18px] font-semibold tracking-[-0.04em] @[370px]:text-[21px]">Selected work</h3>
           <a
             href="#file-drawer"
-            className="select-none whitespace-nowrap rounded-[6px] px-2 py-1.5 text-[15px] @[370px]:text-[16px] underline decoration-2 underline-offset-4 [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="select-none whitespace-nowrap rounded-[6px] px-2 py-[11px] text-[15px] leading-[22px] @[370px]:text-[16px] underline decoration-2 underline-offset-4 [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             See all 24
           </a>

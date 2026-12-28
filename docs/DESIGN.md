@@ -127,8 +127,11 @@ to be itself, it gets it.
   people reach for most and find hardest.
 - **A button preview is the button.** Nothing around it: no card, no heading, no picture. It
   carries its own colour and is large, 64px tall with 18px text.
-- **A text link preview is the words.** Large, 34px or more, straight on the stage, and short.
-  It takes the page's text colour, or one colour that has 3:1 on both stages.
+- **A text preview is the words.** Large, 34px or more, and short. Where the movement is already
+  about the letters, as in `stagger-text`, `blur-swap-link` and `slide-marquee-link`, the word stands
+  alone: things drawn round it only take the eye off it. Where the movement is that of a thing, as
+  in `sag-text` and `echo-text`, the word may be part of that thing, and is still the largest part.
+  Straight on the stage, it takes the page's text colour, or one colour that has 3:1 on both stages.
 - **Everything else is one thing and the effect.** One number, one line or one picture, on a
   ground of its own, and what its section needs around it: a plan has a price, what you get and a
   button. Nothing beyond that. No badges, progress bars, second buttons, eyebrows or footers: each
@@ -145,10 +148,36 @@ to be itself, it gets it.
   decided what the thing is.
 - **One strong colour each.** No two neighbours share one. Each has to stand out on both the light
   and the dark stage.
-- **Nothing borrowed.** Everything is drawn in the file. No logos, no real people, no loaded
-  images.
+- **Nothing borrowed.** Everything is drawn in the file. No logos, no real people. Photographs only
+  where the thing is a photograph, as in `fan-stack`: made for us, in `public/previews/<slug>/`,
+  under 60 KB each, with a width, a height and `loading="lazy"`.
 - **The effect still wins.** Nothing else in the preview moves by itself, and the effect is the
   largest change on the stage when it plays.
+
+### Working from a reference
+
+A reference is an idea to build from, not a thing to copy. Before drawing, write down three things
+and say them to whoever sent it:
+
+- **Taken.** One or two things, named exactly: "one big number and almost no other words", not
+  "the clean look".
+- **Not taken.** What stays behind. Always its object, its drawing, its words and its brand.
+- **Ours.** The object we draw instead, and the section of a landing page it is for.
+
+Then:
+
+- **Find out which part they want.** The idea, the structure or the colours. Where they name one,
+  follow that part closely and make the rest ours. Their words come before this list.
+- **Mix two sources.** One reference alone gives a knock-off. Take the layout from one place and the
+  object or the colours from another that has nothing to do with it.
+- **Put the two side by side before showing it.** If someone could take ours for the reference, or
+  for one of our other previews, it is not done.
+- **Ask of each part: was it chosen, or did it just happen?** Go through §1 and §3 to §5 of
+  `.agents/skills/no-slop-design/references/anti-slop.md` with that question. A hit is a question, not
+  a fault: a glow that is the idea stays. What it may not decide is in `docs/SKILLS.md`.
+
+The method is from [no-slop-design](https://github.com/agshinrajabov/no-slop-design), by Agshin
+Rajabov, MIT.
 
 ## Typography
 
@@ -274,7 +303,8 @@ lawn, edge to edge, with the word HOVER standing in it.
 - **The grass is exempt from the page's thesis, on purpose:** it is green at rest. It was tried
   grey, and as a gallery tile; both made the ending look like more gallery. Nothing above it may
   borrow the exemption
-- The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O a `lens-card`, V a
+- The letters (`components/site/footer-letters.tsx`): H is a `hinge-card`, O the retired
+  `lens-card`, which links to `analyzer-card`, V a
   `scrub-image` that fills like a glass, E a `louvre-image`, R a `peel-button`. Each is the
   shipped component, and a link back up to its own tile. They are drawn, not set: one block
   alphabet with a shared height and stem, so five different effects still read as one word
@@ -353,24 +383,34 @@ Added 2026-12-24. Every effect has a page at `/effects/<slug>`, prerendered from
 `lib/registry.ts` and the built registry item. It replaced a modal sheet with the same content,
 which had no address to share or to be found by. In order:
 
-- The name, the one-line description, and the install command for the visitor's package manager
-- **The stage**, with a reset, and a light/dark switch of its own so an effect can be judged on
-  either background. It follows the page until someone flips it
-- **Copy this example**, where the preview stands on its own: its source with the import pointed
-  at the installed file. It is read from the file the gallery renders (`lib/item.ts`), and left out
-  for a preview that uses this site's tokens or display face, which would arrive plain
-- Where they are needed, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
-  upgrade), slow motion at a quarter of the speed, and the changed props to copy. Dragging a
-  slider plays the effect, since the cursor is busy (`components/effect/demo-pointer.ts`). The
-  sliders are `controls` in `lib/registry.ts`, and the build fails if one does not start at the
-  component's default. Effects built on CSS `:hover` need another way to be played first
-- **Use it**: the import line, what to know first (the registry item's own description), and the
-  facts, including how it plays on touch
+- **The workbench** (`components/effect/workbench.tsx`), redesigned 2026-12-28: one large panel with
+  the effect on a stage and everything about it beside it. On a phone the name comes first, then the
+  stage, then the rest
+  - **Preview and Code tabs.** The stage has a reset, and a light/dark switch of its own so an effect
+    can be judged on either background. It follows the page until someone flips it. Behind Code are the
+    file as it installs, the example, and the keyframes when it has any
+  - **The panel**: the name, the one-line description, the facts, and the install command for the
+    visitor's package manager. Copying that command is the page's one filled button
+  - **Copy this example**, where the preview stands on its own: its source with the import pointed
+    at the installed file. It is read from the file the gallery renders (`lib/item.ts`), and left out
+    for a preview that uses this site's tokens or display face, which would arrive plain
+  - Where they are needed, **sliders** for the numbers the component already takes (`SCOPE.md` § Site
+    upgrade), slow motion at a quarter of the speed, and the changed props to copy. Dragging a
+    slider plays the effect, since the cursor is busy (`components/effect/demo-pointer.ts`). The
+    sliders are `controls` in `lib/registry.ts`, and the build fails if one does not start at the
+    component's default. Effects built on CSS `:hover` need another way to be played first
+- **When to use it, and when not to** (`lib/guidance.ts`). The only part written by hand, and the
+  build fails for an effect without it. Name real sections and real subjects, and be honest in the
+  second list: that is what makes the first one worth believing
+- **Use it**: the import line, and what to know first (the registry item's own description)
+- **Settings**: every prop with its type, default and meaning, read from the component's own code
+  (`lib/props.ts`). A prop therefore needs a comment above it, in words a visitor understands, and
+  the build fails without one
 - **Motion**: every published value plus the curve, read from `lib/registry.ts`
-- **Code**: the file as it installs, and the keyframes when it has any
-- The previous and next effects, then the same footer as the home page
+- The same footer as the home page. The previous and next effects are at the top, beside the
+  breadcrumb
 
-It is a reference page, not a docs site: no sidebar, no prop tables, no code editor (`SCOPE.md`).
+It is a reference page, not a docs site: no sidebar and no code editor (`SCOPE.md`).
 Links between pages are full page loads, so that Back returns to the gallery with its scroll
 position and filters. A shared link shows a card drawn by `opengraph-image.tsx` beside the page.
 

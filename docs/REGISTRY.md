@@ -85,3 +85,5 @@ URL installs work perfectly without it.
 - To retire an effect, take it out of `lib/registry.ts` and keep its folder and its entry in
   `registry.json`, so the URL still installs. Redirect its page in `next.config.ts` and list it
   in `SCOPE.md` under Retired.
+- To hide one for a while, set `hidden: true` on it in `lib/registry.ts` and give its page a
+  temporary redirect. Take both out to bring it back.

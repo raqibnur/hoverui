@@ -48,11 +48,15 @@ at any duration.
 
 **G3 — Duration sits inside its band.** See the reference table above.
 
-Three effects take longer than these bands from end to end, by name, because each is a passage
+Seven effects take longer than these bands from end to end, by name, because each is a passage
 and not a change of state. `border-trace-button` takes its lap in 920ms on
 `cubic-bezier(0.4, 0.1, 0.4, 1)`, close to an even speed. `slide-marquee-link` rolls each letter
 in 420ms on `cubic-bezier(0.32, 0.72, 0, 1)`, the same both ways, 26ms after the one before.
-`blur-swap-link` keeps to the bands for each letter, 24ms apart. All three answer at once.
+`blur-swap-link` keeps to the bands for each letter, 24ms apart. `drop-stat` lets its digits fall,
+bounce and settle in about 2.2s, under gravity worked out in script. `weigh-card` drops things on
+a scale and lets the pan and its display settle, in about 1.1s. `compass-card` lets
+its needles wobble back for about 600ms, on springs worked out in script. `exploded-card` tips back and comes apart
+in 560ms, and closes inside its band. All seven answer at once.
 
 **G4 — Response is fast, settle is slow.** Asymmetry is deliberate. The user's action gets
 an instant answer; the return to rest is where the effect earns its personality. Symmetric
@@ -131,7 +135,15 @@ the button's own path runs at an even speed. It is one lap, on an area the size 
 
 Canvas, named: `electric-border-card` redraws a few hundred points a frame, because sparks have no
 shape to transform. `cipher-card` does the same for its characters and dust. Both draw only while
-live, and let go of the canvas at rest.
+live, and let go of the canvas at rest. `water-button` draws itself with WebGL,
+because its outline is what moves. It keeps one still picture at rest, and every one on a page
+shares one context. Its label is text, moved by a transform.
+`compass-card` rewrites one SVG path for all its needles, because their length changes with their
+slant, and stops when they have settled.
+`crumpled-paper` draws its folded sheet with WebGL, because every facet has its own side to the
+light. It draws only while it opens or shuts, and every sheet on a page shares one context. Opening
+is a passage, and takes about a second and a half. G3's bands and G4's order do not apply: it opens
+slower than it shuts.
 
 **G13 — No permanent `will-change`.** It holds a compositor layer forever. Add it on
 pointer enter and remove it on settle, or leave it out. Leaving it out is usually right.

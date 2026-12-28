@@ -1,80 +1,95 @@
 import { ExplodedCard } from "./exploded-card";
 
-/**
- * One layer of the stack, drawn flat: the card turns it to the view. Its name runs along the
- * bottom edge, because that edge and the left one are all that shows once another is on top.
- */
-function Layer({ name, ink, children }: { name: string; ink: string; children: React.ReactNode }) {
-  return (
-    <svg viewBox="0 0 120 120" className="size-full font-sans" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      {children}
-      <text x="12" y="110" fill={ink} stroke="none" className="text-[17px] font-bold tracking-[-0.02em]">
-        {name}
-      </text>
-    </svg>
-  );
-}
+/** Everything is drawn on a card of 317 by 200. */
+const art = { viewBox: "0 0 317 200", preserveAspectRatio: "none", className: "absolute inset-0 size-full font-sans", fill: "none" } as const;
 
-const edge = (
-  <Layer name="Edge" ink="#14160d">
-    <circle cx="60" cy="50" r="34" />
-    <path d="M26 50h68M60 16c-20 20-20 48 0 68M60 16c20 20 20 48 0 68M32 32c16 9 40 9 56 0M32 68c16-9 40-9 56 0" />
-    <g fill="#ff4f2b" stroke="none">
-      <circle cx="46" cy="38" r="5.5" />
-      <circle cx="78" cy="50" r="5.5" />
-      <circle cx="55" cy="66" r="5.5" />
+/** Brushed metal: short strokes along the card, each of its own length, in a light and a dark. */
+const strokes = (seed: number, count: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const any = (n: number) => Math.abs(Math.sin((i + 1) * 12.9898 + n * 78.233 + seed) * 43758.5453) % 1;
+    const from = Math.round(any(1) * 300 - 60);
+    return `M${from} ${Math.round(any(2) * 1000) / 5}h${Math.round(60 + any(3) * 220)}`;
+  }).join("");
+
+const grain = (
+  <svg {...art}>
+    <path d={strokes(1, 150)} stroke="#fff" strokeOpacity="0.55" strokeWidth="0.7" />
+    <path d={strokes(7, 130)} stroke="#5d6072" strokeOpacity="0.2" strokeWidth="0.6" />
+  </svg>
+);
+
+/** The top and the bottom edge of the wave, as the points of two curves. */
+const crest = [0, 160, 66, 188, 112, 136, 160, 110, 206, 86, 246, 50, 317, 54];
+const trough = [0, 184, 70, 206, 128, 178, 178, 150, 228, 122, 264, 106, 317, 118];
+const curve = (points: number[]) => `M${points.slice(0, 2)}C${points.slice(2, 8)} ${points.slice(8)}`;
+/** Fine lines that run along it, from one edge to the other. */
+const threads = Array.from({ length: 8 }, (_, i) =>
+  curve(crest.map((from, at) => Math.round((from + ((trough[at] - from) * (i + 0.5)) / 8) * 10) / 10)),
+).join("");
+const pair = (at: number) => trough.slice(at, at + 2);
+
+const colour = (
+  <svg {...art}>
+    <defs>
+      <linearGradient id="exploded-wave" x1="0" y1="0" x2="317" y2="0" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#5ce7ff" stopOpacity="0.5" />
+        <stop offset="0.36" stopColor="#38c6ff" />
+        <stop offset="0.62" stopColor="#5d6bff" />
+        <stop offset="0.82" stopColor="#a25cff" />
+        <stop offset="1" stopColor="#ff7cc4" />
+      </linearGradient>
+    </defs>
+    <path d={`${curve(crest)}L${pair(12)}C${pair(10)} ${pair(8)} ${pair(6)} ${pair(4)} ${pair(2)} ${pair(0)}Z`} fill="url(#exploded-wave)" fillOpacity="0.78" />
+    <path d={threads} stroke="#fff" strokeOpacity="0.45" strokeWidth="0.8" />
+  </svg>
+);
+
+const engraving = (
+  <svg {...art}>
+    <g fill="#33353f">
+      <text x="20" y="33" className="text-[13px] font-semibold tracking-[0.2em]">HALDEN</text>
+      <text x="20" y="178" className="text-[11px] font-medium tracking-[0.12em]">MARA LIND</text>
+      <text x="20" y="143" className="font-mono text-[18px] font-medium tracking-[0.06em]">1234 5678 9000 0042</text>
+      <text x="297" y="178" textAnchor="end" className="text-[11px] font-medium tracking-[0.08em]">04/31</text>
+      {/* The bank's mark: a sun over a ridge. */}
+      <path d="M272 34 281 22l5.5 7 3-3.5L297 34Z" />
+      <circle cx="289" cy="19" r="3.2" />
     </g>
-  </Layer>
-);
-/** Under the first, only the left side and the bottom are ever seen, so only those are drawn. */
-const api = (
-  <Layer name="API" ink="#fff">
-    <path d="M13 14v8M13 34v18M13 64v6M13 82v4M23 14v18M23 44v6M23 62v20" strokeWidth="4" />
-  </Layer>
-);
-const data = (
-  <Layer name="Database" ink="#fff">
-    <path d="M10 14h16v14H10zM10 34h16v14H10zM10 54h16v14H10zM10 74h16v14H10z" fill="#fff" fillOpacity="0.35" />
-  </Layer>
-);
-const server = (
-  <Layer name="Server" ink="#d3f94f">
-    <path d="M11 14v72M18 14v72M25 14v72" strokeDasharray="14 10" strokeWidth="3" />
-    <path d="M94 104h.01M106 104h.01" strokeWidth="8" />
-  </Layer>
+    <g stroke="#8a6a1e" strokeWidth="0.9">
+      <rect x="20" y="82" width="34" height="26" rx="5" fill="#e6c878" />
+      <path d="M20 91h11v8H20M54 91H43v8h11M31 82v26M43 82v26" />
+    </g>
+    <path d="M64 90c2.5 3 2.5 7 0 10M69 87c4 5 4 11 0 16M74 84c5.5 7 5.5 15 0 22" stroke="#33353f" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
 );
 
-/** A hosting company's feature card. Lifting the stack apart answers "what do I get?" */
+/** A clear sheet with a fine rim. */
+const glass = "border border-[#3c4060]/15";
+
+/** What a bank's metal card is made of. Shut, the five layers are the card. */
 export default function Preview() {
   return (
-    <div className="@container w-full max-w-[440px]">
-      <ExplodedCard
-        className="w-full rounded-[8px] bg-[#d3f94f] px-6 pb-6 pt-5 font-sans text-[#14160d] @[400px]:py-8 @[400px]:pl-[218px] @[400px]:pr-3"
-        size={128}
-        thickness={11}
-        lift={35}
-        lineClassName="border-[#14160d]/45"
-        layers={[
-          { face: edge, className: "rounded-[12px] bg-white", edge: "#b9bfae" },
-          { face: api, className: "rounded-[12px] bg-[#ff4f2b]", edge: "#b32c10" },
-          { face: data, className: "rounded-[12px] bg-[#3a4bff]", edge: "#1e2bb8" },
-          { face: server, className: "rounded-[12px] bg-[#24271a]", edge: "#0c0d08" },
-        ]}
-      >
-        <div className="mt-4 flex flex-col @[400px]:absolute @[400px]:inset-y-0 @[400px]:left-0 @[400px]:mt-0 @[400px]:w-[226px] @[400px]:justify-center @[400px]:pl-6">
-          <h3 className="text-[30px] font-bold leading-[0.95] tracking-[-0.055em] @[400px]:text-[37px]">
-            One push,
-            <br /> whole stack
-          </h3>
-          <p className="mt-3 text-[16px] leading-snug">Edge, API, database and servers, all hosted for you.</p>
-          <a
-            href="#exploded-card"
-            className="mt-5 select-none self-start whitespace-nowrap rounded-[8px] bg-[#14160d] px-5 py-3.5 text-[16px] font-semibold leading-none text-white [transition:transform_140ms_cubic-bezier(0.23,1,0.32,1)] active:[transform:scale(0.97)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14160d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#d3f94f]"
-          >
-            Deploy free
-          </a>
-        </div>
-      </ExplodedCard>
-    </div>
+    <ExplodedCard
+      as="a"
+      href="#exploded-card"
+      aria-label="The metal card: engraving, gloss, colour, grain and core"
+      className="aspect-[440/300] w-full max-w-[440px] rounded-[24px] bg-[linear-gradient(160deg,#fbfbfd,#eceef3)] font-sans font-medium text-[#33353f] focus-visible:ring-[3px] focus-visible:ring-[#4d5bff] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+      layerClassName="rounded-[2.8cqw]"
+      layers={[
+        { label: "Engraving", face: engraving, className: `${glass} bg-white/10` },
+        {
+          label: "Gloss",
+          className:
+            `${glass} shadow-[inset_0_0_7px_rgb(255_255_255/0.8)] bg-[linear-gradient(112deg,rgb(255_255_255/0.1)_30%,rgb(255_255_255/0.65)_46%,rgb(255_255_255/0.2)_54%,rgb(255_255_255/0.08)_70%)]`,
+        },
+        { label: "Colour", face: colour, className: `${glass} bg-white/10` },
+        { label: "Grain", face: grain, className: "bg-[#c9ccd6]/35" },
+        {
+          label: "Core",
+          edge: "#9093a0",
+          className: "bg-[linear-gradient(100deg,#c3c5cf,#e9eaf0_22%,#c9cbd5_42%,#f3f4f8_62%,#c0c2cd_82%,#d9dbe3)]",
+        },
+      ]}
+    />
   );
 }

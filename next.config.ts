@@ -13,6 +13,22 @@ const nextConfig: NextConfig = {
       destination: "/effects/electric-border-card",
       permanent: true,
     },
+    {
+      source: "/effects/reveal-card",
+      destination: "/effects/weigh-card",
+      permanent: true,
+    },
+    {
+      source: "/effects/lens-card",
+      destination: "/effects/analyzer-card",
+      permanent: true,
+    },
+    // Hidden, not retired (lib/registry.ts), so the redirect is a temporary one.
+    {
+      source: "/effects/depth-image",
+      destination: "/#group-image",
+      permanent: false,
+    },
   ],
 };
 

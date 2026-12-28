@@ -49,33 +49,26 @@ Swap the slug to install any of them.
 | [`peel-button`](registry/hover/peel-button) | The corner nearest the cursor peels back like a sticker. |
 | [`trade-places-button`](registry/hover/trade-places-button) | The icon and the label swap sides, the icon passing in front. |
 | [`halftone-button`](registry/hover/halftone-button) | A print screen of dots swells until it is solid ink. |
+| [`water-button`](registry/hover/water-button) | The button is a drop of water. Its edge reaches for your cursor, hangs on, and lets go. |
 
 #### Cards
 
 | Slug | What it does |
 |---|---|
 | [`spotlight-card`](registry/hover/spotlight-card) | A soft light under the surface trails the cursor, lifting the border as it passes. |
-| [`cipher-card`](registry/hover/cipher-card) | The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave. |
-| [`reveal-card`](registry/hover/reveal-card) | The image recedes so the caption can rise into the space it vacated. |
-| [`electric-border-card`](registry/hover/electric-border-card) | Current strikes where the cursor crosses the edge, crackles while it stays, and drains out where it leaves. |
-| [`lens-card`](registry/hover/lens-card) | A soft lens shows a second image through the first, and drifts home on leave. |
-| [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
-| [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
+| [`weigh-card`](registry/hover/weigh-card) | Things drop onto a kitchen scale, the display runs up to their weight, and the button turns into the price. |
 | [`sundial-card`](registry/hover/sundial-card) | The cursor is the sun: only the shadows move, each from its own foot. |
+| [`clothesline-cards`](registry/hover/clothesline-cards) | Cards hang on a line and your cursor is the wind. The one you point at turns round. |
+| [`fan-stack`](registry/hover/fan-stack) | A stack of prints opens like a hand of cards, dealt away from the side you came in on. |
+| [`compass-card`](registry/hover/compass-card) | Fine needles gather around the cursor, long close by and dots far away. |
+| [`crumpled-paper`](registry/hover/crumpled-paper) | A ball of paper that opens out under your cursor until you can read it. |
+| [`cipher-card`](registry/hover/cipher-card) | The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave. |
+| [`electric-border-card`](registry/hover/electric-border-card) | Current strikes where the cursor crosses the edge, crackles while it stays, and drains out where it leaves. |
+| [`analyzer-card`](registry/hover/analyzer-card) | A target follows the cursor and names what it is over, with live figures for how sure it is. |
+| [`tear-ticket`](registry/hover/tear-ticket) | The stub tears along its perforation from the end nearer the cursor, and hangs by the other. |
 | [`hinge-card`](registry/hover/hinge-card) | The cover swings open a little from the side you came in by. |
-| [`exploded-card`](registry/hover/exploded-card) | The parts lift apart like an assembly drawing. |
-| [`compass-card`](registry/hover/compass-card) | A field of needles turns to the cursor and wobbles back. |
+| [`exploded-card`](registry/hover/exploded-card) | A flat card tips back and comes apart into the thin layers it is made of. |
 | [`full-quote-card`](registry/hover/full-quote-card) | A short quote opens into everything they said, and each of its words goes back to where it came from. |
-
-#### Images
-
-| Slug | What it does |
-|---|---|
-| [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
-| [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
-| [`louvre-image`](registry/hover/louvre-image) | Slats turn over one after another to show a second picture. |
-| [`crop-image`](registry/hover/crop-image) | The frame closes in on one detail while the picture holds still. |
-| [`depth-image`](registry/hover/depth-image) | The subject holds still while the scene moves around it. |
 
 #### Text and links
 
@@ -90,6 +83,7 @@ Swap the slug to install any of them.
 | [`echo-text`](registry/hover/echo-text) | Outlines of the word trail out on the far side from the cursor. |
 | [`sag-text`](registry/hover/sag-text) | The word sags like a string where the cursor leans on it. |
 | [`bracket-link`](registry/hover/bracket-link) | Brackets open from the middle of the word and clasp its ends. |
+| [`split-address`](registry/hover/split-address) | An address comes apart at its joints, and each piece says what it stands for. |
 
 #### Lists
 
@@ -110,6 +104,17 @@ Swap the slug to install any of them.
 |---|---|
 | [`tumbler-price`](registry/hover/tumbler-price) | Each digit rolls the shortest way round to the new price, units first. |
 | [`gauge-stat`](registry/hover/gauge-stat) | A needle swings from its peg, runs past the value and settles on it. |
+| [`subscription-calendar`](registry/hover/subscription-calendar) | A month with an amount on every day you pay. Point at one and it turns over to show what for. |
+| [`drop-stat`](registry/hover/drop-stat) | The figure falls through the floor, then drops in from the top, bounces and settles. |
+
+#### Images
+
+| Slug | What it does |
+|---|---|
+| [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
+| [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
+| [`louvre-image`](registry/hover/louvre-image) | Slats turn over one after another to show a second picture. |
+| [`crop-image`](registry/hover/crop-image) | The frame closes in on one detail while the picture holds still. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.

@@ -70,12 +70,13 @@ one becomes the other is the effect, and the visitor holds it.
 *Technique:* the card is cut with `clip-path`; the code, the edge and the dust are on one canvas.
 *Took the place of `tilt-card` on 2026-12-25, see Retired.*
 
-### 7. `reveal-card`
-The image recedes — scales down slightly and desaturates — while the caption rises into
-the space it vacated. One thing leaves so another can arrive; the exchange *is* the
-effect.
-**Not this:** a caption fading in on top of the image. Nothing moved out of the way, so
-nothing feels caused.
+### 7. `weigh-card`
+Things wait above a kitchen scale. On hover they drop onto the pan one by one, the pan dips, the
+display runs up past their weight and settles on it, and the button turns into the price.
+**Not this:** a number that counts up by a timer. The display reads how far down the pan is, so
+the weight is caused by what landed.
+*Technique:* one spring for the pan, and a fall for each thing, worked out in one loop.
+*Took the place of `reveal-card` on 2026-12-27, see Retired.*
 
 ### 8. `electric-border-card`
 A live wire round the card. Current strikes the edge where the cursor crosses it, runs both
@@ -145,13 +146,14 @@ direction of travel in proportion to speed, and swings upright when the hand sto
 the pointer.
 *Technique:* one element carries the lagging position, a nested one the lean.
 
-### 15. `lens-card`
-Two images of the same thing in perfect register, and a soft-edged lens that shows the
-second through the first. The lens is a resident of the card: it waits small at its own spot,
-opens as it comes to the cursor, and drifts home on release.
-**Not this:** a hard circle glued to the cursor, or a second image that moves with the lens
-rather than staying registered with the first.
-*Technique:* a masked window translated one way and its contents translated back.
+### 15. `analyzer-card`
+A target closes on the cursor, follows it, and names what it is over. The readout beside it gives
+how sure it is, where the cursor is, and a figure for each part of the picture, and small square
+marks are left behind.
+**Not this:** figures that flicker at random, or a target that moves by itself. Every number is
+worked out from where the cursor is.
+*Technique:* the parts carry `data-read`, are measured as the cursor comes in, and fade with distance.
+*Took the place of `lens-card` on 2026-12-27, see Retired.*
 
 ### 16. `relay-arrow-button`
 A handoff. The arrow leaves through the corner it points at, and a beat later its twin comes
@@ -282,8 +284,9 @@ shows its paler back, and uncovers a colour. The tip of the fold is the button's
 *Technique:* a diagonal cut, and the button's shape mirrored in it.
 
 ### 34. `hinge-card`
-The cover of an invitation, lifted just enough to look in. The edge that lifts is on the side
-you came in by, and the hinge is on the other.
+A cover, opened just enough to look in. The edge that lifts is on the side you came in by, and the
+hinge is on the other. For one figure up front with more behind it, such as a room and the weather
+outside.
 **Not this:** a 180-degree flip.
 *Technique:* one rotation in perspective, with the hinge chosen on the way in.
 
@@ -308,10 +311,10 @@ icon round the front and the label behind it.
 *Technique:* two boxes turned half way about one middle, with what they hold turned back.
 
 ### 38. `exploded-card`
-An assembly drawing. The object stays in its one view while its parts lift off each other in
-order, with dashed lines from corner to corner, and then they click back into a block.
-**Not this:** tilting the whole card.
-*Technique:* one translate a layer, outside a fixed axonometric transform.
+What a card is made of. It lies flat and looks finished, then tips back and comes apart into thin
+see-through layers, each with its name beside it, and closes into one card again.
+**Not this:** a card that only tilts.
+*Technique:* one transform a layer: the same turn for all, and a shift up or down by its place.
 
 ### 39. `crop-image`
 A picture editor's crop. The edges close in on the one thing worth seeing, the photo does not
@@ -335,11 +338,14 @@ the side the cursor crossed until they run together into solid colour. No dot ev
 
 ### 42. `compass-card`
 Every needle has weight. The near ones snap to the cursor, the far ones come late and swing past
-it, and when it goes the whole field wobbles back to one bearing.
+it, long close by and only dots far away, and when it goes the whole field wobbles back.
 **Not this:** dots that light up nearby.
-*Technique:* one damped spring a needle, pulled harder the closer the cursor is.
+*Technique:* a damped spring a needle on its reach across and down, pulled harder the closer the
+cursor is, and one path for all of them.
 
 ### 43. `depth-image`
+*Hidden from the site on 2026-12-28, at the owner's wish. It still installs.*
+
 You take a step to the side in front of a real scene. What you are looking at stays put, the
 distance comes along with you, and the reeds in front go the other way.
 **Not this:** zooming the whole photo.
@@ -360,6 +366,50 @@ The short quote is honest. Open it and each of its words goes back to its place 
 person said, and the rest fills in around them. On a page it stands where customers speak.
 **Not this:** a carousel, a "read more", or a second quote fading in over the first.
 *Technique:* both versions are laid out at once, and the words travel between them on transforms.
+
+### 46. `split-address`
+The address comes apart where its pieces join, and the piece you point at says who or what it is.
+For the last section of a page, where the one thing left to do is write.
+**Not this:** a tooltip over the whole address, or a "copied!" button.
+*Technique:* the chosen piece stays put and the rest step aside, so the cursor never loses it.
+
+### 47. `crumpled-paper`
+A ball of paper you want to open. A few words show on the outside, and the sheet opens out under
+the cursor until all of it can be read, then crumples up again. For terms, a guarantee, a note from
+the founder: whatever people expect not to like. It took the place of `iron-card`, which never
+shipped.
+**Not this:** a picture of a ball that fades into a picture of a page.
+*Technique:* the words are printed on a mesh that is really folded, plane after plane, into a ball.
+The HTML stays underneath, to be read out and pressed.
+
+### 48. `subscription-calendar`
+Where the money goes. A month with an amount on every day something is paid, and each amount turns
+over to show what it is for, while the total goes to that one figure. For a budgeting app or a
+bank. It took the place of `streak-dots`, `streak-badges` and `flip-calendar`, none of which
+shipped.
+**Not this:** a date picker, or a tooltip on every day.
+*Technique:* two sides to every block, turned away from the side the cursor came in on.
+
+### 49. `drop-stat`
+A figure with weight. It falls through the floor, others fall past, and it comes down again,
+bounces and comes to rest leaning on itself. For the row of numbers in the middle of a page. It
+took the place of `bead-dial` and then `abacus-stat`, neither of which shipped.
+**Not this:** digits that roll in a window (that is `tumbler-price`), or a number that counts up.
+*Technique:* gravity, a few shrinking bounces and a lean for each digit, on one transform.
+
+### 50. `water-button`
+A button that is water, not a button with water in it. The edge goes out to meet the cursor, hangs
+on as it leaves, and lets go with a shake. Two loose drops are drawn in and join it.
+**Not this:** a tiled pool with floats in it (built first, and too close to its reference), a fill
+that rises (that is `liquid-fill-button`), or a ripple circle on click.
+*Technique:* shapes that melt together, under a grid of wave heights, drawn by a shader.
+
+### 51. `clothesline-cards`
+The people behind the work, hung out on a line. The cursor is the wind that swings them, and the
+one it stops at turns round to say what it does. For the team section of a studio or a shop.
+**Not this:** a fan of cards that opens (that is `fan-stack`), badges on hooks, or a carousel.
+*Technique:* a pendulum for every card, and a line in straight pieces from peg to peg, all of it
+transforms.
 
 ## Candidates
 
@@ -386,6 +436,8 @@ Out of the gallery, and still installable, because an install URL is a public AP
 |---|---|---|
 | `tilt-card` | A tilting card is everywhere, and this one had little to say on a page | `cipher-card` |
 | `chase-border-card` | The turn was too quiet to notice | `electric-border-card` |
+| `reveal-card` | A caption that slides in over a picture gave little reason to hover | `weigh-card` |
+| `lens-card` | It showed a second picture, and said nothing about the first | `analyzer-card` |
 
 ## Explicitly not in scope
 
@@ -410,10 +462,11 @@ in, so three things that v1 ruled out, or never needed, are now in scope. Nothin
 2. **Search and filters** in the gallery: by name, by group, and by how an effect plays on
    touch. Client-side over `lib/registry.ts`, with no search service and no dependency.
 3. **A page per effect**: its own link, with the preview, the code and the install command.
-   Generated from the registry, never written by hand.
+   Generated from the registry and the component's own code. Only the advice on when to use it is
+   written by hand (`lib/guidance.ts`, 2026-12-28).
 
 **Sliders on an effect's page**, approved 2026-12-24. They are optional: an effect gets them when
-it is eligible and needs them. First used on `lens-card` and `louvre-image`. A slider sets a number the component already takes as a prop, inside the range
+it is eligible and needs them. First used on `louvre-image`, and on `lens-card` before it was retired. A slider sets a number the component already takes as a prop, inside the range
 its Intent allows, and the page gives back the props to copy. No prop is added to an effect to
 give it a slider, and duration and curve are not offered: those are what the motion gate tunes.
 

@@ -140,6 +140,23 @@
       ]
     },
     {
+      "name": "weigh-card",
+      "type": "registry:component",
+      "title": "Weigh Card",
+      "description": "A kitchen scale, drawn in SVG, that weighs what you sell. Things wait above the pan, and on hover they drop onto it one by one: the pan dips, the display runs up to `weight` and settles, and the button turns from `label` into `price` with a bag beside it. Pass a few cut-out pictures as children, or one, sized in cqw, where 100cqw is the width of the scale. `color` is the scale and the button, and has to carry white text. Pass `href` for a link, or `onBuy` for a button. Keyboard focus on the button weighs too. On touch and any device without hover it plays once when it is first on screen, and stays weighed. Under reduced motion everything is weighed from the start and only the button's words change. weight is a whole number of up to four figures, shown with unit after it.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/weigh-card/weigh-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/weigh-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
       "name": "electric-border-card",
       "type": "registry:component",
       "title": "Electric Border Card",
@@ -371,6 +388,23 @@
       ]
     },
     {
+      "name": "analyzer-card",
+      "type": "registry:component",
+      "title": "Analyzer Card",
+      "description": "A target closes on the cursor, follows it, and names what it is over. Put `data-read` with a name on anything in the card that can be read, or on an empty box over part of a photo, with `data-sure` for how certain it can get, up to 1, and `data-tone` for the colour of its mark. The readout shows the name and how sure it is, where the cursor is, and a figure for each of the first five parts, all worked out from the cursor's place among them. Small square marks are left behind as it moves. `onRead` tells you the name, so the card can answer it. The readout stands beside the target, may stick out of the card, and keeps inside the window and anything that would cut it off. On touch it comes to a press, follows a sideways slide, and a tap holds it long enough to read. Keyboard focus inside the card reads the first part, so put something focusable in it. Under reduced motion the target is placed without easing and leaves no marks.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/analyzer-card/analyzer-card.tsx",
+          "type": "registry:component",
+          "target": "components/hover/analyzer-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
       "name": "fan-stack",
       "type": "registry:component",
       "title": "Fan Stack",
@@ -476,7 +510,7 @@
       "name": "sundial-card",
       "type": "registry:component",
       "title": "Sundial Card",
-      "description": "A card on which the cursor is the sun: things stand still and their shadows fall away from it, each from its own foot. Put each thing in the Standing component from the same file and place it with className; its foot is the bottom of its box, and its shadow is its own shape. Place it by its edges and not with a transform or z-index. Anything else that fills the card, such as a picture of the ground, needs -z-20 to be under the shadows. Everything in Standing is rendered twice, so give it pictures or words and nothing clickable. The card needs a background light enough to show a shadow. Use as=\"a\" when the card is the link: keyboard focus moves the sun round to the afternoon. On touch the sun follows a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the shadows deepen and do not move.",
+      "description": "A card on which the cursor is the sun: things stand still and their shadows fall away from it, each from its own foot. Put each thing in the Standing component from the same file and place it with className; its foot is the bottom of its box, and its shadow is its own shape. Place it by its edges and not with a transform or z-index. Anything else that fills the card, such as a picture of the ground, needs -z-20 to be under the shadows. Everything in Standing is rendered twice, so give it pictures or words and nothing clickable. Pass `written` to write something short in a shadow, such as a number: that shadow always falls in front of the thing, soft and faint, and the words stay sharp and move with it. The card needs a background light enough to show a shadow. Use as=\"a\" when the card is the link: keyboard focus moves the sun round to the afternoon. On touch the sun follows a finger; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the shadows deepen and do not move.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -544,7 +578,7 @@
       "name": "avatar-part",
       "type": "registry:component",
       "title": "Avatar Part",
-      "description": "A row of overlapping faces that step aside so the one under the cursor shows whole, without moving itself. The direct children are the faces. Overlap them with a negative margin, each covering the one before it, keep them on one row, and leave room at each end for the row to widen by the overlap. Name each face for screen readers, with alt text or an aria-label. A face's transform and transition are written inline while it runs, so put its own effects on an element inside. On touch the faces part under a press and hand over as a finger slides; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the chosen face comes to the front.",
+      "description": "A row of overlapping faces that step aside so the one under the cursor shows whole, without moving itself. The direct children are the faces. Overlap them with a negative margin, each covering the one before it, keep them on one row, and leave room at each end for the row to widen by the overlap. Name each face for screen readers, with alt text or an aria-label. A face's transform and transition are written inline while it runs, so put its own effects on an element inside. On touch the faces part under a press and hand over as a finger slides; inside something that scrolls sideways, pass touchAction: \"auto\" in style and it answers a press alone. Under reduced motion the chosen face comes to the front. onChoose is called with the place of the face that shows whole, counting from 0, and with null when the row closes.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -680,7 +714,7 @@
       "name": "exploded-card",
       "type": "registry:component",
       "title": "Exploded Card",
-      "description": "A card with a drawing of an object whose parts lift apart, like an assembly drawing. layers takes three to five parts from the top down, each with a square face drawn flat, a className for its solid background and radius, and an edge colour for its sides. size, thickness and lift are in px; the drawing is 1.42 times as wide as size and keeps the room it needs when open, so nothing around it moves. The drawing is hidden from screen readers, so say what matters in the children. On touch it opens and shuts once, the first time it is on screen. Under reduced motion it is open or shut with nothing in between, and nothing plays by itself.",
+      "description": "A card that lies flat and looks finished, then tips back and comes apart into the thin layers it is made of. layers takes three to six from the top down: a face, a className for its background, a label that comes in beside it, and an edge colour that gives the bottom one a thickness. Leave the rest of each layer clear, so the ones below show through. Give the card itself a size in className, such as an aspect ratio: it is the space the layers open in, and width, ratio and lift are measured in its width. The layers and labels are hidden from screen readers, so say what matters in the children or an aria-label. On touch it opens and shuts once, the first time it is on screen. Under reduced motion it is open or shut with nothing in between, and nothing plays by itself.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -748,7 +782,7 @@
       "name": "compass-card",
       "type": "registry:component",
       "title": "Compass Card",
-      "description": "A card over a field of small compass needles that turn to the cursor: the near ones snap round, the far ones come late and swing past, and all of them wobble back to one bearing when it leaves. The needles are behind the children, so give your text its own background. columns and rows set the field, which covers the card, so match its shape. bearing is where they rest, in degrees clockwise from up. activeColor is the pointing half while they follow. On touch they follow a finger sideways while the page keeps vertical swipes; inside a sideways scroller, pass touchAction \"auto\" in style. A keyboard turns them to whatever has focus. Under reduced motion no needle turns and only the colour answers.",
+      "description": "A card over a field of fine needles that gather around the cursor: long and slanting at it close by, shrinking to dots far away. The near ones snap round, the far ones come late and swing past, and all of them wobble back when it leaves. The needles are behind the children, so fade them out behind your text with a mask in needleClassName. columns and rows set the field, which covers the card, so match its shape. rest is where they meet when nothing is near, from 0 to 1 across and down. lowest is the lowest they may meet, so they stay above your words. activeColor is their colour while they follow. On touch they follow a finger sideways while the page keeps vertical swipes; inside a sideways scroller, pass touchAction 'auto' in style. A keyboard turns them to whatever has focus. Under reduced motion no needle moves and only the colour answers.",
       "author": "HoverUI (https://hoverui.com)",
       "files": [
         {
@@ -806,6 +840,108 @@
           "path": "registry/hover/full-quote-card/full-quote-card.tsx",
           "type": "registry:component",
           "target": "components/hover/full-quote-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "split-address",
+      "type": "registry:component",
+      "title": "Split Address",
+      "description": "An address comes apart at its joints, and each piece says what it stands for. Pass it as `parts`, and give a `label` to those that can be pointed at. The labels hang below the line, so leave them room. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/split-address/split-address.tsx",
+          "type": "registry:component",
+          "target": "components/hover/split-address.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
+    },
+    {
+      "name": "crumpled-paper",
+      "type": "registry:component",
+      "title": "Crumpled Paper",
+      "description": "A ball of paper that opens out under the cursor until it can be read, and crumples up again. Put normal text on it: it is printed on the paper and stays there for screen readers. So are images at their own proportions, and SVGs coloured by attributes or currentColor. An image from another site needs crossOrigin=\"anonymous\". Other backgrounds, borders, underlines and rotated text are not printed. Give it a width and a height, a paper colour, and padding and type through sheetClassName. Pass as=\"a\" when the whole sheet is a link. As a div, put a link or a button on it, or pass tabIndex={0}, so a keyboard can open it. On touch it opens once, soon after it comes into view, and stays open. Under reduced motion it is open or shut with nothing in between. With no WebGL it is a flat sheet.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/crumpled-paper/crumpled-paper.tsx",
+          "type": "registry:component",
+          "target": "components/hover/crumpled-paper.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "subscription-calendar",
+      "type": "registry:component",
+      "title": "Subscription Calendar",
+      "description": "A month with an amount on every day you pay. Point at one and it turns over to show what for. Give it a list of `bills`, each with a date, an amount, a name and an icon. If all of it is one link, give the link `-webkit-touch-callout: none`, so Safari does not pick it up under a finger. The total stands in the empty days before the 1st, so it looks best in a month that starts late in the week. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/subscription-calendar/subscription-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/hover/subscription-calendar.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
+    },
+    {
+      "name": "drop-stat",
+      "type": "registry:component",
+      "title": "Drop Stat",
+      "description": "The figure falls through the floor, then drops in from the top, bounces and settles. For whole numbers, and at its best with two or three digits. Give it a height, and set the size of the digits with `digitsClassName`, with a line height of about 0.73 so they stand on the floor. `passing` is what falls past on the way.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/drop-stat/drop-stat.tsx",
+          "type": "registry:component",
+          "target": "components/hover/drop-stat.tsx"
+        }
+      ],
+      "categories": [
+        "number"
+      ]
+    },
+    {
+      "name": "water-button",
+      "type": "registry:component",
+      "title": "Water Button",
+      "description": "The button is a drop of water. Its edge reaches for your cursor, hangs on, and lets go. The water comes up to 36px outside the button, so leave it room and do not clip it. Set its colours with `deepColor` and `lightColor`. It is drawn with WebGL, and where there is none you get a plain gradient. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/water-button/water-button.tsx",
+          "type": "registry:component",
+          "target": "components/hover/water-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "clothesline-cards",
+      "type": "registry:component",
+      "title": "Clothesline Cards",
+      "description": "Cards hang on a line and your cursor is the wind. The one you point at turns round. Give it a list of `cards`, each with a `front`, a `back` and the `href` it opens. Three or four fit best. Set their size and corners with `cardClassName`. `cqw` units inside a card are a share of the whole line's width, so its text can shrink with it. Inside a sideways scroller, pass `touchAction: \"auto\"` in `style`.",
+      "author": "HoverUI (https://hoverui.com)",
+      "files": [
+        {
+          "path": "registry/hover/clothesline-cards/clothesline-cards.tsx",
+          "type": "registry:component",
+          "target": "components/hover/clothesline-cards.tsx"
         }
       ],
       "categories": [

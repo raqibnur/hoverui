@@ -5,7 +5,7 @@ export default function Preview() {
     <TradePlacesButton
       type="button"
       className={[
-        "h-16 select-none rounded-full p-2.5 text-lg font-semibold bg-[linear-gradient(#3f66ea,#2444c0)] text-white focus-visible:ring-[3px] focus-visible:ring-[#5474e8]",
+        "h-16 cursor-pointer select-none rounded-full p-2.5 text-lg font-semibold bg-[linear-gradient(#3f66ea,#2444c0)] text-white focus-visible:ring-[3px] focus-visible:ring-[#5474e8]",
         "shadow-[inset_0_2px_3px_rgb(255_255_255/0.4),inset_0_-4px_8px_rgb(5_15_80/0.35)]",
       ].join(" ")}
       iconClassName="size-11 rounded-full bg-white text-[#2444c0]"

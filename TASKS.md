@@ -204,3 +204,26 @@ New effects wait for this. The rules are in `docs/DESIGN.md` § Previews.
 - [x] A new hero: the board, a key per effect
 - [ ] The board on a real phone
 - [x] New hero deployed (2026-12-25)
+
+## Section batch: five effects for real sections
+
+- [x] `split-address` (contact), `crumpled-paper` (terms), `subscription-calendar` (budgeting), `drop-stat` (numbers), `water-button` (main action)
+- [x] Two motion reviews, clean installs, and touch in Safari on the simulator
+- [x] `clothesline-cards` (team), with two motion reviews, a clean install, and touch in Safari on the simulator
+- [x] New previews: `spotlight-card` (voice agent), `hinge-card` (smart home)
+- [x] `spotlight-card`: the light no longer jumps when the cursor comes back before it has faded
+- [ ] The six on a real phone
+- [ ] Deployed
+
+## Finishing: every component, one by one
+
+- [x] Review all 51 with `ui-ux-pro-max`: 18 ready, 21 small fixes, 12 to redesign
+- [x] The 21 small fixes: pointer on buttons, words clear of dots, text at 12px, links at 44px, stronger strings
+- [x] Text: `echo-text` (speaker), `sag-text` (hammock), `bracket-link` (portfolio). `stagger-text`, `blur-swap-link` and `slide-marquee-link` stay as they were
+- [x] `scrub-image`, `louvre-image`, `crop-image` and `depth-image` stay as they are
+- [x] Replace `reveal-card` with `weigh-card` (a kitchen scale, and the price on its button)
+- [x] Replace `lens-card` with `analyzer-card` (a target that names what is in the drink)
+- [x] `sundial-card` (a week of sales, the numbers in the shadows) and `avatar-part` (says who each person is)
+- [x] `exploded-card` (a metal card that comes apart into its layers)
+- [x] `compass-card` (fine needles that meet at the cursor) and `fan-stack` (photographs in a paper sleeve)
+- [x] The effect page: a workbench with tabs and a side panel, when to use each effect, and a settings table

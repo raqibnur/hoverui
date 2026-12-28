@@ -23,6 +23,7 @@ body:
         - cipher-card
         - tilt-card
         - reveal-card
+        - weigh-card
         - electric-border-card
         - chase-border-card
         - stagger-text
@@ -31,6 +32,7 @@ body:
         - slide-marquee-link
         - relay-arrow-button
         - lens-card
+        - analyzer-card
         - fan-stack
         - peek-link
         - glide-highlight
@@ -62,6 +64,12 @@ body:
         - depth-image
         - breathe-panels
         - full-quote-card
+        - split-address
+        - crumpled-paper
+        - subscription-calendar
+        - drop-stat
+        - water-button
+        - clothesline-cards
         - The gallery site itself
         - The registry / install command
     validations:

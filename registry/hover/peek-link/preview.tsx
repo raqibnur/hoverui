@@ -70,6 +70,8 @@ const kyoto = (
 
 const place = [
   "rounded-xl bg-[#e6def8] px-2.5 py-1 text-[#4a3391]",
+  // A little more to tap than there is to see, on a phone.
+  "max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:-inset-y-[5px] max-sm:after:content-['']",
   "focus-visible:ring-[#4a3391]",
 ].join(" ");
 
@@ -79,7 +81,7 @@ const photo =
 export default function Preview() {
   return (
     <div className="w-full max-w-[400px] rounded-[28px] bg-[#fffdf7] p-6 font-sans sm:p-8">
-      <p className="text-[22px] font-medium leading-[1.75] tracking-[-0.02em] text-[#2c2723] sm:text-[26px]">
+      <p className="text-[22px] font-medium leading-[2.1] tracking-[-0.02em] text-[#2c2723] sm:text-[26px] sm:leading-[1.75]">
         Born in{" "}
         {/* Each name stays on one line with its picture and its comma. */}
         <span className="whitespace-nowrap">

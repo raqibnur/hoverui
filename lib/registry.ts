@@ -68,6 +68,8 @@ export type Effect = {
   description: string;
   controls?: EffectControl[];
   motion: EffectMotion;
+  /** Off the site for now. It still installs, and next.config.ts sends its page to the gallery. */
+  hidden?: true;
 };
 
 /**
@@ -75,7 +77,7 @@ export type Effect = {
  * Preview components are mapped separately in components/gallery/previews.tsx.
  * Order here is the order in the gallery.
  */
-export const effects: Effect[] = [
+const all: Effect[] = [
   {
     slug: "liquid-fill-button",
     title: "Liquid Fill Button",
@@ -164,59 +166,39 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "cipher-card",
-    title: "Cipher Card",
-    group: "card",
-    touch: "slide",
-    description:
-      "The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave.",
-    motion: {
-      track: "140ms",
-      release: "420ms",
-      curve: "exponential ease-out",
-    },
-  },
-  {
-    slug: "reveal-card",
-    title: "Reveal Card",
+    slug: "weigh-card",
+    title: "Weigh Card",
     group: "card",
     touch: "scroll",
     description:
-      "The media recedes and desaturates while the caption rises into the space it vacates.",
+      "Things drop onto a kitchen scale, the display runs up to their weight, and the button turns into the price.",
     motion: {
-      // Enter is 220ms with the out-curve and leave is 420ms with the spring, both carried
-      // on --hui-duration/--hui-ease. The published pair is the leave, which is the one
-      // that resolves on screen; the curve named here is the one the release actually runs.
+      release: "420ms",
+      curve: "spring",
+    },
+  },
+  {
+    slug: "sundial-card",
+    title: "Sundial Card",
+    group: "card",
+    touch: "slide",
+    description:
+      "The cursor is the sun. Nothing moves but the shadows, each falling away from its own foot.",
+    motion: {
+      track: "120ms",
       release: "420ms",
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
   },
   {
-    slug: "electric-border-card",
-    title: "Electric Border Card",
-    group: "card",
-    touch: "scroll",
-    description:
-      "Current strikes where the cursor crosses the edge, crackles around the card while it stays, and drains out where it leaves.",
-    motion: {
-      release: "420ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
-    },
-  },
-  {
-    slug: "lens-card",
-    title: "Lens Card",
+    slug: "clothesline-cards",
+    title: "Clothesline Cards",
     group: "card",
     touch: "slide",
     description:
-      "A soft lens shows a second image through the first, follows the cursor, and drifts home on leave.",
-    controls: [
-      { prop: "radius", label: "Lens size", min: 50, max: 150, step: 2, value: 92, unit: "px" },
-    ],
+      "Cards hang on a line and your cursor is the wind. The one you point at turns round.",
     motion: {
-      // Tracking sits at the top of its band because the lag is what makes it read as glass.
-      // The release is the lens closing and going home on the spring.
-      track: "140ms",
+      track: "260ms",
       release: "420ms",
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
     },
@@ -233,6 +215,18 @@ export const effects: Effect[] = [
       stagger: "30ms",
       release: "420ms",
       curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "compass-card",
+    title: "Compass Card",
+    group: "card",
+    touch: "slide",
+    description:
+      "Fine needles gather around the cursor, long close by and dots far away, then wobble back.",
+    motion: {
+      release: "600ms",
+      curve: "damped swing",
     },
   },
   {
@@ -394,15 +388,15 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "tear-ticket",
-    title: "Tear Ticket",
+    slug: "crumpled-paper",
+    title: "Crumpled Paper",
     group: "card",
-    touch: "press",
+    touch: "scroll",
     description:
-      "The stub tears along its perforation from the end nearer the cursor, and hangs by the other.",
+      "A ball of paper that opens out under your cursor until you can read it, and crumples up again.",
     motion: {
-      release: "420ms",
-      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+      release: "950ms",
+      curve: "simulated paper",
     },
   },
   {
@@ -430,16 +424,16 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "sundial-card",
-    title: "Sundial Card",
+    slug: "cipher-card",
+    title: "Cipher Card",
     group: "card",
     touch: "slide",
     description:
-      "The cursor is the sun. Nothing moves but the shadows, each falling away from its own foot.",
+      "The cursor is a scanner: past it the card breaks into code, and it puts itself together again on leave.",
     motion: {
-      track: "120ms",
+      track: "260ms",
       release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
@@ -530,12 +524,12 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "hinge-card",
-    title: "Hinge Card",
+    slug: "electric-border-card",
+    title: "Electric Border Card",
     group: "card",
-    touch: "press",
+    touch: "scroll",
     description:
-      "The cover swings open a little from the side you came in by, and shows a strip of the inside.",
+      "Current strikes where the cursor crosses the edge, crackles around the card while it stays, and drains out where it leaves.",
     motion: {
       release: "420ms",
       curve: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -583,15 +577,16 @@ export const effects: Effect[] = [
     },
   },
   {
-    slug: "exploded-card",
-    title: "Exploded Card",
+    slug: "analyzer-card",
+    title: "Analyzer Card",
     group: "card",
-    touch: "scroll",
+    touch: "slide",
     description:
-      "The parts lift apart along one axis, like an assembly drawing, and click back together.",
+      "A target closes on the cursor, follows it, and names what it is over, with live figures for how sure it is.",
     motion: {
-      release: "420ms",
-      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      track: "110ms",
+      release: "360ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
@@ -634,19 +629,20 @@ export const effects: Effect[] = [
     ],
   },
   {
-    slug: "compass-card",
-    title: "Compass Card",
+    slug: "tear-ticket",
+    title: "Tear Ticket",
     group: "card",
-    touch: "slide",
+    touch: "press",
     description:
-      "A field of needles turns to the cursor, the near ones first, and wobbles back to its bearing.",
+      "The stub tears along its perforation from the end nearer the cursor, and hangs by the other.",
     motion: {
-      release: "600ms",
-      curve: "damped swing",
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
   },
   {
     slug: "depth-image",
+    hidden: true,
     title: "Depth Image",
     group: "image",
     touch: "slide",
@@ -674,6 +670,79 @@ export const effects: Effect[] = [
     },
   },
   {
+    slug: "hinge-card",
+    title: "Hinge Card",
+    group: "card",
+    touch: "press",
+    description:
+      "The cover swings open a little from the side you came in by, and shows a strip of the inside.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "split-address",
+    title: "Split Address",
+    group: "text",
+    touch: "slide",
+    description:
+      "An address comes apart at its joints, and each piece says what it stands for.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "exploded-card",
+    title: "Exploded Card",
+    group: "card",
+    touch: "scroll",
+    description:
+      "A flat card tips back and comes apart into the thin layers it is made of, each with its name.",
+    motion: {
+      release: "420ms",
+      curve: "cubic-bezier(0.23, 1, 0.32, 1)",
+    },
+  },
+  {
+    slug: "subscription-calendar",
+    title: "Subscription Calendar",
+    group: "number",
+    touch: "slide",
+    description:
+      "A month with an amount on every day you pay. Point at one and it turns over to show what for.",
+    motion: {
+      track: "260ms",
+      release: "420ms",
+      curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    },
+  },
+  {
+    slug: "drop-stat",
+    title: "Drop Stat",
+    group: "number",
+    touch: "scroll",
+    description:
+      "The figure falls through the floor, then drops in from the top, bounces and settles.",
+    motion: {
+      arrival: "2200ms",
+      curve: "simulated gravity",
+    },
+  },
+  {
+    slug: "water-button",
+    title: "Water Button",
+    group: "button",
+    touch: "press",
+    description:
+      "The button is a drop of water. Its edge reaches for your cursor, hangs on, and lets go.",
+    motion: {
+      release: "2400ms",
+      curve: "simulated water",
+    },
+  },
+  {
     slug: "full-quote-card",
     title: "Full Quote Card",
     group: "card",
@@ -686,6 +755,9 @@ export const effects: Effect[] = [
     },
   },
 ];
+
+/** What the site shows: everywhere, and in this order. */
+export const effects = all.filter(({ hidden }) => !hidden);
 
 /**
  * How much stage a group's effects need to perform on. Not decoration: a button and a link
@@ -700,10 +772,10 @@ export type GroupDensity = "compact" | "wide";
 export const groups: { id: EffectGroup; label: string; density: GroupDensity }[] = [
   { id: "button", label: "Buttons", density: "compact" },
   { id: "card", label: "Cards", density: "wide" },
-  { id: "image", label: "Images", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
   { id: "list", label: "Lists", density: "compact" },
   { id: "number", label: "Numbers", density: "compact" },
+  { id: "image", label: "Images", density: "wide" },
 ];
 
 /**

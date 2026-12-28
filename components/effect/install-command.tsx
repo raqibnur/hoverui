@@ -34,7 +34,10 @@ const choose = (next: PackageManager) => {
   listeners.forEach((notify) => notify());
 };
 
-/** The install command for the visitor's package manager, remembered from page to page. */
+/**
+ * The install command for the visitor's package manager, remembered from page to page. Copying it is
+ * the one main action of an effect's page.
+ */
 export function InstallCommand({ slug }: { slug: string }) {
   const pm = React.useSyncExternalStore(subscribe, current, () => "npm" as const);
   const command = installCommandFor(pm, slug);
@@ -43,7 +46,7 @@ export function InstallCommand({ slug }: { slug: string }) {
       <div
         role="group"
         aria-label="Package manager"
-        className="inline-flex rounded-full border border-[var(--rule)] bg-[color-mix(in_srgb,var(--rule)_40%,var(--paper))] p-0.5"
+        className="grid grid-cols-4 rounded-full border border-[var(--rule)] bg-[color-mix(in_srgb,var(--rule)_40%,var(--paper))] p-0.5"
       >
         {packageManagers.map((p) => (
           <button
@@ -51,18 +54,23 @@ export function InstallCommand({ slug }: { slug: string }) {
             type="button"
             aria-pressed={pm === p}
             onClick={() => choose(p)}
-            className={`${segment(pm === p)} font-mono`}
+            className={`${segment(pm === p)} py-1.5 font-mono pointer-coarse:py-3`}
           >
             {p}
           </button>
         ))}
       </div>
-      <div className="mt-2 flex items-start gap-2 rounded-2xl border border-[var(--rule)] bg-[var(--surface)] py-2 pl-4 pr-2">
-        <code className="min-w-0 flex-1 py-2 font-mono text-[13px] leading-relaxed [overflow-wrap:anywhere]">
-          {command}
-        </code>
-        <CopyButton text={command} label="install command" className="size-10 rounded-xl" />
-      </div>
+      <code className="mt-2 block rounded-2xl border border-[var(--rule)] bg-[var(--paper)] px-4 py-3 font-mono text-xs leading-relaxed [overflow-wrap:anywhere]">
+        {command}
+      </code>
+      <CopyButton
+        solid
+        text={command}
+        label="install command"
+        className="mt-2 h-11 w-full rounded-full text-sm font-medium"
+      >
+        Copy install command
+      </CopyButton>
     </div>
   );
 }
