@@ -70,16 +70,6 @@ Swap the slug to install any of them.
 | [`exploded-card`](registry/hover/exploded-card) | A flat card tips back and comes apart into the thin layers it is made of. |
 | [`full-quote-card`](registry/hover/full-quote-card) | A short quote opens into everything they said, and each of its words goes back to where it came from. |
 
-#### Images
-
-| Slug | What it does |
-|---|---|
-| [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
-| [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
-| [`louvre-image`](registry/hover/louvre-image) | Slats turn over one after another to show a second picture. |
-| [`crop-image`](registry/hover/crop-image) | The frame closes in on one detail while the picture holds still. |
-| [`depth-image`](registry/hover/depth-image) | The subject holds still while the scene moves around it. |
-
 #### Text and links
 
 | Slug | What it does |
@@ -116,6 +106,15 @@ Swap the slug to install any of them.
 | [`gauge-stat`](registry/hover/gauge-stat) | A needle swings from its peg, runs past the value and settles on it. |
 | [`subscription-calendar`](registry/hover/subscription-calendar) | A month with an amount on every day you pay. Point at one and it turns over to show what for. |
 | [`drop-stat`](registry/hover/drop-stat) | The figure falls through the floor, then drops in from the top, bounces and settles. |
+
+#### Images
+
+| Slug | What it does |
+|---|---|
+| [`scrub-image`](registry/hover/scrub-image) | Crossing the image flips through its frames, then riffles back when you leave. |
+| [`register-print`](registry/hover/register-print) | Three ink plates slide into register, and the picture snaps true. |
+| [`louvre-image`](registry/hover/louvre-image) | Slats turn over one after another to show a second picture. |
+| [`crop-image`](registry/hover/crop-image) | The frame closes in on one detail while the picture holds still. |
 
 Every entry in [`SCOPE.md`](SCOPE.md) carries an **Intent** and a **Not this** — what the
 effect is, and the median version of it that was deliberately avoided.

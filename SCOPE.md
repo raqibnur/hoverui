@@ -344,6 +344,8 @@ it, long close by and only dots far away, and when it goes the whole field wobbl
 cursor is, and one path for all of them.
 
 ### 43. `depth-image`
+*Hidden from the site on 2026-12-28, at the owner's wish. It still installs.*
+
 You take a step to the side in front of a real scene. What you are looking at stays put, the
 distance comes along with you, and the reeds in front go the other way.
 **Not this:** zooming the whole photo.

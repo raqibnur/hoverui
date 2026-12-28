@@ -68,6 +68,8 @@ export type Effect = {
   description: string;
   controls?: EffectControl[];
   motion: EffectMotion;
+  /** Off the site for now. It still installs, and next.config.ts sends its page to the gallery. */
+  hidden?: true;
 };
 
 /**
@@ -75,7 +77,7 @@ export type Effect = {
  * Preview components are mapped separately in components/gallery/previews.tsx.
  * Order here is the order in the gallery.
  */
-export const effects: Effect[] = [
+const all: Effect[] = [
   {
     slug: "liquid-fill-button",
     title: "Liquid Fill Button",
@@ -640,6 +642,7 @@ export const effects: Effect[] = [
   },
   {
     slug: "depth-image",
+    hidden: true,
     title: "Depth Image",
     group: "image",
     touch: "slide",
@@ -753,6 +756,9 @@ export const effects: Effect[] = [
   },
 ];
 
+/** What the site shows: everywhere, and in this order. */
+export const effects = all.filter(({ hidden }) => !hidden);
+
 /**
  * How much stage a group's effects need to perform on. Not decoration: a button and a link
  * are small objects that read fine four across, but a card is a *surface* — at four across
@@ -766,10 +772,10 @@ export type GroupDensity = "compact" | "wide";
 export const groups: { id: EffectGroup; label: string; density: GroupDensity }[] = [
   { id: "button", label: "Buttons", density: "compact" },
   { id: "card", label: "Cards", density: "wide" },
-  { id: "image", label: "Images", density: "wide" },
   { id: "text", label: "Text & links", density: "compact" },
   { id: "list", label: "Lists", density: "compact" },
   { id: "number", label: "Numbers", density: "compact" },
+  { id: "image", label: "Images", density: "wide" },
 ];
 
 /**
